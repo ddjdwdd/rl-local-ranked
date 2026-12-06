@@ -108,3 +108,6 @@ anked modeotpack	orch-archive`.
 - Result: tile rows verified by memory read (scripts/rows_dump.py); natural 1v1 end verified (MATCH END log, profile, history, reveal). Native promotion/division screen NOT seen. Scoreboard spoof not done.
 - Test data (profile 1120, history line) deleted afterwards so the real profile starts fresh at 600; fast_match.flag removed.
 - Process note: editing plugin/LocalRankedPlugin.cpp with Python text mode corrupted two char literals that held raw CR bytes; fixed to '\r' and rebuilt (always edit this file in binary mode).
+
+## 2026-12-06 19:58 — ranked immersion build
+- LocalRankedPlugin.dll 361984 bytes (scripts/build_plugin.ps1 -NoDeploy, hot reload via scripts/bm_rcon.py). Live tests 19:38-19:58 on 1v1 (playlist 10): MatchType_PublicRanked_TA created, cancel patch, team blue, ForceMatchStart, ranked post-match + division-up verified by screenshots (logs/screenshots/phase4_publicranked_*.jpg) and user.

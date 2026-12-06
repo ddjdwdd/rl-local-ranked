@@ -57,7 +57,8 @@ private:
     void RankSync();
     void MmrProbe();
     void HookRankedInit();
-    bool ranked_init_hooked_ = false; int local_pl_ = 10; uintptr_t cancel_patch_addr_ = 0; uint8_t cancel_patch_orig_[2] = {};
+    bool ranked_init_hooked_ = false; int local_pl_ = 10;
+    bool AppendFStr(uintptr_t fstrAddr, const wchar_t* sfx, uintptr_t ctxObj); void RankedFoundPoll(); uintptr_t ranked_ge_ = 0; int found_polls_ = 0; uintptr_t cancel_patch_addr_ = 0; uint8_t cancel_patch_orig_[2] = {};
     void ApplyRankedPlaylist(int playlist, int attempt);
     void RankedPostMatch(int playlist, double humanPrev, double humanNew, double delta, bool won, const std::map<std::string, std::string>& kv);
     void SetSeasonReward(int level, int wins);

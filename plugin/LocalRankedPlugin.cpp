@@ -128,7 +128,8 @@ void LocalRankedPlugin::onLoad() {
     cvarManager->registerNotifier("lr_update_skill", [this](std::vector<std::string>) { UpdateRowSkill(); }, "run UpdateSkillData on competitive rows", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_cache_skill", [this](std::vector<std::string>) { CacheLocalSkill(); }, "call OnlineGameSkill_X.CacheSkill with the local profile (10 and 11)", PERMISSION_ALL);
     cvarManager->registerCvar("lr_ranked_postgame", "0", "EXPERIMENT: after a local match ends re-create the game event MatchType as MatchType_PublicRanked_TA so the ranked post-game layout is used");
-    cvarManager->registerCvar("lr_ranked_playlist", "0", "EXPERIMENT: once the local match is live set GRI_X.ReplicatedGamePlaylist to the ranked playlist id");
+    cvarManager->registerCvar("lr_ranked_playlist", "1", "Ranked immersion: create the match as MatchType_PublicRanked_TA (?Public option, ranked GRI playlist, cancel patch, player-found start)");
+    cvarManager->registerCvar("lr_human_team", "0", "Ranked: human team 0=blue 1=orange -1=random; bot takes the other team");
     cvarManager->registerNotifier("lr_set_playlist", [this](std::vector<std::string> a) { UeInit(); ApplyRankedPlaylist(a.size() > 1 ? std::stoi(a[1]) : 10, 99); }, "lr_set_playlist <id>: GRI_X.ReplicatedGamePlaylist + HandleGamePlaylistSet on the live match", PERMISSION_ALL);
     cvarManager->registerCvar("lr_reveal_archetype", "1", "show opponent archetype toast/log after a local ranked match");
     cvarManager->registerNotifier("lr_rank_sync", [this](std::vector<std::string>) { RankSync(); }, "hooks + capture id + cache local rating + refresh rows", PERMISSION_ALL);
@@ -686,7 +687,7 @@ void LocalRankedPlugin::RankedPostMatch(int playlist, double humanPrev, double h
         else { Log("ranked_post: bot not in roster: " + nm); continue; }
         lr::Rank r = lr::PlainRank(playlist, mmr);
         std::vector<uint8_t> parms((std::max)(Rd<int>(fn + 0x90), 136), 0); uintptr_t b = (uintptr_t)parms.data();
-        float mu = (float)((mmr - 100.0) / 20.0), sg = 2.5f, fm = (float)mmr, fp = (float)prev, pmu = (float)((prev - 100.0) / 20.0); int tier = r.tier + 1, div = r.division, played = 20, place = 10, pl = playlist; lr::Rank pr = lr::PlainRank(playlist, prev); int ptier = pr.tier + 1, pdiv = pr.division;
+        float mu = (float)((mmr - 100.0) / 20.0), sg = 2.5f, fm = mu, fp = (float)((prev - 100.0) / 20.0), pmu = (float)((prev - 100.0) / 20.0); int tier = r.tier + 1, div = r.division, played = 20, place = 10, pl = playlist; lr::Rank pr = lr::PlainRank(playlist, prev); int ptier = pr.tier + 1, pdiv = pr.division;
         WrRaw(b + 0, &mu, 4); WrRaw(b + 4, &sg, 4); WrRaw(b + 8, &tier, 4); WrRaw(b + 12, &div, 4); WrRaw(b + 16, &played, 4); WrRaw(b + 20, &place, 4); WrRaw(b + 28, &fm, 4); WrRaw(b + 32, &pl, 4);
         WrRaw(b + 112, &pmu, 4); WrRaw(b + 116, &sg, 4); WrRaw(b + 120, &ptier, 4); WrRaw(b + 124, &pdiv, 4); WrRaw(b + 128, &fp, 4);
         bool ok = CallProcessEvent(o, fn, parms.data()); ++n;
@@ -765,6 +766,27 @@ void LocalRankedPlugin::HookRankedInit() {
         std::wstring nw(opt->data, opt->num - 1);
         LogT("public_opt: Options now '" + std::string(nw.begin(), nw.end()) + "'");
     });
+    // PRE MatchType_TA.PickTeam: `if (bPreAssignedTeams && C is PlayerController_TA) TeamNum = GetIntOption(C.LoginURL, "Team", ..)` (decoded 2026-12-06).
+    // Ranked ignores RLBot's team, so set bPreAssignedTeams and give the human's LoginURL ?Team=<lr_human_team>; bots (not PlayerController_TA) take the emptier team.
+    gameWrapper->HookEventWithCaller<ActorWrapper>("Function TAGame.MatchType_TA.PickTeam", [this](ActorWrapper caller, void*, std::string) {
+        auto cv = cvarManager->getCvar("lr_ranked_playlist"); if (!local_match_active_ || !cv || !cv.getBoolValue() || !UeInit()) return;
+        uintptr_t mt = caller.memory_address; if (!mt) return;
+        uint32_t bm = 0; int ob = PropOffset(Rd<uintptr_t>(mt + 0x50), "bPreAssignedTeams", &bm);
+        if (ob >= 0 && bm) { uint32_t v = Rd<uint32_t>(mt + ob) | bm; WrRaw(mt + ob, &v, 4); }
+        int team = 0; if (auto ct = cvarManager->getCvar("lr_human_team")) team = ct.getIntValue();
+        if (team < 0) team = (int)(GetTickCount64() & 1);
+        uintptr_t pcCls = FindClass("PlayerController_TA"); int ou = pcCls ? PropOffset(pcCls, "LoginURL") : -1; if (ou < 0) return;
+        for (uintptr_t pc : Instances(pcCls)) {
+            if (FName(Rd<uint32_t>(pc + 0x48)).rfind("Default__", 0) == 0) continue;
+            struct FStr { wchar_t* data; int num; int max; }; FStr* s = reinterpret_cast<FStr*>(pc + ou);
+            std::wstring cur = (s->data && s->num > 0) ? std::wstring(s->data, s->num - 1) : L"";
+            if (cur.find(L"?Team=") != std::wstring::npos) continue;
+            std::wstring sfx = L"?Team=" + std::to_wstring(team);
+            bool ok = AppendFStr(pc + ou, sfx.c_str(), mt);
+            LogT("team: human LoginURL += ?Team=" + std::to_string(team) + " ok=" + std::to_string(ok) + " bPreAssignedTeams set=" + std::to_string(ob >= 0 && bm));
+        }
+    });
+    hooked_.push_back("Function TAGame.MatchType_TA.PickTeam");
     // POST on CreateMatchType: log which MatchType object the live GameEvent actually got (certainty check for the ranked experiment)
     gameWrapper->HookEventWithCallerPost<ActorWrapper>("Function TAGame.GameEvent_TA.CreateMatchType", [this](ActorWrapper caller, void*, std::string) {
         uintptr_t ge = caller.memory_address; if (!ge || !UeInit()) return;
@@ -787,7 +809,46 @@ void LocalRankedPlugin::HookRankedInit() {
                 LogT("ranked_init: patched PublicRanked.ShouldCancelMatch -> return false"); }
             else LogT("ranked_init: ShouldCancelMatch script not found");
         }
+        if (mt && mtc == "MatchType_PublicRanked_TA") { ranked_ge_ = ge; found_polls_ = 0; gameWrapper->SetTimeout([this](GameWrapper*) { RankedFoundPoll(); }, 1.0f); }
     });
     hooked_.push_back("Function TAGame.GameEvent_TA.CreateMatchType");
     Log("ranked-init hooks registered");
+}
+
+// Concatenate `sfx` onto the FString at `fstrAddr` using the engine's Object.Concat_StrStr, so the new buffer is engine-allocated (old buffer leaked: a few bytes).
+bool LocalRankedPlugin::AppendFStr(uintptr_t fstrAddr, const wchar_t* sfx, uintptr_t ctxObj) {
+    struct FStr { wchar_t* data; int num; int max; };
+    uintptr_t objCls = FindClass("Object"); uintptr_t fn = objCls ? FindFunction(objCls, "Concat_StrStr") : 0; if (!fn) return false;
+    int oA = -1, oB = -1, oR = -1;
+    for (uintptr_t c = Rd<uintptr_t>(fn + 0x88); c; c = Rd<uintptr_t>(c + 0x60)) {
+        std::string n = FName(Rd<uint32_t>(c + 0x48)); int o = Rd<int>(c + 0x98);
+        if (n == "A") oA = o; else if (n == "B") oB = o; else if (n == "ReturnValue") oR = o; }
+    if (oA < 0 || oB < 0 || oR < 0) return false;
+    std::vector<wchar_t> sb(sfx, sfx + wcslen(sfx) + 1);
+    std::vector<uint8_t> buf((std::max)(Rd<int>(fn + 0x90), oR + 16), 0);
+    memcpy(buf.data() + oA, (void*)fstrAddr, sizeof(FStr));
+    FStr b{ sb.data(), (int)sb.size(), (int)sb.size() }; memcpy(buf.data() + oB, &b, sizeof(FStr));
+    if (!CallProcessEvent(ctxObj, fn, buf.data())) return false;
+    FStr r; memcpy(&r, buf.data() + oR, sizeof(FStr)); if (!r.data || r.num <= 0) return false;
+    return WrRaw(fstrAddr, &r, sizeof(FStr));
+}
+
+// "Finding Player": wait until all expected players are in the GameEvent (PRIs), then after a rolled 2-5 s call the WaitingForPlayers state's
+// ForceMatchStart (script: StartInitialCountDown(); decoded 2026-12-06), like the server deciding the lobby is full.
+void LocalRankedPlugin::RankedFoundPoll() {
+    if (!ranked_ge_ || !UeInit() || ++found_polls_ > 60) { LogT("found: gave up / no game event"); return; }
+    uintptr_t ge = ranked_ge_; uintptr_t gcls = Rd<uintptr_t>(ge + 0x50);
+    int op = PropOffset(gcls, "PRIs"); int n = op >= 0 ? Rd<int>(ge + op + 8) : 0; int want = local_pl_ == 11 ? 4 : 2;
+    if (n < want) { gameWrapper->SetTimeout([this](GameWrapper*) { RankedFoundPoll(); }, 1.0f); return; }
+    float delay = 2.0f + (float)(GetTickCount64() % 3000) / 1000.0f;
+    LogT("found: " + std::to_string(n) + " players in GameEvent, ForceMatchStart in " + std::to_string(delay) + " s");
+    gameWrapper->SetTimeout([this, ge](GameWrapper*) {
+        if (ge != ranked_ge_) return; uintptr_t fn = 0;
+        uintptr_t stCls = FindClass("State");
+        if (stCls) for (uintptr_t st : Instances(stCls)) if (FName(Rd<uint32_t>(st + 0x48)) == "WaitingForPlayers" && FName(Rd<uint32_t>(Rd<uintptr_t>(st + 0x40) + 0x48)) == "GameEvent_Soccar_TA") {
+            for (uintptr_t c = Rd<uintptr_t>(st + 0x88); c; c = Rd<uintptr_t>(c + 0x60)) if (FName(Rd<uint32_t>(c + 0x48)) == "ForceMatchStart") { fn = c; break; } }
+        if (!fn) { LogT("found: WaitingForPlayers.ForceMatchStart not found"); return; }
+        std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 16), 0);
+        bool ok = CallProcessEvent(ge, fn, p.data()); LogT("found: ForceMatchStart ok=" + std::to_string(ok));
+    }, delay);
 }

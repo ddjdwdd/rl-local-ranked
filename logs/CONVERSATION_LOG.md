@@ -80,3 +80,13 @@ Findings (all verified by bytecode/logs/screenshots):
 - Cancel cause: MatchType_PublicRanked_TA.ShouldCancelMatch -> IsWaitingForPlayersTimeExpired; that function: Reservations && bAwaitingMigrationStart -> false; switch(GameEvent.GetStateName()) PreMatchLobby -> false, WaitingForPlayers -> TimeSeconds-WaitingForPlayersStartTime > WaitForPlayersTime (default 30), default -> TRUE. Offline Reservations is None.
 - Fix: patch ShouldCancelMatch script bytes 0..1 to 04 28 (return false), restored on unload. Result: match no longer cancels; native online waiting UI "fiShy ozu READY ✓ / Finding Player" (logs/screenshots/phase4_publicranked_waiting.jpg). Bot spawns but is not counted as the found player; human and bot both on ORANGE.
 Next: make the bot count as a reserved/found player (ShouldStartMatch / reservations), team assignment (human random team, bot opposite), MMR value 22529 in ranked column.
+
+## Turn — ranked immersion working end to end (2026-12-06 19:53-19:58)
+User: "Yes, continue"; "can u tray to spawn me in blue"; "finally it works tho"; "it works flawlessly ... it did a perfect division up this is genuinely perfect".
+Findings (bytecode, verified):
+- GameEvent_Soccar_TA state WaitingForPlayers.ForceMatchStart = `StartInitialCountDown(); return;`. PublicRanked/Public ShouldStartMatch need Reservations (None offline) -> never start on their own.
+- MatchType_TA.PickTeam: `if (bPreAssignedTeams && C is PlayerController_TA) TeamNum = GetIntOption(C.LoginURL, "Team", ..)`, else smallest team.
+- Scoreboard ranked MMR column shows field*20+100 (22739 shown for 1131).
+Changes: PRE MatchType_TA.PickTeam sets bPreAssignedTeams + human LoginURL ?Team=<lr_human_team> (default 0 blue, -1 random); RankedFoundPoll waits for all PRIs then ForceMatchStart after rolled 2-5 s; PRI SkillTier MMR/PrevMMR written as (mmr-100)/20; lr_ranked_playlist default 1; new CVar lr_human_team. data/fast_match.flag removed after tests.
+Verified live: human on BLUE, "Finding Player" -> countdown -> match; post-match ranked layout with emblems, "CURRENT TIER CHAMPION III DIVISION II", MMR + delta per row; user confirmed a native DIVISION-UP (C3 Div II -> III) "genuinely perfect".
+Open: bot still shows "AI" badge; prematch lobby (PreMatchLobby state) not used; 2v2 untested; profile holds test MMR (1140).

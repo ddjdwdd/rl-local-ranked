@@ -98,3 +98,8 @@ Status: SPEC ONLY, not started. Order: finish Phase 4 first; build this in Phase
      - **Tier 2 (async local small LLM, optional/toggleable):** separate low-priority background thread, triggered ONLY during goal replays, demos or replies to human chat; calls a tiny local GGUF model (e.g. `llama.cpp` Vulkan backend so it does not compete with the CPU bot threads), prompted with live match telemetry + persona + tilt level, to produce short RL trash talk.
      - Create the JSONL dataset schema `data/toxic_chat_training.jsonl` for optional later LoRA fine-tuning.
    - Disk rule applies: model files, llama.cpp and caches go on D:.
+
+### Phase 4 update 2026-12-06 19:58 — native online-ranked match flow (VERIFIED live 1v1)
+- Plugin makes the RLBot match a real MatchType_PublicRanked_TA: PRE GameEvent_TA.GetMatchTypeFromOptions appends `?Public` (engine Concat_StrStr) + sets GRI_TA.ReplicatedGamePlaylist; ShouldCancelMatch script patched to `return false` (restored on unload); PickTeam -> human team via LoginURL ?Team= (CVar lr_human_team); WaitingForPlayers.ForceMatchStart after bot joins (2-5 s "Finding Player").
+- Result: COMPETITIVE [SOLO] header, READY/Finding Player UI, ranked post-match (emblems, MMR+delta, current tier), native division-up.
+- Remaining: bot "AI" badge, PreMatchLobby, 2v2, bot reservation/UniqueId, profile reset to 600 before real use.

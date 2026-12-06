@@ -25,6 +25,7 @@ def test_2v2_has_teammate_and_two_opponents():
 def test_deterministic_for_seed():
     arch, arenas, names = load()
     a = roll_match(10, 920, arch, arenas, names, random.Random(7)); b = roll_match(10, 920, arch, arenas, names, random.Random(7))
+    a.pop("created"); b.pop("created")   # wall-clock stamp, not part of the seeded roll
     assert a == b
 
 def test_toml_has_human_and_bots_and_valid_paths():

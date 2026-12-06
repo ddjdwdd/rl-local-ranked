@@ -111,3 +111,4 @@ anked modeotpack	orch-archive`.
 
 ## 2026-12-06 19:58 — ranked immersion build
 - LocalRankedPlugin.dll 361984 bytes (scripts/build_plugin.ps1 -NoDeploy, hot reload via scripts/bm_rcon.py). Live tests 19:38-19:58 on 1v1 (playlist 10): MatchType_PublicRanked_TA created, cancel patch, team blue, ForceMatchStart, ranked post-match + division-up verified by screenshots (logs/screenshots/phase4_publicranked_*.jpg) and user.
+- 2026-12-06 20:15 Phase 4 close: pytest 51 passed (flaky seed test fixed); profile reset to 600/0 placements.

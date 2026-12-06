@@ -1,26 +1,77 @@
-# GEMINI_INSTRUCTIONS (sync mirror) — last sync: Phase 1 complete, 2026-12-06
+# GEMINI_INSTRUCTIONS (sync mirror) — last sync: **Phase 4 COMPLETE**, 2026-12-06 20:15
 
-Project: rl-local-ranked (OfflinePsyNet): offline Local Ranked Mode for non-EAC Rocket League. Rules: never guess, mark unverified; use D: not C:.
+Project: **rl-local-ranked (OfflinePsyNet)** — 100% offline Local Ranked Mode for a non-EAC Rocket League (Epic build, launched by RLBotServer with `-rlbot`) + BakkesMod C++ plugin + RLBot v5 MetaBot.
+Rules (user): **never guess, be certain; mark anything unverified as UNVERIFIED.** Use D: for everything (C: nearly full). Never touch live PsyNet / never call real StartMatchmaking. Never run downloaded binaries without approval. User works remotely from a phone: never ask them to create files. Keep the Epic account ID out of git/logs. 4-file logging protocol every turn: `logs/CONVERSATION_LOG.md`, `docs/PROJECT_STATE.md`, `logs/BUILD_AND_TEST_LOG.md`, `docs/GEMINI_INSTRUCTIONS.md` (this file, synced after every phase). Screenshots in `logs/screenshots/`.
 
-Phase status: 0 done, 0.5 approved, **1 done (router + multiplexer built; live -rlbot matches run at ~118 pkts/s, MetaBot step p99 0.37 ms; Kilobyte ladder run; flip resets of Chronos/Ducky NOT verified)**.
+## 1. Phase status
+| Phase | Status |
+|---|---|
+| 0 env discovery | done |
+| 0.5 bot research | approved |
+| 1 MetaBot router + multiplexer | done (live 118 pkts/s, step p99 0.37 ms) |
+| 2 BakkesMod skeleton + UE3 dump | done (plugin builds/injects/loads; UFunction paths in `docs/UE3_HOOKS_REFERENCE.md`) |
+| 3 Competitive unlock + RLBotBridge | done (1v1 + 2v2 tiles unlocked offline; Play launches a local match) |
+| **4 Local MMR + native promotion screen** | **DONE 2026-12-06** — see section 3 |
+| 5 2v2 polish + one-click launcher + MetaBot archetype wiring + matchmaking UI + pause menu + toxic chat | not started (spec in section 8) |
+| 6 calibration | not started |
 
-Environment: RL = D:\epic\rocketleague\Binaries\Win64\RocketLeague.exe (launched by RLBotServer Epic path with -rlbot args, non-EAC). BakkesMod D:\BakkesMod. Python 3.12 venv .venv. MSVC at D:\VS2022BuildTools, CMake installed. RLBotServer v5.0.1 at D:\ranked mode\RLBot5_data\bin (junction at %LOCALAPPDATA%\RLBot5). Botpack r-59 at D:\ranked mode\botpack.
+## 2. Environment (verified on disk)
+- RL: `D:\epic\rocketleague\Binaries\Win64\RocketLeague.exe` build **1.0.10897.0** (offsets below are for this build; re-verify after any game update).
+- BakkesMod: `D:\BakkesMod\BakkesMod.exe`; plugin DLL deployed to `%APPDATA%\bakkesmod\bakkesmod\plugins\LocalRankedPlugin.dll`.
+- RLBotServer v5.0.1: `D:\ranked mode\RLBot5_data\bin`. Botpack: `D:\ranked mode\botpack`.
+- Repo: `D:\ranked mode\rl-local-ranked` (git). Python 3.12 venv `.venv`. MSVC `D:\VS2022BuildTools`, CMake.
+- Tests: `.venv\Scripts\python.exe -m pytest -q` → **51 passed**. C++: `plugin/mmr_test.cpp`, `plugin/bridge_test.cpp`.
 
-Architecture (built): meta_agent/ = Router (roles BASE/GROUND/AERIAL/DEFENSE, Airborne Lock, 28-tick hysteresis, boost/zone gating) + ObsDelayBuffer + Throttle (skip/reaction/noise/button drop) + softmax_t + ChildHost (fake RLBotServer socket hosting real bot exes; 16-bit BE length-framed FlatBuffers) + Mux + MetaBot (RLBot v5 bot). 45 pytest tests green.
+## 3. What Phase 4 delivers (all VERIFIED live with screenshots unless marked)
+1. **Local MMR** (`plugin/MMRCalculator.*`, constants from `config/mmr_thresholds.json`): Glicko/TrueSkill-style mu/sigma, 10 placement matches (sigma 8.333 → 2.5), ~±9 per settled equal match, 4 equal divisions per tier, demotion buffer. Profile `data/player_profile.json` (git-ignored), history `data/match_history.jsonl`.
+2. **Native menu**: Competitive 1v1/2v2 tiles show the local rank emblem + MMR (game's own number == plugin number), season-reward header (level from profile).
+3. **Real online-ranked match flow offline** (the key result of this phase): the local RLBot match is created by the game as `MatchType_PublicRanked_TA`, so the game itself shows: `COMPETITIVE [SOLO]/[DOUBLES]` header, `READY ✓ / Finding Player` waiting UI, ranked post-match scoreboard (rank emblems, `[MMR change] [MMR]` per player, `LEAVING IN`, PLAY AGAIN, REPORT/BLOCK PLAYER), `CURRENT TIER` block, **native DIVISION-UP** (1v1, C3 Div II→III) and **placement completion** (2v2, "PROMOTION PLATINUM III — 10 OF 10 MATCHES PLAYED").
+4. **Teams**: human always on the team from CVar `lr_human_team` (0 blue default, 1 orange, -1 random); bots fill the other slots (2v2: human + 1 bot vs 2 bots).
+5. **Bots**: 1v1 = MetaBot (`meta_agent/bot.toml`, archetype roll near player MMR). **2v2 = Party Cannon V2 for all 3 bots** (user decision; `D:/ranked mode/botpack/PartyCannonV2/bot.toml`). Names/MMRs shown are rolled by `meta_agent/roll_match.py`.
+6. **Match end pipeline** (natural full time): hook `OnMatchEnded`/`EventMatchEnded` → read `runtime/match_summary.txt` → winner from `GameEvent_Soccar_TA.MatchWinner` → `ApplyResult` → save profile + history → re-cache skill + refresh tiles → `HandlePlayerSkillUpdated` → per-PRI `ReplicateSkillTier` (ranked scoreboard data) → console/toast reveal of the opponent archetype.
+- NOT tested on screen (user waived; same code path as division-up): full tier promotion, demotion. Profile was **reset to 600 MMR / 0 of 10 placements in both modes** at phase close.
 
-Benchmarks: every botpack child answers 120 Hz ticks with p99 1.1-4.8 ms round trip; whole mux step with 4 real children p99 0.29 ms, max 0.67 ms.
+## 4. How the ranked flow works (plugin/LocalRankedPlugin.cpp, `HookRankedInit`)
+All facts below were read from the game's own UnrealScript bytecode (scripts `bytecode_refs.py`, `who_refs.py`, `fn_list.py`, `bytecode_strings.py`, scratch hex dumps) and confirmed live.
+- `GameEvent_TA.GetMatchTypeFromOptions(Options)` (only caller `GameEvent_TA.InitGame`): honor duel → `if HasOption(Options,"Public") return GetPlaylist().bRanked ? MatchType_PublicRanked_TA : MatchType_Public_TA` → Private / Tournament / AutoTournament / FaceIt / Lan → else `MatchType_Offline_TA`. RLBot's URL is `?game=TAGame.GameInfo_Soccar_TA?GameTags=PlayerCount8,5Minutes,Max1?Playtest` (no `?Public`).
+  - **Fix**: PRE hook on GetMatchTypeFromOptions writes `GRI_TA.ReplicatedGamePlaylist`(@728) = 10/11 on every live GRI_TA and appends `?Public` to the Options FString using the engine's own `Object.Concat_StrStr` (engine-allocated buffer moved into the frame; old buffer leaked, a few bytes per match).
+- `MatchType_PublicRanked_TA.ShouldCancelMatch`: first line `if (IsWaitingForPlayersTimeExpired()) return true`. `MatchType_Public_TA.IsWaitingForPlayersTimeExpired`: `Reservations && bAwaitingMigrationStart → false; switch(GameEvent.GetStateName()) { PreMatchLobby: false; WaitingForPlayers: TimeSeconds-WaitingForPlayersStartTime > WaitForPlayersTime(30); default: true }`. Offline `Reservations` is None → match cancelled at once.
+  - **Fix**: patch ShouldCancelMatch script bytes 0..1 to `04 28` (EX_Return, EX_False); original bytes restored in `onUnload`.
+- Start: `ShouldStartMatch` (Public/PublicRanked) needs `Reservations.AllPlayersInGame`/`IsFull` → never true offline. State `GameEvent_Soccar_TA.WaitingForPlayers.ForceMatchStart` = `StartInitialCountDown(); return;`.
+  - **Fix** `RankedFoundPoll`: poll GameEvent `PRIs` count until 2 (1v1) / 4 (2v2), wait rolled 2-5 s ("Finding Player"), call the state's ForceMatchStart via ProcessEvent.
+- Teams: `MatchType_TA.PickTeam`: `if (bPreAssignedTeams && C is PlayerController_TA) TeamNum = GetIntOption(C.LoginURL, "Team", ..)`, else smallest team. **Fix**: PRE hook sets `bPreAssignedTeams` and appends `?Team=<n>` to the human's `LoginURL`.
+- Rating data: `UpdatedPlayerSkillRating` (72+ bytes): Mu@0 Sigma@4 Tier@8 Division@12 MatchesPlayed@16 Placement@20 WinStreak@24 **MMR@28** Playlist@32 PlayerID@40(UniqueNetId, 72 bytes) PrevMu@112 PrevSigma@116 PrevTier@120 PrevDivision@124 **PrevMMR@128**. **The game displays every MMR field as value*20+100**, so Mu, MMR and PrevMMR must all be written as `(mmr-100)/20` (writing raw MMR showed 22915 instead of 1141). Game tier numbering: 0 unranked, 1 Bronze I … 22 SSL (plugin tier+1).
+- Skill cache: `OnlineGameSkill_X.CacheSkill(rating, Playlist@136)` → `PlaylistSkillCache_X`; the UniqueNetId's EpicAccountId FString must point at a buffer the plugin owns. `GFxData_Playlist_TA.UpdateSkillData` skips while `bPlayerSkillsUpdated` is set → clear it before calling.
+- Season reward: `OnlineGameSkill_X.SetPlayerSeasonReward` + `CacheSeasonReward`; level 6 = Champion verified on screen, other level numbers UNVERIFIED.
+- Engine offsets (build 1.0.10897.0): GNames exe+0x2476938, GObjects exe+0x2476980; UObject Outer@0x40 Name@0x48 Class@0x50; UField.Next@0x60; UStruct Super@0x80 Children@0x88 PropertySize@0x90; UFunction Script@0x98 ScriptLen@0xA0; UProperty Offset@0x98; ProcessEvent vtable slot 67. States (`UState`, class name "State") hold state-overridden functions; ProcessEvent with a state's UFunction runs that version.
 
-Open items: (1) next = Phase 2 BakkesMod plugin; (2) verify flip resets of Chronos/Ducky in game; (3) true Softmax-T: Ripple ONNX exposes `logits` [276]; GGLBot .lt need a Python obs/action port; (4) arenas season pool unverified; (5) Phase 2 needs BakkesMod plugin build (MSVC ready).
+## 5. Daily use / commands
+1. RLBotServer starts RL (`-rlbot`); start `D:\BakkesMod\BakkesMod.exe` (injects); load: `.venv\Scripts\python.exe -I scripts\bm_rcon.py "plugin load localrankedplugin"`.
+2. Commands go through `data\lr_cmd.txt` (plugin polls every 0.5 s; append lines). **Wait ~2 s after a plugin (re)load before queuing commands, or they run before registration and are lost.** Setup: `lr_ue_init`, `lr_unlock`, `lr_rank_sync` (captures UniqueNetId, installs ranked/match-end hooks, caches skill, refreshes tiles + season header).
+3. Play → Competitive → click 1v1/2v2 (or `lr_start_match 10|11`).
+- CVars: `lr_ranked_playlist` (default **1** = online-ranked flow), `lr_human_team` (0), `lr_reveal_archetype` (1), `lr_ranked_postgame` (0, old experiment). Debug: `lr_profile_set <10|11> <mmr> <placement>`, `lr_probe_file` (PRE-hook every line of data/probe.txt → logs/ue3/hooks.log), `lr_mmr_probe`, `lr_season <lvl> <wins>`.
+- Test aid: `data/fast_match.flag` → OneGoal mutator (first goal ends the match). Removed after tests.
+- Build: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_plugin.ps1 -NoDeploy`, then rcon `plugin unload localrankedplugin`, copy DLL, `plugin load localrankedplugin` (copy fails while loaded).
+- Logs: `logs/ue3/plugin.log`, `logs/ue3/hooks.log`.
 
-Phase 2 (2026-12-06): BakkesMod plugin (plugin/, C++20, MSVC/CMake via scripts/build_plugin.ps1) builds, injects into the -rlbot RocketLeague.exe and loads. 99 UFunction paths verified through BakkesMod's own 'not found' error (docs/UE3_HOOKS_REFERENCE.md). Competitive tiles are UNAVAILABLE offline; Phase 3 must override playlist availability. Signatures/scoreboard/natural match end unverified.
+## 6. Gotchas learned (keep)
+- BakkesMod keeps **one PRE hook per function per plugin**; a second registration on the same function never fires → merge logic into one hook.
+- Writing a script function's return value in a POST hook does not reach the caller. Change inputs in a PRE hook, patch bytecode, or call the game's own functions instead.
+- Unreal FStrings that the engine will keep or free must be engine-allocated (use `Object.Concat_StrStr`), except where the engine deep-copies (CacheSkill).
+- `LocalRankedPlugin.cpp` contains raw CR characters inside old char literals: edit it in binary mode (python bytes), never through a text-mode rewrite.
+- `scripts\lr_cmd.ps1` is blocked by ExecutionPolicy; append to `data\lr_cmd.txt` directly. `bm_rcon.py` needs the venv (websockets).
 
-Phase 3 (2026-12-06): Competitive 1v1 tile unlocked offline and its Play click launches a live human-vs-MetaBot match via C++ RLBotBridge (FlatBuffers StartCommand over TCP 23234, agent_id must be empty). Engine offsets and the unlock chain are in docs/UE3_HOOKS_REFERENCE.md. 2v2 click and native rank rendering not yet verified. Next: Phase 4 (local MMR + promotion screen).
+## 7. Open items → Phase 5 (and later)
+- Bot "AI" badge on scoreboard (user: hide with an overlay later; low priority). Bots are not real reserved players (no UniqueNetId/reservation).
+- PreMatchLobby state (exists in `GameEvent_Soccar_TA`; not used yet).
+- Phase 5 spec item 1: 4-15 s searching with cancel + "Joining 3-2-1" before launch (currently: instant launch, then 2-5 s "Finding Player" in-match).
+- Plugin auto-load/auto-unlock on game start (still manual).
+- MetaBot archetype wiring (Softmax-T / obs-delay / specialists) — 2v2 uses Party Cannon V2 meanwhile.
+- UNVERIFIED: tier promotion/demotion screens (user waived), season reward level numbers other than Champion (6), S23 map pool, flip resets of Chronos/Ducky.
+- Phase 6: calibrate MMR model + bot strength vs. rank.
 
-Phase 4 (partial, 2026-12-06): 2v2 click verified. Local MMR calculator + profile/history written in C++ with tests (assumptions listed in BUILD_AND_TEST_LOG). Native rank on tiles NOT working yet: the game's skill getters return zero offline and writing their return value in a post-hook has no effect. Next: inject via the game's own data path, then EventMatchEnded -> native promotion screen.
-
-Phase 5 spec addition (2026-12-06, not started; do after Phase 4): see the full text in docs/PROJECT_STATE.md and CLAUDE.md section 'Phase 5 addition'.
-
-## Phase 5 addition — Authentic Online Competitive Immersion & Toxic AI Chat (user spec 2026-12-06)
+## 8. Phase 5 spec (user, unchanged)
+### Phase 5 addition — Authentic Online Competitive Immersion & Toxic AI Chat (user spec 2026-12-06)
 Status: SPEC ONLY, not started. Order: finish Phase 4 first; build this in Phase 5 alongside the MetaBot archetype wiring (Softmax-T / obs-delay / specialist routing) and auto-unlock on startup. Items marked (user-stated) come from the user's spec and are NOT verified against the game; every UFunction/widget name below must be resolved by GObjects dump and logged in docs/UE3_HOOKS_REFERENCE.md before use.
 
 1. **Official 4-15 s matchmaking UI + countdown (`plugin/MatchmakingHook.cpp`)**
@@ -39,5 +90,3 @@ Status: SPEC ONLY, not started. Order: finish Phase 4 first; build this in Phase
      - **Tier 2 (async local small LLM, optional/toggleable):** separate low-priority background thread, triggered ONLY during goal replays, demos or replies to human chat; calls a tiny local GGUF model (e.g. `llama.cpp` Vulkan backend so it does not compete with the CPU bot threads), prompted with live match telemetry + persona + tilt level, to produce short RL trash talk.
      - Create the JSONL dataset schema `data/toxic_chat_training.jsonl` for optional later LoRA fine-tuning.
    - Disk rule applies: model files, llama.cpp and caches go on D:.
-
-Phase 4 update (2026-12-06): rating injected via OnlineGameSkill_X.CacheSkill (FString must point to our own buffer); natural EventMatchEnded -> Glicko-style update -> profile/history/reveal verified live. Still missing: native promotion/division screen, scoreboard rank spoof, tile screenshot.

@@ -99,3 +99,8 @@ Actions/findings:
 - Live 2v2 (20:06): ranked flow worked with 4 players (human + teammate BLUE, 2 bots ORANGE), ForceMatchStart after 4 PRIs; WIN 790 -> 801; post-match "PROMOTION PLATINUM III 10 OF 10 MATCHES PLAYED" with emblems and +-11 per row (logs/screenshots/phase4_2v2_placement_done.jpg).
 - Game's own tile MMR showed 16121/22915 (= raw*20+100). Cause: FillRating wrote raw MMR into UpdatedPlayerSkillRating.MMR@28 (and raw PrevMMR@128); that field is mu-scale like the PRI SkillTier one. Fixed -> tiles 801 / 1141, equal to the plugin text (logs/screenshots/phase4_tiles_mmr_field_fix.jpg).
 - data/fast_match.flag removed after tests.
+
+## Turn — Phase 4 closed (2026-12-06 20:15)
+User: "ok reset profile then do a full log that ill send to gemini".
+Actions: data/player_profile.json reset to 600 MMR / sigma 8.333 / 0 placements for 1v1 and 2v2 (history kept); lr_rank_sync pushed it to the game (season level 0). Fixed flaky test_deterministic_for_seed (ignored wall-clock `created`); pytest 51 passed x3. docs/GEMINI_INSTRUCTIONS.md rewritten as a full Phase 0-4 sync (ranked-flow internals, offsets, commands, gotchas, open items, Phase 5 spec). PROJECT_STATE: Phase 4 marked DONE.
+Next: Phase 5 when the user resends the spec prompt.

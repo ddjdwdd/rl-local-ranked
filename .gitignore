@@ -13,3 +13,7 @@ data/lr_cmd.txt
 logs/ue3/hooks.log
 logs/ue3/fnames_all.txt
 logs/ue3/fnames_filtered.txt
+logs/ue3/plugin.log
+data/player_profile.json
+data/match_history.jsonl
+plugin/build/

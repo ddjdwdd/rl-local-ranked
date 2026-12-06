@@ -5,6 +5,7 @@
 #include <vector>
 #include <fstream>
 #include <unordered_map>
+#include "MMRCalculator.h"
 #include <cstdint>
 
 constexpr auto kPluginVersion = "0.1.0-phase2";
@@ -41,6 +42,17 @@ private:
     void CallNode(const std::string& nodeId, const std::string& fname, const std::vector<uint8_t>* parms);
     uintptr_t LiveInstance(const std::string& cls);
     void InitRows();
+    void LoadLocalProfile();
+    void SaveLocalProfile();
+    void FillRating(uintptr_t r, int playlist, bool updated);
+    void HookSkillSpoof();
+    lr::Profile profile_;
+    std::string local_epic_;
+    bool spoof_ = false, spoof_hooked_ = false, prev_valid_ = false;
+    int prev_tier_ = 0, prev_div_ = 0; double prev_mmr_ = 0;
+    void TraceSkill();
+    void UpdateRowSkill();
+    bool skill_traced_ = false;
     void LogT(const std::string& line);
     int SelectedCompetitive();
     void LaunchLocalMatch(int playlist);

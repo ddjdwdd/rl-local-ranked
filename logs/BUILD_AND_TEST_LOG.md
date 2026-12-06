@@ -95,3 +95,9 @@ anked modeotpack	orch-archive`.
 - `meta_agent/roll_match.py` (+5 tests, total 50 pass): opponent nearest 5 archetypes by MMR, +-25 spread, map, names, match toml with a human car; goal replays now enabled (`skip_replays=false`).
 - **End-to-end (user click):** 1v1 tile click -> log `PLAY: OnesCompetitive clicked -> local match playlist 10` -> roll (Neo Tokyo, D3 opponent) -> `bridge: StartCommand sent` -> live MetaBot match (5 child processes). Screenshot logs/screenshots/phase3_play_click_match.png.
 - Not verified: 2v2 click path (only 1v1 clicked), local rank/MMR rendering on the tiles (Phase 4), opponent tuning from archetype (T/obs delay not wired into MetaBot), EventMatchEnded -> SkillRatingChange (Phase 4), that the real StartMatchmaking would be harmless (we never call it).
+
+## 2026-12-06 Phase 4 (partial)
+- 2v2 click verified (see UE3_HOOKS_REFERENCE.md Phase 4). Window-driving helper `scripts/rl_win.ps1` (screenshot works; synthetic mouse clicks are ignored by the game).
+- `plugin/MMRCalculator.{h,cpp}` + `MmrTables.h` (generated from config/mmr_thresholds.json by scripts/gen_mmr_header.py) + `mmr_test.cpp`: settled equal match +-9, placement K=60 first match (+-30), sigma 8.333->2.5 over 10 matches, promotion at tier start, demotion buffer 12 (inside 10-15), profile save/load round trip. All pass; a deliberate mutation (settled delta 9->10) made 6 checks fail, so the tests do detect regressions. Model assumptions NOT verified against the real game: logistic scale 400, K=18*sigma/2.5, 4 equal divisions per tier, default start MMR 600, game tier numbering (0 unranked, 1=Bronze I, assumed).
+- Plugin additions: `lr_skill_trace`, `lr_update_skill`, `lr_spoof`, `lr_profile_set`. Epic account IDs are masked in logs; `logs/ue3/plugin.log` is no longer tracked by git.
+- Result: tiles do NOT yet show local rank (spoof write ineffective). Remaining Phase 4 items listed in UE3_HOOKS_REFERENCE.md.

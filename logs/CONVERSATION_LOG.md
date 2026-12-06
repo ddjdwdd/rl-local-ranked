@@ -36,3 +36,7 @@
 ## 2026-12-06 turn 7 (Phase 3)
 **User:** go to Phase 3: restore rcon cfg, use GObjects instead of string hooks, unlock Competitive 1v1/2v2, hook Play, wire RLBotBridge, verify, commit. Mid-turn: asked about goal replays (skip_replays was true -> fixed), reported tiles unlocked but Play inert (found HandleFirstTimeClicked / PrivilegeCheck chain), then confirmed "it runs the game".
 **Result:** Clicking the unlocked 1v1 tile launches a live MetaBot match through the C++ bridge. See BUILD_AND_TEST_LOG.md. Open: 2v2 click, rank rendering (Phase 4), archetype tuning in MetaBot.
+
+## 2026-12-06 turn 8 (Phase 3 finish + Phase 4 partial)
+**User:** verify 2v2 click, then Phase 4 (local MMR, native tile rank, scoreboard spoof, natural match end + promotion screen). Mid-turn: user nearly out of usage.
+**Done:** 2v2 verified; C++ MMRCalculator + profile/history helpers with tests. **Not done:** native tile rank (getter-return write ineffective), scoreboard spoof, EventMatchEnded/promotion flow, E2E. Next: put rating into the game's own data (skill cache with engine allocator, or call the game's skill-update handlers via ProcessEvent), then wire EventMatchEnded.

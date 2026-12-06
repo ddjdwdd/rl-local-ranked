@@ -56,3 +56,7 @@
 
 ## 2026-12-06 turn 12
 User screenshot confirmed: header CHAMPION 3/10 WINS, tiles DUEL 1110 + Champion emblem, DOUBLES 700. Tile label, emblem and season-reward header now all driven by the local profile. Still open: native promotion/division screen, scoreboard rank spoof, level mapping beyond Champion.
+
+## 2026-12-06 turn 13 (Phase 4: post-match ranked screen)
+**User:** season-reward header confirmed; asked to do everything until Phase 4 target; supplied video screenshots of the real ranked post-match screen (emblems, [MMR + delta], PROMOTION overlay); said it is post-match only and to look for what triggers a ranked match.
+**Done:** native ReplicateSkillTier path for all PRIs (verified in GFxData_PRI_TA rows), bRankedMatch flag, experimental MatchType swap (cvar lr_ranked_postgame, default off) -> only "VOTE REMATCH" appeared. **Not achieved:** ranked post-match layout/emblems/PROMOTION overlay; see docs/UE3_HOOKS_REFERENCE.md. Test profile/history/fast flag removed.

@@ -127,11 +127,13 @@ void LocalRankedPlugin::onLoad() {
     cvarManager->registerNotifier("lr_skill_trace", [this](std::vector<std::string>) { UeInit(); TraceSkill(); }, "log OnlineGameSkill getters", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_update_skill", [this](std::vector<std::string>) { UpdateRowSkill(); }, "run UpdateSkillData on competitive rows", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_cache_skill", [this](std::vector<std::string>) { CacheLocalSkill(); }, "call OnlineGameSkill_X.CacheSkill with the local profile (10 and 11)", PERMISSION_ALL);
+    cvarManager->registerCvar("lr_ranked_postgame", "0", "EXPERIMENT: after a local match ends re-create the game event MatchType as MatchType_PublicRanked_TA so the ranked post-game layout is used");
     cvarManager->registerCvar("lr_reveal_archetype", "1", "show opponent archetype toast/log after a local ranked match");
     cvarManager->registerNotifier("lr_rank_sync", [this](std::vector<std::string>) { RankSync(); }, "hooks + capture id + cache local rating + refresh rows", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_hook_end", [this](std::vector<std::string>) { UeInit(); HookMatchEnd(); }, "hook natural match end", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_mmr_probe", [this](std::vector<std::string>) { MmrProbe(); }, "call OnlineGameSkill_X.GetMMR / GetConservativeMMR", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_season", [this](std::vector<std::string> a) { if (a.size() >= 3) SetSeasonReward(std::stoi(a[1]), std::stoi(a[2])); }, "lr_season <level> <wins>: PlayerSeasonRewardProgress (header top-left of Competitive)", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_prev", [this](std::vector<std::string> a) { if (a.size() >= 5) { prev_pl_ = std::stoi(a[1]); prev_tier_ = std::stoi(a[2]); prev_div_ = std::stoi(a[3]); prev_mmr_ = std::stod(a[4]); prev_valid_ = true; Log("prev snapshot set (test)"); } }, "lr_prev <pl> <gameTier> <div> <mmr>: previous-rank snapshot used by the next lr_rank_sync", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_spoof", [this](std::vector<std::string> a) { UeInit(); HookSkillSpoof(); spoof_ = a.size() < 2 || a[1] != "off"; Log(std::string("spoof ") + (spoof_ ? "on" : "off")); }, "lr_spoof [off]", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_profile_set", [this](std::vector<std::string> a) {   // lr_profile_set <10|11> <mmr> <placement> (debug)
         if (a.size() < 4) return; LoadLocalProfile(); int pl = std::stoi(a[1]); lr::ModeProfile& m = pl == 10 ? profile_.m1 : profile_.m2;
@@ -602,6 +604,15 @@ void LocalRankedPlugin::OnMatchEnd(uintptr_t ge, const char* via) {
             Log(std::string("HandlePlayerSkillUpdated called ok=") + std::to_string(ok));
         } else Log("HandlePlayerSkillUpdated not found");
     } else Log("match_end: local UniqueNetId not captured; run lr_rank_sync first");
+    RankedPostMatch(pl, u.prev, u.next, u.delta, won, kv);
+    auto rcv = cvarManager->getCvar("lr_ranked_postgame");
+    if (rcv && rcv.getBoolValue()) {
+        uintptr_t gcls = Rd<uintptr_t>(ge + 0x50); int mtcOff = PropOffset(gcls, "MatchTypeClass"); uintptr_t rk = FindClass("MatchType_PublicRanked_TA"); uintptr_t fn = FindFunction(gcls, "CreateMatchType");
+        if (mtcOff >= 0 && rk && fn) {
+            WrRaw(ge + mtcOff, &rk, 8); std::vector<uint8_t> parms((std::max)(Rd<int>(fn + 0x90), 16), 0);
+            bool ok = CallProcessEvent(ge, fn, parms.data()); Log(std::string("ranked_postgame: MatchTypeClass -> MatchType_PublicRanked_TA, CreateMatchType ok=") + std::to_string(ok));
+        } else Log("ranked_postgame: MatchTypeClass/CreateMatchType not resolved");
+    }
     auto cv = cvarManager->getCvar("lr_reveal_archetype");
     if (cv && cv.getBoolValue()) {
         std::string text;
@@ -641,4 +652,41 @@ void LocalRankedPlugin::SetSeasonReward(int level, int wins) {   // PlayerSeason
         bool ok = CallProcessEvent(skill_obj_, fn, parms.data());
         Log(std::string("season: ") + n + " level=" + std::to_string(level) + " wins=" + std::to_string(wins) + " ok=" + std::to_string(ok));
     }
+}
+
+// Make the post-match screen behave like a ranked match: flag GFxData_GameEvent_TA.bRankedMatch and push a skill rating into every PRI through the game's own
+// PRI_TA.ReplicateSkillTier(UpdatedPlayerSkillRating@0) -> OnSkillTierChanged -> GFxData_PRI_TA.HandleSkillTierChanged (SkillTier/SkillMMR/PrevSkillMMR on the scoreboard row).
+static std::string PriName(uintptr_t pri, int off) {
+    std::string e; uintptr_t sp = Rd<uintptr_t>(pri + off); int n = Rd<int>(pri + off + 8);
+    if (sp && n > 0 && n < 80) { std::vector<wchar_t> w(n + 1, 0); RdRaw(sp, w.data(), n * 2); for (int i = 0; i < n && w[i]; ++i) e += (char)w[i]; }
+    return e;
+}
+void LocalRankedPlugin::RankedPostMatch(int playlist, double humanPrev, double humanNew, double delta, bool won, const std::map<std::string, std::string>& kv) {
+    // 1) ranked flag on the GFx game-event data
+    uintptr_t gcls = FindClass("GFxData_GameEvent_TA"); uint32_t mask = 0; int boff = PropOffset(gcls, "bRankedMatch", &mask); int nflag = 0;
+    if (gcls && boff >= 0) for (uintptr_t o : Instances(gcls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue; uint32_t v = Rd<uint32_t>(o + boff); v |= mask; WrRaw(o + boff, &v, 4); ++nflag; }
+    Log("ranked_post: bRankedMatch set on " + std::to_string(nflag) + " GFxData_GameEvent_TA");
+    // 2) rating for every PRI
+    uintptr_t pcls = FindClass("PRI_TA"); int nameOff = PropOffset(pcls, "PlayerName"); int botOff = -1; uint32_t botMask = 0; botOff = PropOffset(pcls, "bBot", &botMask);
+    uintptr_t fn = FindFunction(pcls, "ReplicateSkillTier"); if (!pcls || !fn) { Log("ranked_post: PRI_TA/ReplicateSkillTier missing"); return; }
+    std::map<std::string, std::pair<double, int>> roster;   // name -> (mmr, sign of delta)
+    for (int i = 0; i < 4; ++i) for (const char* k : {"opp", "mate"}) { auto it = kv.find(std::string(k) + std::to_string(i)); if (it == kv.end()) continue; auto f = SplitBar(it->second); if (f.size() >= 5) roster[f[0]] = {std::stod(f[4]), std::string(k) == "opp" ? -1 : 1}; }
+    int n = 0;
+    for (uintptr_t o : Instances(pcls)) {
+        if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        std::string nm = PriName(o, nameOff); bool bot = botOff >= 0 && (Rd<uint32_t>(o + botOff) & botMask);
+        double mmr, prev; auto it = roster.find(nm);
+        if (it != roster.end()) { mmr = it->second.first; prev = mmr - it->second.second * delta * 0.0 - 0.0; double d = it->second.second * delta; prev = mmr - d; }   // opponents move opposite to the human, teammates with the human
+
+        else if (!bot) { mmr = humanNew; prev = humanPrev; }
+        else { Log("ranked_post: bot not in roster: " + nm); continue; }
+        lr::Rank r = lr::PlainRank(playlist, mmr);
+        std::vector<uint8_t> parms((std::max)(Rd<int>(fn + 0x90), 136), 0); uintptr_t b = (uintptr_t)parms.data();
+        float mu = (float)((mmr - 100.0) / 20.0), sg = 2.5f, fm = (float)mmr, fp = (float)prev, pmu = (float)((prev - 100.0) / 20.0); int tier = r.tier + 1, div = r.division, played = 20, place = 10, pl = playlist; lr::Rank pr = lr::PlainRank(playlist, prev); int ptier = pr.tier + 1, pdiv = pr.division;
+        WrRaw(b + 0, &mu, 4); WrRaw(b + 4, &sg, 4); WrRaw(b + 8, &tier, 4); WrRaw(b + 12, &div, 4); WrRaw(b + 16, &played, 4); WrRaw(b + 20, &place, 4); WrRaw(b + 28, &fm, 4); WrRaw(b + 32, &pl, 4);
+        WrRaw(b + 112, &pmu, 4); WrRaw(b + 116, &sg, 4); WrRaw(b + 120, &ptier, 4); WrRaw(b + 124, &pdiv, 4); WrRaw(b + 128, &fp, 4);
+        bool ok = CallProcessEvent(o, fn, parms.data()); ++n;
+        Log("ranked_post: PRI '" + nm + (bot ? "' (bot)" : "' (human)") + " tier=" + std::to_string(tier) + " div=" + std::to_string(div) + " mmr=" + std::to_string((int)mmr) + " prev=" + std::to_string((int)prev) + " ok=" + std::to_string(ok));
+    }
+    Log("ranked_post: ReplicateSkillTier on " + std::to_string(n) + " PRIs");
 }

@@ -40,3 +40,12 @@
 ## 2026-12-06 turn 8 (Phase 3 finish + Phase 4 partial)
 **User:** verify 2v2 click, then Phase 4 (local MMR, native tile rank, scoreboard spoof, natural match end + promotion screen). Mid-turn: user nearly out of usage.
 **Done:** 2v2 verified; C++ MMRCalculator + profile/history helpers with tests. **Not done:** native tile rank (getter-return write ineffective), scoreboard spoof, EventMatchEnded/promotion flow, E2E. Next: put rating into the game's own data (skill cache with engine allocator, or call the game's skill-update handlers via ProcessEvent), then wire EventMatchEnded.
+
+## 2026-12-06 turn 9 (Phase 5 spec addition)
+**User:** pasted spec "Authentic Online Competitive Immersion & Toxic AI Chat" to add to Phase 5 in CLAUDE.md, docs/PROJECT_STATE.md, docs/GEMINI_INSTRUCTIONS.md and log it; finish Phase 4 first.
+**Actions:** appended the spec (matchmaking 4-15 s Searching + Joining 3-2-1 countdown, pause-menu Change Team removal / Vote to Forfeit, offline human chat forwarded to MetaBot, chat_brain.py two-tier toxic chat with MatchComms, toxic_chat_training.jsonl schema) to the three docs; updated the Phase 5 roadmap row/checklist line. No code written. User-stated facts (forfeit unlocks at 3:30 remaining, "2.8 s" GObjects dump, MatchComms display reaching the in-game chat box) are marked unverified.
+**Next:** Phase 4 remainder (put local rating into the game's own skill data, scoreboard spoof, EventMatchEnded -> native promotion screen, E2E), then Phase 5.
+
+## 2026-12-06 turn 10 (Phase 4 continued)
+**User:** "continue phase 4" (will resend the Phase 5 prompt later); mid-turn sent a screenshot of the post-match scoreboard.
+**Done:** tile rating injected natively via OnlineGameSkill_X.CacheSkill (verified in row memory); natural match end -> local MMR (-9.18), division down computed, profile/history saved, reveal toast/log; HandlePlayerSkillUpdated called. **Not done:** native Division Down/Promotion screen did not appear, scoreboard rank spoof, tile screenshot (Competitive page not opened), EventRankedUp/DivisionUp/CalcDivision. Next: find what triggers the native post-match rank screen (PRI_TA.ReplicateSkillTier / EventPlayerSkillUpdated listeners / GFx post-game widgets), spoof scoreboard via PRI_TA.ReplicateSkillTier per bot.

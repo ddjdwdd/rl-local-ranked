@@ -51,6 +51,15 @@ private:
     bool spoof_ = false, spoof_hooked_ = false, prev_valid_ = false;
     int prev_tier_ = 0, prev_div_ = 0; double prev_mmr_ = 0;
     void TraceSkill();
+    void CacheLocalSkill();
+    void HookMatchEnd();
+    void OnMatchEnd(uintptr_t gameEvent, const char* via);
+    void RankSync();
+    void MmrProbe();
+    int prev_pl_ = 0;
+    bool match_end_hooked_ = false, match_end_done_ = false, local_match_active_ = false;
+    std::vector<wchar_t> epic_w_;
+    uintptr_t skill_obj_ = 0; uint8_t local_uid_[72] = {}; bool have_uid_ = false;
     void UpdateRowSkill();
     bool skill_traced_ = false;
     void LogT(const std::string& line);

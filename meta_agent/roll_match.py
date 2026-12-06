@@ -39,7 +39,20 @@ def render_toml(m, bot_toml=META_BOT_TOML):
     for team, group in ((0, m["teammates"]), (1, m["opponents"])):
         for p in group:
             L += ['[[cars]]', f'team = {team}', f'name = "{p["name"]}"', f'config_file = "{bot_toml}"', '']
+    if (ROOT / "data" / "fast_match.flag").exists():      # test aid: first goal ends the match (still a natural full-time end)
+        L += ['[mutators]', 'max_score = "OneGoal"', '']
     return "\n".join(L)
+
+def write_summary(m, path):
+    """key=value file the C++ plugin reads at match end (no JSON parser needed)."""
+    opp = m["opponents"]; tm = m["teammates"]
+    avg = lambda g: sum(p["mmr"] for p in g) / len(g) if g else 0.0
+    L = [f"playlist={m['playlist']}", "human_team=0", f"local_mmr={m['local_mmr']}", f"opp_avg_mmr={avg(opp):.1f}", f"mate_avg_mmr={avg(tm):.1f}", f"map={m['map_name']}"]
+    for i, p in enumerate(opp):
+        L.append(f"opp{i}={p['name']}|{p['archetype']}|{p['archetype_name']}|{p['tier']}|{p['mmr']}")
+    for i, p in enumerate(tm):
+        L.append(f"mate{i}={p['name']}|{p['archetype']}|{p['archetype_name']}|{p['tier']}|{p['mmr']}")
+    path.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
 
 def main(argv):
     playlist = int(argv[1]); mmr = int(argv[2]) if len(argv) > 2 else DEFAULT_MMR[playlist]
@@ -48,6 +61,7 @@ def main(argv):
     (ROOT / "runtime").mkdir(exist_ok=True)
     (ROOT / "runtime" / "current_match.json").write_text(json.dumps(m, indent=2), encoding="utf-8")
     (ROOT / "runtime" / "current_match.toml").write_text(render_toml(m), encoding="utf-8", newline="\n")
+    write_summary(m, ROOT / "runtime" / "match_summary.txt")
     print(json.dumps({"mode": m["mode"], "map": m["map_name"], "opponents": [(p["name"], p["tier"], p["mmr"]) for p in m["opponents"]]}))
 
 if __name__ == "__main__":

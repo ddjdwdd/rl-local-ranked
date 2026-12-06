@@ -7,8 +7,8 @@
 - [x] Phase 1: router+multiplexer, tests, benchmarks, live -rlbot matches (118 pkts/s, MetaBot step p99 0.37 ms) DONE. Flip resets: user reported seeing Ducky hit one live (human-observed, detector saw none in 300 s, not data-verified)
 - [~] Phase 2: plugin builds, injects and loads; 99 UFunction paths verified; live firing logged (docs/UE3_HOOKS_REFERENCE.md). Signatures, scoreboard, natural match end NOT verified.
 - [x] Phase 3 (2v2 launch also verified; physical 2v2 mouse click not tested): 1v1 tile unlock + Play -> local MetaBot match VERIFIED by user click (2026-12-06). 2v2 click, native rank rendering not yet verified.
-- [~] Phase 4: MMR math + profile (C++, tested) done; native tile rank / scoreboard spoof / match-end promotion NOT done (see UE3_HOOKS_REFERENCE.md Phase 4)
-- [ ] Phase 5 .. 6 not started
+- [~] Phase 4: MMR math + profile + history done; local rating injected into native skill cache (CacheSkill) and natural match end -> MMR update VERIFIED live; native promotion/division screen NOT observed, scoreboard spoof NOT done, tile emblem not yet seen in a screenshot (see UE3_HOOKS_REFERENCE.md Phase 4 update)
+- [ ] Phase 5 not started (now also includes the Authentic Online Competitive Immersion & Toxic AI Chat spec, see bottom); Phase 6 not started
 
 ## Verified local paths (checked on disk 2026-12-06)
 | Item | Path / value |
@@ -78,3 +78,23 @@ anked mode	orch-archive`.
 - RLBot bridge: plugin/RLBotBridge.cpp; roller: `python -m meta_agent.roll_match 10|11`; outputs runtime/current_match.{json,toml}.
 - Build-specific offsets (GNames/GObjects RVAs) are for RocketLeague.exe 1.0.10897.0; re-verify after updates.
 - Known gap: plugin must be loaded/unlocked manually each game start (auto-load via plugins.cfg not done).
+
+## Phase 5 addition — Authentic Online Competitive Immersion & Toxic AI Chat (user spec 2026-12-06)
+Status: SPEC ONLY, not started. Order: finish Phase 4 first; build this in Phase 5 alongside the MetaBot archetype wiring (Softmax-T / obs-delay / specialist routing) and auto-unlock on startup. Items marked (user-stated) come from the user's spec and are NOT verified against the game; every UFunction/widget name below must be resolved by GObjects dump and logged in docs/UE3_HOOKS_REFERENCE.md before use.
+
+1. **Official 4-15 s matchmaking UI + countdown (`plugin/MatchmakingHook.cpp`)**
+   - Clicking Competitive 1v1/2v2 must NOT launch the match instantly.
+   - Drive the native Scaleform matchmaking status UI (`GFxData_Matchmaking_TA` / top-right searching widget) through a rolled 4-15 s "Searching..." timer, cancelable if the player cancels the queue, then the native "Joining..." 3... 2... 1... countdown, and only then fire `RLBotBridge` -> `RLBotServer`.
+2. **Authentic online-competitive in-game flags + pause menu (BakkesMod C++)**
+   - Use the GObjects dumper (user: "2.8 s") on `GameEvent_Soccar_TA`, `GFxData_StartMenu_TA`, `GFxData_Chat_TA` so offline `-rlbot` matches behave like live Competitive:
+     - Remove "Change Team" from the pause menu.
+     - Enable "Vote to Forfeit" / "Concede" (user-stated: unlocks at 3:30 remaining / 90 s elapsed); it must cleanly end the match, apply the local Glicko-2 MMR loss, save `data/player_profile.json` + `data/match_history.jsonl`, and show the post-match screen.
+     - Enable human Quick Chat and Text Chat offline and forward every message the human sends to MetaBot (via `MatchComms` or a local pipe) so bots react.
+3. **Contextual + toxic AI chat engine (`meta_agent/chat_brain.py`)**
+   - Use RLBot v5 native `MatchComms` (`display` string + `team_only` filter) so bots send standard Quick Chats and custom text into Rocket League's real chat box, including private team chat in 2v2. (Whether `display` text reaches the in-game chat box is UNVERIFIED.)
+   - Roll a hidden chat personality/toxicity profile per bot into `runtime/current_match.json`: `silent_grinder`, `wholesome_gg`, `passive_aggressive`, `what_a_save_spammer`, `tilted_2v2_teammate`, `full_toxic_text`.
+   - Two-tier zero-lag architecture; it must NEVER block the 120 Hz driving loop:
+     - **Tier 1 (event + tilt state machine):** detects goals, whiffs near net, own goals, saves, demos, kickoff goals, score swings and the human's quick chats; replies with human-timed bursts (0.4-1.8 s delay, 0.25 s triple-spam, 3 s cooldown); 2v2 bot teammates vote to forfeit when tilted.
+     - **Tier 2 (async local small LLM, optional/toggleable):** separate low-priority background thread, triggered ONLY during goal replays, demos or replies to human chat; calls a tiny local GGUF model (e.g. `llama.cpp` Vulkan backend so it does not compete with the CPU bot threads), prompted with live match telemetry + persona + tilt level, to produce short RL trash talk.
+     - Create the JSONL dataset schema `data/toxic_chat_training.jsonl` for optional later LoRA fine-tuning.
+   - Disk rule applies: model files, llama.cpp and caches go on D:.

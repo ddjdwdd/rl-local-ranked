@@ -1,6 +1,7 @@
 #include "LocalRankedPlugin.h"
 #include "RLBotBridge.h"
 #include <thread>
+#include <map>
 #include "MMRCalculator.h"
 #include <chrono>
 #include <filesystem>
@@ -125,6 +126,11 @@ void LocalRankedPlugin::onLoad() {
     cvarManager->registerNotifier("lr_hook_play", [this](std::vector<std::string>) { UeInit(); HookPlay(); Log("play hook registered"); }, "hook StartMatchmaking -> local match", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_skill_trace", [this](std::vector<std::string>) { UeInit(); TraceSkill(); }, "log OnlineGameSkill getters", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_update_skill", [this](std::vector<std::string>) { UpdateRowSkill(); }, "run UpdateSkillData on competitive rows", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_cache_skill", [this](std::vector<std::string>) { CacheLocalSkill(); }, "call OnlineGameSkill_X.CacheSkill with the local profile (10 and 11)", PERMISSION_ALL);
+    cvarManager->registerCvar("lr_reveal_archetype", "1", "show opponent archetype toast/log after a local ranked match");
+    cvarManager->registerNotifier("lr_rank_sync", [this](std::vector<std::string>) { RankSync(); }, "hooks + capture id + cache local rating + refresh rows", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_hook_end", [this](std::vector<std::string>) { UeInit(); HookMatchEnd(); }, "hook natural match end", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_mmr_probe", [this](std::vector<std::string>) { MmrProbe(); }, "call OnlineGameSkill_X.GetMMR / GetConservativeMMR", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_spoof", [this](std::vector<std::string> a) { UeInit(); HookSkillSpoof(); spoof_ = a.size() < 2 || a[1] != "off"; Log(std::string("spoof ") + (spoof_ ? "on" : "off")); }, "lr_spoof [off]", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_profile_set", [this](std::vector<std::string> a) {   // lr_profile_set <10|11> <mmr> <placement> (debug)
         if (a.size() < 4) return; LoadLocalProfile(); int pl = std::stoi(a[1]); lr::ModeProfile& m = pl == 10 ? profile_.m1 : profile_.m2;
@@ -136,7 +142,7 @@ void LocalRankedPlugin::onLoad() {
         // registers PRE hooks only; BakkesMod logs 'ERROR: <name> not found' for non-existent functions
         std::ifstream f(a.size() > 1 ? a[1] : root_ + "/data/probe.txt"); std::string line; int n = 0;
         while (std::getline(f, line)) {
-            while (!line.empty() && (line.back() == '' || line.back() == ' ')) line.pop_back();
+            while (!line.empty() && (line.back() == '\r' || line.back() == ' ')) line.pop_back();
             if (line.empty()) continue;
             hooked_.push_back(line);
             gameWrapper->HookEvent(line, [this](std::string nm) { HookLine(nm, false); }); ++n;
@@ -159,7 +165,7 @@ void LocalRankedPlugin::PollCommands() {
     std::error_code ec;
     if (fs::exists(cf, ec) && fs::file_size(cf, ec) > 0) {
         std::vector<std::string> lines;
-        { std::ifstream f(cf); std::string l; while (std::getline(f, l)) { while (!l.empty() && (l.back()=='' || l.back()==' ')) l.pop_back(); if (!l.empty()) lines.push_back(l); } }
+        { std::ifstream f(cf); std::string l; while (std::getline(f, l)) { while (!l.empty() && (l.back()=='\r' || l.back()==' ')) l.pop_back(); if (!l.empty()) lines.push_back(l); } }
         { std::ofstream t(cf, std::ios::trunc); }
         for (auto& l : lines) { Log("cmd> " + l); cvarManager->executeCommand(l); }
     }
@@ -405,9 +411,11 @@ int LocalRankedPlugin::SelectedCompetitive() {
 }
 void LocalRankedPlugin::LaunchLocalMatch(int playlist) {
     std::string root = root_;
-    std::thread([this, playlist, root]() {
+    LoadLocalProfile(); int myMmr = (int)(playlist == 10 ? profile_.m1.mmr : profile_.m2.mmr);
+    match_end_done_ = false; local_match_active_ = true;
+    std::thread([this, playlist, root, myMmr]() {
         std::string py = root + "/.venv/Scripts/python.exe";
-        std::string cmd = "\"" + py + "\" -m meta_agent.roll_match " + std::to_string(playlist);
+        std::string cmd = "\"" + py + "\" -m meta_agent.roll_match " + std::to_string(playlist) + " " + std::to_string(myMmr);
         STARTUPINFOA si{}; si.cb = sizeof si; si.dwFlags = STARTF_USESHOWWINDOW; si.wShowWindow = SW_HIDE; PROCESS_INFORMATION pi{};
         std::vector<char> buf(cmd.begin(), cmd.end()); buf.push_back(0);
         if (!CreateProcessA(nullptr, buf.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, root.c_str(), &si, &pi)) { LogT("roll: CreateProcess failed"); return; }
@@ -457,10 +465,11 @@ void LocalRankedPlugin::TraceSkill() {
 }
 void LocalRankedPlugin::UpdateRowSkill() {   // run the game's own UpdateSkillData on the two competitive rows
     if (!UeInit()) return;
-    uintptr_t rowCls = FindClass("GFxData_Playlist_TA"); uintptr_t fn = FindFunction(rowCls, "UpdateSkillData"); int idOff = PropOffset(rowCls, "Id"); int n = 0;
+    uintptr_t rowCls = FindClass("GFxData_Playlist_TA"); uintptr_t fn = FindFunction(rowCls, "UpdateSkillData"); int idOff = PropOffset(rowCls, "Id"); int n = 0; uint32_t flagMask = 0; int flagOff = PropOffset(rowCls, "bPlayerSkillsUpdated", &flagMask);
     for (uintptr_t o : Instances(rowCls)) {
         if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
         int id = Rd<int>(o + idOff); if (id != 10 && id != 11) continue;
+        if (flagOff >= 0) { uint32_t v = Rd<uint32_t>(o + flagOff); v &= ~flagMask; WrRaw(o + flagOff, &v, 4); }   // force UpdateSkillData to re-query (it skips when bPlayerSkillsUpdated is set)
         std::vector<uint8_t> parms((std::max)(Rd<int>(fn + 0x90), 8), 0); CallProcessEvent(o, fn, parms.data()); ++n;
     }
     Log("update_row_skill: called UpdateSkillData on " + std::to_string(n) + " rows");
@@ -477,12 +486,12 @@ void LocalRankedPlugin::SaveLocalProfile() { lr::SaveProfile(root_ + "/data/play
 static int GameTier(const lr::ModeProfile& m) { return m.placement >= 10 ? m.tier + 1 : 0; }   // ASSUMPTION: game tier 0 = unranked, 1 = Bronze I ... 22 = SSL (verified visually below)
 void LocalRankedPlugin::FillRating(uintptr_t r, int playlist, bool updated) {
     const lr::ModeProfile& m = playlist == 10 ? profile_.m1 : profile_.m2;
-    float sigma = (float)m.sigma, mmr = (float)m.mmr, mu = (mmr - 1000.f) / 20.f + 3.f * sigma;    // mu formula assumed (not verified)
+    float sigma = (float)m.sigma, mmr = (float)m.mmr, mu = (mmr - 100.f) / 20.f;    // verified: game shows MMR = mu*20+100 (tile label 361 for mu 13.04, 160 for mu 3.0; GetMMR(mu,sigma) returns mu)
     int tier = GameTier(m), div = m.division, played = m.wins + m.losses, place = (std::min)(m.placement, 10), zero = 0;
     WrRaw(r + 0, &mu, 4); WrRaw(r + 4, &sigma, 4); WrRaw(r + 8, &tier, 4); WrRaw(r + 12, &div, 4); WrRaw(r + 16, &played, 4); WrRaw(r + 20, &place, 4); WrRaw(r + 24, &zero, 4);
     WrRaw(r + 28, &mmr, 4); WrRaw(r + 32, &playlist, 4);
     if (updated) {                                                   // previous rating (pre-match snapshot if we have one, else current)
-        int pt = prev_valid_ ? prev_tier_ : tier, pd = prev_valid_ ? prev_div_ : div; float pm = prev_valid_ ? (float)prev_mmr_ : mmr;
+        bool usePrev = prev_valid_ && playlist == prev_pl_; int pt = usePrev ? prev_tier_ : tier, pd = usePrev ? prev_div_ : div; float pm = usePrev ? (float)prev_mmr_ : mmr;
         WrRaw(r + 112, &mu, 4); WrRaw(r + 116, &sigma, 4); WrRaw(r + 120, &pt, 4); WrRaw(r + 124, &pd, 4); WrRaw(r + 128, &pm, 4);
     }
 }
@@ -491,8 +500,11 @@ void LocalRankedPlugin::HookSkillSpoof() {
     local_epic_ = gameWrapper->GetEpicID();
     LoadLocalProfile();
     std::string a = "Function ProjectX.OnlineGameSkill_X.GetUpdatedPlayerRating", b = "Function ProjectX.OnlineGameSkill_X.GetPlayerRating";
-    gameWrapper->HookEventWithCallerPost<ActorWrapper>(a, [this](ActorWrapper, void* params, std::string) {
-        if (!spoof_ || !params) return; uintptr_t p = (uintptr_t)params; int pl = Rd<int>(p + 72);
+    gameWrapper->HookEventWithCallerPost<ActorWrapper>(a, [this](ActorWrapper caller, void* params, std::string) {
+        if (!params) return; uintptr_t p = (uintptr_t)params; int pl = Rd<int>(p + 72);
+        if (!have_uid_ && Rd<uint8_t>(p + 64) == 11 && RawEpic(p) == local_epic_) { RdRaw(p, local_uid_, 72); have_uid_ = true; skill_obj_ = caller.memory_address; Log("captured local UniqueNetId + skill object"); }
+        if (RawEpic(p) == local_epic_ && (pl == 10 || pl == 11)) { char gb[200]; snprintf(gb, sizeof gb, "GETTER GetUpdatedPlayerRating pl=%d native result: tier=%d div=%d played=%d place=%d mmr=%.1f mu=%.2f sigma=%.2f", pl, Rd<int>(p + 88), Rd<int>(p + 92), Rd<int>(p + 96), Rd<int>(p + 100), Rd<float>(p + 108), Rd<float>(p + 80), Rd<float>(p + 84)); LogT(gb); }
+        if (!spoof_) return;
         if ((pl == 10 || pl == 11) && RawEpic(p) == local_epic_) FillRating(p + 80, pl, true);
     });
     gameWrapper->HookEventWithCallerPost<ActorWrapper>(b, [this](ActorWrapper, void* params, std::string) {
@@ -501,4 +513,112 @@ void LocalRankedPlugin::HookSkillSpoof() {
     });
     hooked_.push_back(a); hooked_.push_back(b);
     Log("spoof hooks registered; local epic id len=" + std::to_string(local_epic_.size()));
+}
+
+// Populate the game's own skill cache by calling OnlineGameSkill_X.CacheSkill(UpdatedPlayerSkillRating@0, int Playlist@136) (frame 140) via ProcessEvent.
+void LocalRankedPlugin::CacheLocalSkill() {
+    if (!UeInit()) return;
+    if (!have_uid_ || !skill_obj_) { Log("cache_skill: no captured UniqueNetId yet (run lr_spoof then lr_update_skill first)"); return; }
+    LoadLocalProfile();
+    uintptr_t cls = Rd<uintptr_t>(skill_obj_ + 0x50); uintptr_t fn = FindFunction(cls, "CacheSkill");
+    if (!fn) { Log("cache_skill: CacheSkill not found on " + FName(Rd<uint32_t>(cls + 0x48))); return; }
+    int frame = (std::max)(Rd<int>(fn + 0x90), 140);
+    for (int pl : {10, 11}) {
+        std::vector<uint8_t> parms(frame, 0); uintptr_t b = (uintptr_t)parms.data();
+        FillRating(b, pl, true);
+        memcpy(parms.data() + 40, local_uid_, 72);
+        // the captured FString buffer was freed after the original call: point at our own persistent buffer (the engine deep-copies it into the cache)
+        epic_w_.assign(local_epic_.begin(), local_epic_.end()); epic_w_.push_back(0);
+        *(uintptr_t*)(parms.data() + 40 + 48) = (uintptr_t)epic_w_.data(); *(int*)(parms.data() + 40 + 56) = (int)epic_w_.size(); *(int*)(parms.data() + 40 + 60) = (int)epic_w_.size();
+        *(int*)(parms.data() + 136) = pl;
+        bool ok = CallProcessEvent(skill_obj_, fn, parms.data());
+        Log("cache_skill: playlist " + std::to_string(pl) + " via " + FName(Rd<uint32_t>(cls + 0x48)) + " ok=" + std::to_string(ok));
+    }
+}
+
+// ===================== natural match end -> local MMR -> native skill update =====================
+static std::map<std::string, std::string> ReadKV(const std::string& path) {
+    std::map<std::string, std::string> m; std::ifstream f(path); std::string l;
+    while (std::getline(f, l)) { while (!l.empty() && (l.back() == (char)13 || l.back() == ' ')) l.pop_back(); auto e = l.find('='); if (e != std::string::npos) m[l.substr(0, e)] = l.substr(e + 1); }
+    return m;
+}
+static std::vector<std::string> SplitBar(const std::string& s) { std::vector<std::string> r; std::string t; for (char ch : s) { if (ch == '|') { r.push_back(t); t.clear(); } else t += ch; } r.push_back(t); return r; }
+
+void LocalRankedPlugin::RankSync() {
+    if (!UeInit()) return;
+    HookMatchEnd(); HookSkillSpoof(); spoof_ = false;                               // getter hook captures the local UniqueNetId (no return-value writing needed any more)
+    if (!have_uid_) UpdateRowSkill();
+    CacheLocalSkill(); UpdateRowSkill();
+}
+
+void LocalRankedPlugin::HookMatchEnd() {
+    if (match_end_hooked_) return; match_end_hooked_ = true;
+    std::string a = "Function TAGame.GameEvent_Soccar_TA.EventMatchEnded", b = "Function TAGame.GameEvent_Soccar_TA.OnMatchEnded";
+    gameWrapper->HookEventWithCallerPost<ActorWrapper>(a, [this](ActorWrapper, void* params, std::string) { if (params) OnMatchEnd(Rd<uintptr_t>((uintptr_t)params), "EventMatchEnded"); });
+    gameWrapper->HookEventWithCallerPost<ActorWrapper>(b, [this](ActorWrapper caller, void*, std::string) { OnMatchEnd(caller.memory_address, "OnMatchEnded"); });
+    hooked_.push_back(a); hooked_.push_back(b);
+    Log("match-end hooks registered");
+}
+
+void LocalRankedPlugin::OnMatchEnd(uintptr_t ge, const char* via) {
+    if (match_end_done_ || !local_match_active_ || !ge) return;
+    auto kv = ReadKV(root_ + "/runtime/match_summary.txt");
+    if (kv.empty()) { Log("match_end: no runtime/match_summary.txt"); return; }
+    uintptr_t win = Rd<uintptr_t>(ge + 2600);                        // GameEvent_Soccar_TA.MatchWinner (Team_TA*)
+    if (!win) win = Rd<uintptr_t>(ge + 2592);                        // GameWinner
+    if (!win) { Log(std::string("match_end via ") + via + ": winner not set yet"); return; }
+    match_end_done_ = true; local_match_active_ = false;
+    int widx = Rd<int>(win + 640), wscore = Rd<int>(win + 636);       // Team_TA.TeamIndex / Score
+    int pl = std::stoi(kv["playlist"]); bool won = widx == std::stoi(kv["human_team"]);
+    LoadLocalProfile(); lr::ModeProfile& m = pl == 10 ? profile_.m1 : profile_.m2;
+    prev_tier_ = GameTier(m); prev_div_ = m.division; prev_mmr_ = m.mmr; prev_valid_ = true; prev_pl_ = pl;
+    double mate = std::stod(kv["mate_avg_mmr"]), oppAvg = std::stod(kv["opp_avg_mmr"]), teamAvg = mate > 0 ? (m.mmr + mate) / 2.0 : m.mmr;
+    lr::Rank before{m.tier, m.division};
+    lr::Update u = lr::ApplyResult(m, pl, won, teamAvg, oppAvg);
+    SaveLocalProfile();
+    lr::Rank after{m.tier, m.division};
+    char hb[900]; snprintf(hb, sizeof hb, "{\"ts\":%lld,\"playlist\":%d,\"won\":%s,\"winner_team\":%d,\"winner_score\":%d,\"mmr_before\":%.1f,\"mmr_after\":%.1f,\"delta\":%.1f,\"rank_before\":\"%s\",\"rank_after\":\"%s\",\"team_avg\":%.1f,\"opp_avg\":%.1f,\"promoted\":%s,\"demoted\":%s,\"division_up\":%s,\"division_down\":%s,\"opp0\":\"%s\"}",
+        (long long)time(nullptr), pl, won ? "true" : "false", widx, wscore, u.prev, u.next, u.delta, lr::RankString(before).c_str(), lr::RankString(after).c_str(), teamAvg, oppAvg,
+        u.promoted ? "true" : "false", u.demoted ? "true" : "false", u.divisionUp ? "true" : "false", u.divisionDown ? "true" : "false", kv.count("opp0") ? kv["opp0"].c_str() : "");
+    lr::AppendHistory(root_ + "/data/match_history.jsonl", hb);
+    Log(std::string("MATCH END via ") + via + ": " + (won ? "WIN" : "LOSS") + " mmr " + std::to_string((int)u.prev) + " -> " + std::to_string((int)u.next) + " (" + std::to_string(u.delta) + ") " + lr::RankString(before) + " -> " + lr::RankString(after) + (u.promoted ? " PROMOTED" : "") + (u.demoted ? " DEMOTED" : "") + (u.divisionUp ? " DIVISION-UP" : "") + (u.divisionDown ? " DIVISION-DOWN" : ""));
+    // put the new rating into the game's own skill cache, then let the game's own post-match handler fire (EventPlayerSkillUpdated -> promotion UI)
+    CacheLocalSkill(); UpdateRowSkill();
+    if (have_uid_) {
+        uintptr_t fn = FindFunction(Rd<uintptr_t>(ge + 0x50), "HandlePlayerSkillUpdated");
+        if (fn) {
+            std::vector<uint8_t> parms((std::max)(Rd<int>(fn + 0x90), 216), 0);
+            memcpy(parms.data(), local_uid_, 72);
+            epic_w_.assign(local_epic_.begin(), local_epic_.end()); epic_w_.push_back(0);
+            for (int off : {0, 72 + 40}) { *(uintptr_t*)(parms.data() + off + 48) = (uintptr_t)epic_w_.data(); *(int*)(parms.data() + off + 56) = (int)epic_w_.size(); *(int*)(parms.data() + off + 60) = (int)epic_w_.size(); }
+            FillRating((uintptr_t)parms.data() + 72, pl, true); memcpy(parms.data() + 72 + 40, local_uid_, 40 + 0); memcpy(parms.data() + 72 + 40, local_uid_, 72);
+            *(uintptr_t*)(parms.data() + 72 + 40 + 48) = (uintptr_t)epic_w_.data(); *(int*)(parms.data() + 72 + 40 + 56) = (int)epic_w_.size(); *(int*)(parms.data() + 72 + 40 + 60) = (int)epic_w_.size();
+            bool ok = CallProcessEvent(ge, fn, parms.data());
+            Log(std::string("HandlePlayerSkillUpdated called ok=") + std::to_string(ok));
+        } else Log("HandlePlayerSkillUpdated not found");
+    } else Log("match_end: local UniqueNetId not captured; run lr_rank_sync first");
+    auto cv = cvarManager->getCvar("lr_reveal_archetype");
+    if (cv && cv.getBoolValue()) {
+        std::string text;
+        for (int i = 0; i < 4; ++i) {
+            auto it = kv.find("opp" + std::to_string(i)); if (it == kv.end()) break; auto f = SplitBar(it->second);
+            if (f.size() >= 5) text += std::string(text.empty() ? "" : "; ") + "Opponent: " + f[0] + " [Archetype #" + f[1].substr(f[1].size() > 1 ? 1 : 0) + ": " + f[2] + " | " + f[4] + " MMR]";
+        }
+        char dl[40]; snprintf(dl, sizeof dl, " (%+.0f MMR)", u.delta); text += dl;
+        Log("REVEAL " + text); gameWrapper->Toast("Local Ranked", text, "default", 10.0f);
+    }
+}
+
+void LocalRankedPlugin::MmrProbe() {   // GetMMR(Mu@0,Sigma@4)->float@8 ; GetConservativeMMR same layout (signatures from UE3_SIGNATURES_GENERATED.md)
+    if (!UeInit() || !skill_obj_) { Log("mmr_probe: need lr_rank_sync first"); return; }
+    uintptr_t cls = Rd<uintptr_t>(skill_obj_ + 0x50);
+    const char* names[] = {"GetMMR", "GetConservativeMMR"}; float pairs[][2] = {{13.04f, 2.5f}, {3.f, 6.f}, {15.f, 2.5f}, {0.f, 8.333f}, {25.f, 8.333f}};
+    for (const char* n : names) {
+        uintptr_t fn = FindFunction(cls, n); if (!fn) { Log(std::string("mmr_probe: no ") + n); continue; }
+        for (auto& pr : pairs) {
+            std::vector<uint8_t> parms((std::max)(Rd<int>(fn + 0x90), 16), 0); memcpy(parms.data(), &pr[0], 4); memcpy(parms.data() + 4, &pr[1], 4);
+            bool ok = CallProcessEvent(skill_obj_, fn, parms.data()); float r = 0; memcpy(&r, parms.data() + 8, 4);
+            char b[160]; snprintf(b, sizeof b, "mmr_probe %s(mu=%.3f, sigma=%.3f) -> %.3f ok=%d", n, pr[0], pr[1], r, (int)ok); Log(b);
+        }
+    }
 }

@@ -101,3 +101,10 @@ anked modeotpack	orch-archive`.
 - `plugin/MMRCalculator.{h,cpp}` + `MmrTables.h` (generated from config/mmr_thresholds.json by scripts/gen_mmr_header.py) + `mmr_test.cpp`: settled equal match +-9, placement K=60 first match (+-30), sigma 8.333->2.5 over 10 matches, promotion at tier start, demotion buffer 12 (inside 10-15), profile save/load round trip. All pass; a deliberate mutation (settled delta 9->10) made 6 checks fail, so the tests do detect regressions. Model assumptions NOT verified against the real game: logistic scale 400, K=18*sigma/2.5, 4 equal divisions per tier, default start MMR 600, game tier numbering (0 unranked, 1=Bronze I, assumed).
 - Plugin additions: `lr_skill_trace`, `lr_update_skill`, `lr_spoof`, `lr_profile_set`. Epic account IDs are masked in logs; `logs/ue3/plugin.log` is no longer tracked by git.
 - Result: tiles do NOT yet show local rank (spoof write ineffective). Remaining Phase 4 items listed in UE3_HOOKS_REFERENCE.md.
+
+## Phase 4 continuation (2026-12-06)
+- Plugin rebuilt several times (LocalRankedPlugin.dll 285 KB): new commands `lr_cache_skill`, `lr_rank_sync`, `lr_hook_end`, CVar `lr_reveal_archetype`; `roll_match.py` now takes the profile MMR from the plugin, writes `runtime/match_summary.txt`, and supports `data/fast_match.flag` (OneGoal). pytest roll_match 5 passed.
+- Fresh game launched via `scripts/launch_match.py`; BakkesMod.exe restarted (old instance had not injected); plugin hot-loaded.
+- Result: tile rows verified by memory read (scripts/rows_dump.py); natural 1v1 end verified (MATCH END log, profile, history, reveal). Native promotion/division screen NOT seen. Scoreboard spoof not done.
+- Test data (profile 1120, history line) deleted afterwards so the real profile starts fresh at 600; fast_match.flag removed.
+- Process note: editing plugin/LocalRankedPlugin.cpp with Python text mode corrupted two char literals that held raw CR bytes; fixed to '\r' and rebuilt (always edit this file in binary mode).

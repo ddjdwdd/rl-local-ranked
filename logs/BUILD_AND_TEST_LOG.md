@@ -54,3 +54,23 @@ Cold start (first run): Ripple 23.7 s, Ducky 9.6 s, Rain 10.6 s; warm 1-3 s.
 - RocketLeague.exe (64-bit, DX11, Cooked) + RLBotServer running. `launch_match.py config/matches/test_psyonix_1v1.toml 10`: match_started True in 2.0 s, players 2, phase Active.
 - packets_per_s measured = 62.0 (requested RLBot_PacketSendRate=240). UNVERIFIED why lower (window unfocused/throttled? python handler?). Investigate before MetaBot live test.
 - Not yet: MetaBot vs Psyonix live, flip-reset check, CPU load.
+
+### Live in-game results (2026-12-06, RL 64-bit Epic, -rlbot, window 1286x749, FPS cap raised to 240 by user)
+- Packet rate: 118.4 /s (Psyonix test) after the user lifted the 60 FPS cap (earlier 62/s was the cap). In-game RLBot overlay showed `120hz 99% Good p95 8.5ms p99 8.7ms` (game-side tick timing, read from screenshot logs/screenshots/live_meta_vs_psyonix_check.png). Over all live runs 110-118 packets/s.
+- Launch bugs fixed: (1) match toml/bot.toml need valid TOML (no BOM, forward slashes); (2) server run_command must not contain unquoted spaces -> `.venv\Scripts\python.exe -u -m meta_agent.meta_bot` with root_dir; (3) Nexto launched by the server runs from its bot folder, so `../../torch-archive` failed (ModuleNotFoundError torch) -> junctions `D:anked mode	orch-archive` and `D:anked mode\RLBot5_data	orch-archive` -> `D:anked modeotpack	orch-archive`.
+- MetaBot live (BASE Megabyte, GROUND Nexto, AERIAL ChronosV2, DEFENSE Rain): per-tick `mux.step` vs Nexto, 11213 ticks: p50 0.213, p95 0.302, p99 0.370, max 0.573 ms; vs Psyonix Pro, 6625 ticks: p50 0.207, p99 0.348, max 0.663 ms. Roles used vs Nexto: GROUND 8560, DEFENSE 1739, AERIAL 887, BASE 27. NOTE: this is the Python mux step only; the reply latency of children is measured in the earlier synthetic benchmark.
+- CPU during live play (sum over cores, % of one core; 16 cores): game ~180-210 mean (max ~265), RLBotServer ~5-6, bot processes ~9-22 mean (max 98 during startup). Measured by scripts/observe_match.py (psutil, 1 s samples).
+- MetaBot vs Psyonix Pro: 2-0 in 45 s. MetaBot vs Nexto: 1-0 in 90 s.
+- Kilobyte ladder (scripts/ladder.py, 75 s per level, MetaBot blue vs Kilobyte --skill N, one sample each, NOT a rank measurement):
+  | Kilobyte level | score MetaBot-Kilobyte | opp touches |
+  |---|---|---|
+  | Bronze I (1) | 4-0 | 4 |
+  | Gold I (7) | 1-1 | 17 |
+  | Platinum I (10) | 2-1 | 14 |
+  | Diamond I (13) | 2-0 | 25 |
+  | Champion I (16) | 2-1 | 18 |
+  | Grand Champion I (19) | 2-1 | 23 |
+  | SSL (22) | 2-1 | 26 |
+  UNVERIFIED: that `--skill N` was applied as intended (opponent names come from my toml; the flag was only passed via run_command). Opp touch count rising with level is consistent but weak evidence.
+- Chronos vs Nexto 150 s: Chronos 7-1, 0 flip-reset candidates. Ducky vs Nexto 150 s: 2-2, 0 flip-reset candidates. Detector = airborne has_dodged/has_double_jumped True->False. **Flip resets NOT verified**: none seen in 300 s; detector itself never exercised on a known reset.
+- Raw files: logs/live/*.json, screenshots logs/screenshots/live_*.png (captured with PowerShell GDI; computer-use cannot grant Rocket League because it is not in the Start-menu app list).

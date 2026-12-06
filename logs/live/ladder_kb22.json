@@ -1,0 +1,46 @@
+{
+  "match_started": true,
+  "start_s": 4.5,
+  "seconds": 75.0,
+  "packets_per_s": 117.4,
+  "cpu_pct_sum_over_cores": {
+    "bots": {
+      "mean": 23.7,
+      "max": 53.1
+    },
+    "game": {
+      "mean": 208.5,
+      "max": 256.2
+    },
+    "server": {
+      "mean": 6.9,
+      "max": 23.4
+    }
+  },
+  "cores": 16,
+  "players": [
+    {
+      "name": "MetaBot",
+      "ticks_onground": 5760,
+      "ticks_air": 3051,
+      "max_z": 921,
+      "touches": 18,
+      "dodges": 13,
+      "double_jumps": 4
+    },
+    {
+      "name": "Kilobyte SSL",
+      "ticks_onground": 5387,
+      "ticks_air": 3424,
+      "max_z": 2005,
+      "touches": 26,
+      "dodges": 12,
+      "double_jumps": 2
+    }
+  ],
+  "flip_reset_candidates": [],
+  "score": [
+    2,
+    1
+  ]
+}

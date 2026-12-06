@@ -1,0 +1,46 @@
+{
+  "match_started": true,
+  "start_s": 4.0,
+  "seconds": 150.1,
+  "packets_per_s": 118.3,
+  "cpu_pct_sum_over_cores": {
+    "bots": {
+      "mean": 8.5,
+      "max": 29.7
+    },
+    "game": {
+      "mean": 205.7,
+      "max": 264.1
+    },
+    "server": {
+      "mean": 6.4,
+      "max": 23.4
+    }
+  },
+  "cores": 16,
+  "players": [
+    {
+      "name": "Ducky",
+      "ticks_onground": 11750,
+      "ticks_air": 6003,
+      "max_z": 2000,
+      "touches": 35,
+      "dodges": 17,
+      "double_jumps": 7
+    },
+    {
+      "name": "Nexto",
+      "ticks_onground": 11894,
+      "ticks_air": 5859,
+      "max_z": 1092,
+      "touches": 76,
+      "dodges": 25,
+      "double_jumps": 3
+    }
+  ],
+  "flip_reset_candidates": [],
+  "score": [
+    2,
+    2
+  ]
+}

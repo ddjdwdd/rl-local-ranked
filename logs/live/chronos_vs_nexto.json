@@ -1,0 +1,46 @@
+{
+  "match_started": true,
+  "start_s": 4.0,
+  "seconds": 150.1,
+  "packets_per_s": 116.6,
+  "cpu_pct_sum_over_cores": {
+    "bots": {
+      "mean": 9.0,
+      "max": 32.8
+    },
+    "game": {
+      "mean": 201.9,
+      "max": 245.3
+    },
+    "server": {
+      "mean": 5.8,
+      "max": 28.1
+    }
+  },
+  "cores": 16,
+  "players": [
+    {
+      "name": "ChronosV2.1",
+      "ticks_onground": 9662,
+      "ticks_air": 7833,
+      "max_z": 1987,
+      "touches": 105,
+      "dodges": 33,
+      "double_jumps": 3
+    },
+    {
+      "name": "Nexto",
+      "ticks_onground": 10908,
+      "ticks_air": 6587,
+      "max_z": 958,
+      "touches": 26,
+      "dodges": 29,
+      "double_jumps": 0
+    }
+  ],
+  "flip_reset_candidates": [],
+  "score": [
+    7,
+    1
+  ]
+}

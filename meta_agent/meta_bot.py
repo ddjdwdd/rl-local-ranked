@@ -1,5 +1,7 @@
 """RLBot v5 bot: one car driven by a Mux over several child bot processes."""
+import json
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -24,12 +26,24 @@ class MetaBot(Bot):
         with ThreadPoolExecutor(len(self.hosts)) as ex:  # children take 1-25 s to boot; do it in parallel
             list(ex.map(lambda h: h.start(timeout=180), self.hosts.values()))
         self.mux = Mux(self.hosts, MuxConfig(), self.index)
+        self._step_ms = []
+        self._roles = {}
         self.logger.info("MetaBot ready with roles: %s", [r.name for r in self.hosts])
 
     def get_output(self, packet: flat.GamePacket) -> flat.ControllerState:
-        return self.mux.step(packet)
+        t0 = time.perf_counter()
+        out = self.mux.step(packet)
+        self._step_ms.append((time.perf_counter() - t0) * 1000)
+        r = self.mux.active_role.name
+        self._roles[r] = self._roles.get(r, 0) + 1
+        return out
 
     def retire(self):
+        ms = sorted(getattr(self, "_step_ms", []))
+        if ms:
+            q = lambda p: ms[min(len(ms) - 1, int(p * len(ms)))]
+            out = {"ticks": len(ms), "p50": q(.5), "p95": q(.95), "p99": q(.99), "max": ms[-1], "roles": self._roles}
+            Path(os.environ.get("META_STATS", DEFAULT_ROSTER.parent.parent / "runtime" / "meta_stats.json")).write_text(json.dumps(out))
         for h in getattr(self, "hosts", {}).values():
             h.stop()
 

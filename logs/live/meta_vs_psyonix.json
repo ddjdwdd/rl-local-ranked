@@ -1,0 +1,46 @@
+{
+  "match_started": true,
+  "start_s": 9.5,
+  "seconds": 45.0,
+  "packets_per_s": 117.1,
+  "cpu_pct_sum_over_cores": {
+    "bots": {
+      "mean": 21.6,
+      "max": 50.0
+    },
+    "game": {
+      "mean": 204.0,
+      "max": 235.9
+    },
+    "server": {
+      "mean": 5.3,
+      "max": 18.8
+    }
+  },
+  "cores": 16,
+  "players": [
+    {
+      "name": "MetaBot",
+      "ticks_onground": 3417,
+      "ticks_air": 1857,
+      "max_z": 1751,
+      "touches": 8,
+      "dodges": 7,
+      "double_jumps": 1
+    },
+    {
+      "name": "Wolfman",
+      "ticks_onground": 4698,
+      "ticks_air": 576,
+      "max_z": 582,
+      "touches": 5,
+      "dodges": 1,
+      "double_jumps": 0
+    }
+  ],
+  "flip_reset_candidates": [],
+  "score": [
+    2,
+    0
+  ]
+}

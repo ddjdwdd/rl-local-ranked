@@ -45,3 +45,6 @@ Glicko-2/TrueSkill style: +/-9 for a settled equal match; 10 placement matches w
 
 ## Disk rule (user, 2026-12-06) — C: is nearly full
 Use D: for everything: installs, venv, pip cache (`PIP_CACHE_DIR=D:\ranked mode\cache\pip`), TEMP/TMP (`D:\ranked mode\tmp`), RLBot, bots, build output. Use C: only if absolutely unavoidable, and log why in BUILD_AND_TEST_LOG.md.
+
+## Screenshot rule (user, 2026-12-06)
+Whenever a live Rocket League window is running and a screenshot would give easy-to-access information (match state, scoreboard, bot names, errors, menus), take one with computer use (`mcp__computer-use__screenshot`) and save it under `logs/screenshots/`. Do it at the start and end of every live test, and whenever data looks suspicious. Check the screenshot before claiming what is in the game.

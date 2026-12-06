@@ -1,8 +1,8 @@
-# GEMINI_INSTRUCTIONS (sync mirror) — last sync: Phase 1, 2026-12-06
+# GEMINI_INSTRUCTIONS (sync mirror) — last sync: Phase 1 complete, 2026-12-06
 
 Project: rl-local-ranked (OfflinePsyNet): offline Local Ranked Mode for non-EAC Rocket League. Rules: never guess, mark unverified; use D: not C:.
 
-Phase status: 0 done, 0.5 approved, **1 mostly done (router + multiplexer built and benchmarked; live game launch BLOCKED on Epic UAC prerequisite)**.
+Phase status: 0 done, 0.5 approved, **1 done (router + multiplexer built; live -rlbot matches run at ~118 pkts/s, MetaBot step p99 0.37 ms; Kilobyte ladder run; flip resets of Chronos/Ducky NOT verified)**.
 
 Environment: RL = D:\epic\rocketleague\Binaries\Win64\RocketLeague.exe (launched by RLBotServer Epic path with -rlbot args, non-EAC). BakkesMod D:\BakkesMod. Python 3.12 venv .venv. MSVC at D:\VS2022BuildTools, CMake installed. RLBotServer v5.0.1 at D:\ranked mode\RLBot5_data\bin (junction at %LOCALAPPDATA%\RLBot5). Botpack r-59 at D:\ranked mode\botpack.
 
@@ -10,4 +10,4 @@ Architecture (built): meta_agent/ = Router (roles BASE/GROUND/AERIAL/DEFENSE, Ai
 
 Benchmarks: every botpack child answers 120 Hz ticks with p99 1.1-4.8 ms round trip; whole mux step with 4 real children p99 0.29 ms, max 0.67 ms.
 
-Open items: (1) approve UAC so Epic can install EAC prereq, then live 1v1 test; (2) verify flip resets of Chronos/Ducky in game; (3) true Softmax-T: Ripple ONNX exposes `logits` [276]; GGLBot .lt need a Python obs/action port; (4) arenas season pool unverified; (5) Phase 2 needs BakkesMod plugin build (MSVC ready).
+Open items: (1) next = Phase 2 BakkesMod plugin; (2) verify flip resets of Chronos/Ducky in game; (3) true Softmax-T: Ripple ONNX exposes `logits` [276]; GGLBot .lt need a Python obs/action port; (4) arenas season pool unverified; (5) Phase 2 needs BakkesMod plugin build (MSVC ready).

@@ -1,0 +1,21 @@
+[rlbot]
+launcher = "Epic"
+auto_start_agents = true
+wait_for_agents = true
+
+[match]
+game_mode = "Soccar"
+game_map_upk = "Stadium_P"
+skip_replays = true
+start_without_countdown = false
+existing_match_behavior = "Restart"
+enable_rendering = false
+enable_state_setting = true
+
+[[cars]]
+team = 0
+config_file = "D:/ranked mode/rl-local-ranked/meta_agent/bot.toml"
+
+[[cars]]
+team = 1
+config_file = "D:/ranked mode/botpack/Nexto/bot.toml"

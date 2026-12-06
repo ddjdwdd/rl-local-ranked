@@ -1,0 +1,9 @@
+[settings]
+agent_id = "meta/ranked"
+name = "MetaBot"
+root_dir = "D:/ranked mode/rl-local-ranked"
+run_command = '.venv\Scripts\python.exe -u -m meta_agent.meta_bot'
+
+[details]
+description = "Multi-process input multiplexer over several RLBot child bots"
+language = "Python"

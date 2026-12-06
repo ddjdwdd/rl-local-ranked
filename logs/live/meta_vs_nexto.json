@@ -1,0 +1,46 @@
+{
+  "match_started": true,
+  "start_s": 0.5,
+  "seconds": 90.0,
+  "packets_per_s": 113.9,
+  "cpu_pct_sum_over_cores": {
+    "game": {
+      "mean": 210.2,
+      "max": 254.7
+    },
+    "bots": {
+      "mean": 15.6,
+      "max": 98.4
+    },
+    "server": {
+      "mean": 6.0,
+      "max": 15.6
+    }
+  },
+  "cores": 16,
+  "players": [
+    {
+      "name": "MetaBot",
+      "ticks_onground": 6998,
+      "ticks_air": 3259,
+      "max_z": 1987,
+      "touches": 123,
+      "dodges": 11,
+      "double_jumps": 4
+    },
+    {
+      "name": "Nexto",
+      "ticks_onground": 6949,
+      "ticks_air": 3308,
+      "max_z": 2038,
+      "touches": 73,
+      "dodges": 13,
+      "double_jumps": 2
+    }
+  ],
+  "flip_reset_candidates": [],
+  "score": [
+    1,
+    0
+  ]
+}

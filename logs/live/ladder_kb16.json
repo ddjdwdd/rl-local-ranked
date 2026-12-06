@@ -1,0 +1,46 @@
+{
+  "match_started": true,
+  "start_s": 4.5,
+  "seconds": 75.0,
+  "packets_per_s": 117.4,
+  "cpu_pct_sum_over_cores": {
+    "bots": {
+      "mean": 20.7,
+      "max": 45.2
+    },
+    "game": {
+      "mean": 205.1,
+      "max": 248.4
+    },
+    "server": {
+      "mean": 5.8,
+      "max": 28.1
+    }
+  },
+  "cores": 16,
+  "players": [
+    {
+      "name": "MetaBot",
+      "ticks_onground": 5446,
+      "ticks_air": 3367,
+      "max_z": 1984,
+      "touches": 17,
+      "dodges": 17,
+      "double_jumps": 0
+    },
+    {
+      "name": "Kilobyte C1",
+      "ticks_onground": 5533,
+      "ticks_air": 3280,
+      "max_z": 805,
+      "touches": 18,
+      "dodges": 12,
+      "double_jumps": 1
+    }
+  ],
+  "flip_reset_candidates": [],
+  "score": [
+    2,
+    1
+  ]
+}

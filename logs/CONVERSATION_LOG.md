@@ -22,3 +22,8 @@
 **User:** "hello i just woke up can continue".
 **Actions:** ran launch_match.py: RL launched under -rlbot, Psyonix 1v1 started and Active, 2 players, 62 pkts/s (below 240 requested; cause unverified).
 **Next:** diagnose packet rate; run MetaBot vs Psyonix; verify flip resets.
+
+## 2026-12-06 turn 5 (Phase 1 live)
+**User:** FPS cap raised; asked: re-measure rate, live MetaBot vs bot with CPU/latency, Chronos/Ducky flip-reset check, finish Phase 1 logs. Mid-turn: screenshot rule in CLAUDE.md; "is meta bot ml or hc" (router rules are hard-coded, driving is ML children); use stronger opponent than Wolfman -> Nexto; MetaBot vs Kilobyte ladder.
+**Actions/findings:** see BUILD_AND_TEST_LOG.md "Live in-game results". Packet rate 118/s, MetaBot step p99 0.37 ms, ladder 7 levels, Chronos/Ducky no flip reset seen (unverified). Fixed three launch bugs (TOML, run_command spaces, Nexto torch path).
+**Next:** user decision on Phase 1 sign-off; then Phase 2 (BakkesMod plugin skeleton + UFunction dump).

@@ -4,7 +4,7 @@
 - [x] Task A scaffold (repo, CLAUDE.md, configs)
 - [x] Phase 0 env discovery (`scripts/setup_env.ps1` -> `runtime/env_discovery.json`)
 - [x] Phase 0.5 bot research (`docs/BOT_RESEARCH_REPORT.md`) — approved 2026-12-06 (Epic RocketLeague.exe, multiplexer architecture)
-- [~] Phase 1: software DONE; live -rlbot 1v1 Psyonix match VERIFIED running (2026-12-06, 62 pkts/s, rate cause unverified); MetaBot live match + flip-reset check pending
+- [x] Phase 1: router+multiplexer, tests, benchmarks, live -rlbot matches (118 pkts/s, MetaBot step p99 0.37 ms) DONE. Open caveat: flip-reset behaviour of Chronos/Ducky NOT verified (none observed in 300 s)
 - [ ] Phase 2 .. 6 not started
 
 ## Verified local paths (checked on disk 2026-12-06)
@@ -31,7 +31,7 @@
 none yet (Phase 2).
 
 ## Active blockers / open questions
-1. **Epic prerequisite UAC (PQE1223)** blocks any Rocket League launch via the Epic launcher; needs one approval on the PC. Until then no live `-rlbot` match, no flip-reset check, no in-game verification.
+1. (resolved 2026-12-06) **Epic prerequisite UAC (PQE1223)** blocks any Rocket League launch via the Epic launcher; needs one approval on the PC. Until then no live `-rlbot` match, no flip-reset check, no in-game verification.
 2. True Softmax-T only for Ripple (ONNX `logits`); GGLBot `.lt` models need a Python port of the C++ obs/action code.
 3. No verified flip-reset bot (Chronos/Ducky to be checked in game).
 4. Season 23 competitive map pool unverified.
@@ -53,3 +53,11 @@ none yet (Phase 2).
 - Phase 1 bots in roster: BASE Megabyte (`--no-ui`), GROUND Nexto, AERIAL ChronosV2, DEFENSE Rain. Ducky, KilobyteReduced, Ripple, LeBot, SeerV6 also benchmarked OK. GGLBot accepts `--skill 0..22` (22 levels, likely maps 1:1 to B1..SSL; unverified) and `--no-ui`.
 - Bots resolve `../../torch-archive` relative to their exe folder, so children must run with cwd = exe folder.
 - Verified map UPK ids come from rlbot lib; S23 competitive pool still unverified.
+
+## Live results 2026-12-06
+- Live -rlbot works: RL 64-bit Epic launched by RLBotServer; packet rate 110-118/s with FPS cap 240 (cap 60 gave 62/s).
+- MetaBot live: mux.step p50 0.21 / p99 0.37 / max 0.57 ms over 11213 ticks; CPU game ~200% (of 1600), bots ~9-22%.
+- Kilobyte ladder (Bronze I..SSL): MetaBot 4-0, 1-1, 2-1, 2-0, 2-1, 2-1, 2-1 (75 s each, one sample, see BUILD_AND_TEST_LOG).
+- Launch rules: no BOM / forward slashes in toml; run_command without spaces in path; Nexto needs junction `D:anked mode	orch-archive`.
+- Match configs: config/matches/test_*.toml; scripts: observe_match.py, ladder.py. Screenshots via PowerShell GDI (computer-use cannot see RL).
+- Next: Phase 2 BakkesMod plugin + UFunction dump.

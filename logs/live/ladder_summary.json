@@ -1,0 +1,428 @@
+[
+  {
+    "level": 1,
+    "tier": "B1",
+    "match_started": true,
+    "start_s": 0.5,
+    "seconds": 75.0,
+    "packets_per_s": 110.1,
+    "cpu_pct_sum_over_cores": {
+      "bots": {
+        "mean": 5.2,
+        "max": 29.7
+      },
+      "game": {
+        "mean": 224.2,
+        "max": 1310.9
+      },
+      "server": {
+        "mean": 5.2,
+        "max": 23.4
+      }
+    },
+    "cores": 16,
+    "players": [
+      {
+        "name": "MetaBot",
+        "ticks_onground": 5382,
+        "ticks_air": 2876,
+        "max_z": 2027,
+        "touches": 48,
+        "dodges": 12,
+        "double_jumps": 1
+      },
+      {
+        "name": "Kilobyte B1",
+        "ticks_onground": 6133,
+        "ticks_air": 2125,
+        "max_z": 439,
+        "touches": 4,
+        "dodges": 2,
+        "double_jumps": 1
+      }
+    ],
+    "flip_reset_candidates": [],
+    "score": [
+      4,
+      0
+    ],
+    "meta_step_ms": {
+      "ticks": 6970,
+      "p50": 0.20519999816315249,
+      "p95": 0.26730000536190346,
+      "p99": 0.3544999999576248,
+      "max": 0.7122000024537556,
+      "roles": {
+        "BASE": 27,
+        "GROUND": 5482,
+        "AERIAL": 700,
+        "DEFENSE": 761
+      }
+    }
+  },
+  {
+    "level": 7,
+    "tier": "G1",
+    "match_started": true,
+    "start_s": 4.5,
+    "seconds": 75.0,
+    "packets_per_s": 118.3,
+    "cpu_pct_sum_over_cores": {
+      "bots": {
+        "mean": 18.3,
+        "max": 39.0
+      },
+      "game": {
+        "mean": 202.3,
+        "max": 250.0
+      },
+      "server": {
+        "mean": 7.3,
+        "max": 31.2
+      }
+    },
+    "cores": 16,
+    "players": [
+      {
+        "name": "MetaBot",
+        "ticks_onground": 6608,
+        "ticks_air": 2268,
+        "max_z": 880,
+        "touches": 43,
+        "dodges": 12,
+        "double_jumps": 0
+      },
+      {
+        "name": "Kilobyte G1",
+        "ticks_onground": 6449,
+        "ticks_air": 2427,
+        "max_z": 1257,
+        "touches": 17,
+        "dodges": 9,
+        "double_jumps": 0
+      }
+    ],
+    "flip_reset_candidates": [],
+    "score": [
+      1,
+      1
+    ],
+    "meta_step_ms": {
+      "ticks": 8339,
+      "p50": 0.20300000323913991,
+      "p95": 0.2533000006224029,
+      "p99": 0.30020000122021884,
+      "max": 0.46889999794075266,
+      "roles": {
+        "BASE": 27,
+        "GROUND": 6682,
+        "AERIAL": 199,
+        "DEFENSE": 1431
+      }
+    }
+  },
+  {
+    "level": 10,
+    "tier": "P1",
+    "match_started": true,
+    "start_s": 4.5,
+    "seconds": 75.0,
+    "packets_per_s": 117.4,
+    "cpu_pct_sum_over_cores": {
+      "bots": {
+        "mean": 19.4,
+        "max": 53.0
+      },
+      "game": {
+        "mean": 199.7,
+        "max": 237.5
+      },
+      "server": {
+        "mean": 5.4,
+        "max": 26.6
+      }
+    },
+    "cores": 16,
+    "players": [
+      {
+        "name": "MetaBot",
+        "ticks_onground": 5455,
+        "ticks_air": 3356,
+        "max_z": 417,
+        "touches": 28,
+        "dodges": 17,
+        "double_jumps": 1
+      },
+      {
+        "name": "Kilobyte P1",
+        "ticks_onground": 5545,
+        "ticks_air": 3266,
+        "max_z": 1736,
+        "touches": 14,
+        "dodges": 12,
+        "double_jumps": 0
+      }
+    ],
+    "flip_reset_candidates": [],
+    "score": [
+      2,
+      1
+    ],
+    "meta_step_ms": {
+      "ticks": 7898,
+      "p50": 0.207500001124572,
+      "p95": 0.26989999605575576,
+      "p99": 0.3080000024056062,
+      "max": 2.108699998643715,
+      "roles": {
+        "BASE": 27,
+        "GROUND": 6876,
+        "AERIAL": 185,
+        "DEFENSE": 810
+      }
+    }
+  },
+  {
+    "level": 13,
+    "tier": "D1",
+    "match_started": true,
+    "start_s": 4.5,
+    "seconds": 75.0,
+    "packets_per_s": 118.2,
+    "cpu_pct_sum_over_cores": {
+      "bots": {
+        "mean": 23.3,
+        "max": 51.5
+      },
+      "game": {
+        "mean": 211.0,
+        "max": 254.7
+      },
+      "server": {
+        "mean": 7.1,
+        "max": 28.1
+      }
+    },
+    "cores": 16,
+    "players": [
+      {
+        "name": "MetaBot",
+        "ticks_onground": 6199,
+        "ticks_air": 2674,
+        "max_z": 1157,
+        "touches": 27,
+        "dodges": 12,
+        "double_jumps": 1
+      },
+      {
+        "name": "Kilobyte D1",
+        "ticks_onground": 6335,
+        "ticks_air": 2538,
+        "max_z": 631,
+        "touches": 25,
+        "dodges": 9,
+        "double_jumps": 0
+      }
+    ],
+    "flip_reset_candidates": [],
+    "score": [
+      2,
+      0
+    ],
+    "meta_step_ms": {
+      "ticks": 8413,
+      "p50": 0.20629999926313758,
+      "p95": 0.24950000079115853,
+      "p99": 0.29150000045774505,
+      "max": 0.5289999971864745,
+      "roles": {
+        "BASE": 27,
+        "GROUND": 5960,
+        "AERIAL": 1987,
+        "DEFENSE": 439
+      }
+    }
+  },
+  {
+    "level": 16,
+    "tier": "C1",
+    "match_started": true,
+    "start_s": 4.5,
+    "seconds": 75.0,
+    "packets_per_s": 117.4,
+    "cpu_pct_sum_over_cores": {
+      "bots": {
+        "mean": 20.7,
+        "max": 45.2
+      },
+      "game": {
+        "mean": 205.1,
+        "max": 248.4
+      },
+      "server": {
+        "mean": 5.8,
+        "max": 28.1
+      }
+    },
+    "cores": 16,
+    "players": [
+      {
+        "name": "MetaBot",
+        "ticks_onground": 5446,
+        "ticks_air": 3367,
+        "max_z": 1984,
+        "touches": 17,
+        "dodges": 17,
+        "double_jumps": 0
+      },
+      {
+        "name": "Kilobyte C1",
+        "ticks_onground": 5533,
+        "ticks_air": 3280,
+        "max_z": 805,
+        "touches": 18,
+        "dodges": 12,
+        "double_jumps": 1
+      }
+    ],
+    "flip_reset_candidates": [],
+    "score": [
+      2,
+      1
+    ],
+    "meta_step_ms": {
+      "ticks": 7912,
+      "p50": 0.1999000014620833,
+      "p95": 0.24649999977555126,
+      "p99": 0.29150000045774505,
+      "max": 0.5171000011614524,
+      "roles": {
+        "BASE": 27,
+        "GROUND": 6600,
+        "DEFENSE": 445,
+        "AERIAL": 840
+      }
+    }
+  },
+  {
+    "level": 19,
+    "tier": "GC1",
+    "match_started": true,
+    "start_s": 4.5,
+    "seconds": 75.0,
+    "packets_per_s": 117.4,
+    "cpu_pct_sum_over_cores": {
+      "bots": {
+        "mean": 22.0,
+        "max": 45.3
+      },
+      "game": {
+        "mean": 200.8,
+        "max": 259.4
+      },
+      "server": {
+        "mean": 4.6,
+        "max": 28.1
+      }
+    },
+    "cores": 16,
+    "players": [
+      {
+        "name": "MetaBot",
+        "ticks_onground": 5865,
+        "ticks_air": 2948,
+        "max_z": 722,
+        "touches": 17,
+        "dodges": 15,
+        "double_jumps": 0
+      },
+      {
+        "name": "Kilobyte GC1",
+        "ticks_onground": 5725,
+        "ticks_air": 3088,
+        "max_z": 542,
+        "touches": 23,
+        "dodges": 15,
+        "double_jumps": 1
+      }
+    ],
+    "flip_reset_candidates": [],
+    "score": [
+      2,
+      1
+    ],
+    "meta_step_ms": {
+      "ticks": 7908,
+      "p50": 0.2026999936788343,
+      "p95": 0.24979999579954892,
+      "p99": 0.2905000001192093,
+      "max": 0.5357000045478344,
+      "roles": {
+        "BASE": 27,
+        "GROUND": 6860,
+        "AERIAL": 1021
+      }
+    }
+  },
+  {
+    "level": 22,
+    "tier": "SSL",
+    "match_started": true,
+    "start_s": 4.5,
+    "seconds": 75.0,
+    "packets_per_s": 117.4,
+    "cpu_pct_sum_over_cores": {
+      "bots": {
+        "mean": 23.7,
+        "max": 53.1
+      },
+      "game": {
+        "mean": 208.5,
+        "max": 256.2
+      },
+      "server": {
+        "mean": 6.9,
+        "max": 23.4
+      }
+    },
+    "cores": 16,
+    "players": [
+      {
+        "name": "MetaBot",
+        "ticks_onground": 5760,
+        "ticks_air": 3051,
+        "max_z": 921,
+        "touches": 18,
+        "dodges": 13,
+        "double_jumps": 4
+      },
+      {
+        "name": "Kilobyte SSL",
+        "ticks_onground": 5387,
+        "ticks_air": 3424,
+        "max_z": 2005,
+        "touches": 26,
+        "dodges": 12,
+        "double_jumps": 2
+      }
+    ],
+    "flip_reset_candidates": [],
+    "score": [
+      2,
+      1
+    ],
+    "meta_step_ms": {
+      "ticks": 7895,
+      "p50": 0.20310000400058925,
+      "p95": 0.2519000045140274,
+      "p99": 0.3001000004587695,
+      "max": 0.5617999995592982,
+      "roles": {
+        "BASE": 27,
+        "GROUND": 5963,
+        "AERIAL": 711,
+        "DEFENSE": 1194
+      }
+    }
+  }
+]

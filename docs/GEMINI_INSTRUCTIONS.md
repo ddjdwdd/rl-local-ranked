@@ -90,3 +90,7 @@ Status: SPEC ONLY, not started. Order: finish Phase 4 first; build this in Phase
      - **Tier 2 (async local small LLM, optional/toggleable):** separate low-priority background thread, triggered ONLY during goal replays, demos or replies to human chat; calls a tiny local GGUF model (e.g. `llama.cpp` Vulkan backend so it does not compete with the CPU bot threads), prompted with live match telemetry + persona + tilt level, to produce short RL trash talk.
      - Create the JSONL dataset schema `data/toxic_chat_training.jsonl` for optional later LoRA fine-tuning.
    - Disk rule applies: model files, llama.cpp and caches go on D:.
+
+
+## Phase 5 plan (2026-12-06)
+Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxic text must show in the REAL in-game chat box — MatchComms first, else the game's own chat path via the plugin, overlay last resort) is in CLAUDE.md section "Phase 5 plan". Status: not started.

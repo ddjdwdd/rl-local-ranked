@@ -104,3 +104,7 @@ Status: SPEC ONLY, not started. Order: finish Phase 4 first; build this in Phase
 - Result: COMPETITIVE [SOLO] header, READY/Finding Player UI, ranked post-match (emblems, MMR+delta, current tier), native division-up.
 - Remaining: bot "AI" badge, PreMatchLobby, 2v2, bot reservation/UniqueId, profile reset to 600 before real use.
 - 2026-12-06 20:11: 2v2 ranked flow verified live (Party Cannon V2 bots for all 2v2 slots, user decision); placement completion screen verified (P3, 10/10); UpdatedPlayerSkillRating.MMR@28/PrevMMR@128 are mu-scale ((mmr-100)/20) — game tiles now equal plugin MMR.
+
+
+## Phase 5 plan (2026-12-06)
+Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxic text must show in the REAL in-game chat box — MatchComms first, else the game's own chat path via the plugin, overlay last resort) is in CLAUDE.md section "Phase 5 plan". Status: not started.

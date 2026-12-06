@@ -104,3 +104,6 @@ Actions/findings:
 User: "ok reset profile then do a full log that ill send to gemini".
 Actions: data/player_profile.json reset to 600 MMR / sigma 8.333 / 0 placements for 1v1 and 2v2 (history kept); lr_rank_sync pushed it to the game (season level 0). Fixed flaky test_deterministic_for_seed (ignored wall-clock `created`); pytest 51 passed x3. docs/GEMINI_INSTRUCTIONS.md rewritten as a full Phase 0-4 sync (ranked-flow internals, offsets, commands, gotchas, open items, Phase 5 spec). PROJECT_STATE: Phase 4 marked DONE.
 Next: Phase 5 when the user resends the spec prompt.
+
+## Turn — Phase 5 plan recorded (2026-12-06)
+User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5B queue UI/pause menu/offline chat, 5C toxic chat) and asked to store it in the planning file, adding: toxic chat must route to the real in-game chat if possible. Saved as CLAUDE.md "Phase 5 plan" (replaces old "Phase 5 addition"), with review notes (plugins.cfg needs OK, queue-banner fallback, forfeit rule from bytecode, archetype table shown before live, no llama.cpp download without approval). Pointers added to PROJECT_STATE + GEMINI_INSTRUCTIONS. Not started.

@@ -56,6 +56,7 @@ private:
     void OnMatchEnd(uintptr_t gameEvent, const char* via);
     void RankSync();
     void MmrProbe();
+    void SetSeasonReward(int level, int wins);
     int prev_pl_ = 0;
     bool match_end_hooked_ = false, match_end_done_ = false, local_match_active_ = false;
     std::vector<wchar_t> epic_w_;

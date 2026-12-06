@@ -131,6 +131,7 @@ void LocalRankedPlugin::onLoad() {
     cvarManager->registerNotifier("lr_rank_sync", [this](std::vector<std::string>) { RankSync(); }, "hooks + capture id + cache local rating + refresh rows", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_hook_end", [this](std::vector<std::string>) { UeInit(); HookMatchEnd(); }, "hook natural match end", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_mmr_probe", [this](std::vector<std::string>) { MmrProbe(); }, "call OnlineGameSkill_X.GetMMR / GetConservativeMMR", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_season", [this](std::vector<std::string> a) { if (a.size() >= 3) SetSeasonReward(std::stoi(a[1]), std::stoi(a[2])); }, "lr_season <level> <wins>: PlayerSeasonRewardProgress (header top-left of Competitive)", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_spoof", [this](std::vector<std::string> a) { UeInit(); HookSkillSpoof(); spoof_ = a.size() < 2 || a[1] != "off"; Log(std::string("spoof ") + (spoof_ ? "on" : "off")); }, "lr_spoof [off]", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_profile_set", [this](std::vector<std::string> a) {   // lr_profile_set <10|11> <mmr> <placement> (debug)
         if (a.size() < 4) return; LoadLocalProfile(); int pl = std::stoi(a[1]); lr::ModeProfile& m = pl == 10 ? profile_.m1 : profile_.m2;
@@ -549,6 +550,10 @@ void LocalRankedPlugin::RankSync() {
     HookMatchEnd(); HookSkillSpoof(); spoof_ = false;                               // getter hook captures the local UniqueNetId (no return-value writing needed any more)
     if (!have_uid_) UpdateRowSkill();
     CacheLocalSkill(); UpdateRowSkill();
+    LoadLocalProfile();
+    int peak = (std::max)(profile_.m1.placement >= 10 ? profile_.m1.peakTier + 1 : 0, profile_.m2.placement >= 10 ? profile_.m2.peakTier + 1 : 0);   // game tier numbering (1 = Bronze I)
+    int level = peak > 0 ? (peak - 1) / 3 + 1 : 0;                    // Bronze=1 .. Champion=6, GC=7, SSL=8 (ASSUMED mapping; check the header label on screen)
+    SetSeasonReward(level, (std::min)(10, profile_.m1.wins + profile_.m2.wins));
 }
 
 void LocalRankedPlugin::HookMatchEnd() {
@@ -620,5 +625,20 @@ void LocalRankedPlugin::MmrProbe() {   // GetMMR(Mu@0,Sigma@4)->float@8 ; GetCon
             bool ok = CallProcessEvent(skill_obj_, fn, parms.data()); float r = 0; memcpy(&r, parms.data() + 8, 4);
             char b[160]; snprintf(b, sizeof b, "mmr_probe %s(mu=%.3f, sigma=%.3f) -> %.3f ok=%d", n, pr[0], pr[1], r, (int)ok); Log(b);
         }
+    }
+}
+
+void LocalRankedPlugin::SetSeasonReward(int level, int wins) {   // PlayerSeasonRewardProgress: PlayerID@0 (72) SeasonLevel@72 SeasonLevelWins@76 (verified via ScriptStruct dump)
+    if (!UeInit() || !have_uid_ || !skill_obj_) { Log("season: need lr_rank_sync first"); return; }
+    uintptr_t cls = Rd<uintptr_t>(skill_obj_ + 0x50);
+    for (const char* n : {"SetPlayerSeasonReward", "CacheSeasonReward"}) {
+        uintptr_t fn = FindFunction(cls, n); if (!fn) { Log(std::string("season: no ") + n); continue; }
+        std::vector<uint8_t> parms((std::max)(Rd<int>(fn + 0x90), 80), 0);
+        memcpy(parms.data(), local_uid_, 72);
+        epic_w_.assign(local_epic_.begin(), local_epic_.end()); epic_w_.push_back(0);
+        *(uintptr_t*)(parms.data() + 48) = (uintptr_t)epic_w_.data(); *(int*)(parms.data() + 56) = (int)epic_w_.size(); *(int*)(parms.data() + 60) = (int)epic_w_.size();
+        *(int*)(parms.data() + 72) = level; *(int*)(parms.data() + 76) = wins;
+        bool ok = CallProcessEvent(skill_obj_, fn, parms.data());
+        Log(std::string("season: ") + n + " level=" + std::to_string(level) + " wins=" + std::to_string(wins) + " ok=" + std::to_string(ok));
     }
 }

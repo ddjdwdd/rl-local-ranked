@@ -49,3 +49,7 @@
 ## 2026-12-06 turn 10 (Phase 4 continued)
 **User:** "continue phase 4" (will resend the Phase 5 prompt later); mid-turn sent a screenshot of the post-match scoreboard.
 **Done:** tile rating injected natively via OnlineGameSkill_X.CacheSkill (verified in row memory); natural match end -> local MMR (-9.18), division down computed, profile/history saved, reveal toast/log; HandlePlayerSkillUpdated called. **Not done:** native Division Down/Promotion screen did not appear, scoreboard rank spoof, tile screenshot (Competitive page not opened), EventRankedUp/DivisionUp/CalcDivision. Next: find what triggers the native post-match rank screen (PRI_TA.ReplicateSkillTier / EventPlayerSkillUpdated listeners / GFx post-game widgets), spoof scoreboard via PRI_TA.ReplicateSkillTier per bot.
+
+## 2026-12-06 turn 11 (Phase 4: counters)
+**User:** screenshots of Competitive page; confirmed top-left season-reward header is RL's own counter and wants the BakkesMod/local data to equal it. Tile label now verified (DUEL 1110 / DOUBLES 700 after Mu=(MMR-100)/20 fix).
+**Done:** season reward injection command `lr_season` + RankSync wiring (header not yet verified on screen). Test profile deleted again. Next: user re-opens Competitive page; verify header text/level mapping; then native promotion screen, scoreboard spoof.

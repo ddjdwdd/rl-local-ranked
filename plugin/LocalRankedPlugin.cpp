@@ -184,6 +184,7 @@ void LocalRankedPlugin::UnhookAll() {
 }
 
 void LocalRankedPlugin::onUnload() {
+    if (cancel_patch_addr_) { WrRaw(cancel_patch_addr_, cancel_patch_orig_, 2); cancel_patch_addr_ = 0; }
     alive_ = false;
     UnhookAll();
     Log("LocalRankedPlugin unloaded");
@@ -417,7 +418,7 @@ int LocalRankedPlugin::SelectedCompetitive() {
 void LocalRankedPlugin::LaunchLocalMatch(int playlist) {
     std::string root = root_;
     LoadLocalProfile(); int myMmr = (int)(playlist == 10 ? profile_.m1.mmr : profile_.m2.mmr);
-    match_end_done_ = false; local_match_active_ = true;
+    match_end_done_ = false; local_match_active_ = true; local_pl_ = playlist;
     std::thread([this, playlist, root, myMmr]() {
         std::string py = root + "/.venv/Scripts/python.exe";
         std::string cmd = "\"" + py + "\" -m meta_agent.roll_match " + std::to_string(playlist) + " " + std::to_string(myMmr);
@@ -552,7 +553,7 @@ static std::vector<std::string> SplitBar(const std::string& s) { std::vector<std
 
 void LocalRankedPlugin::RankSync() {
     if (!UeInit()) return;
-    HookMatchEnd(); HookSkillSpoof(); spoof_ = false;                               // getter hook captures the local UniqueNetId (no return-value writing needed any more)
+    HookRankedInit(); HookMatchEnd(); HookSkillSpoof(); spoof_ = false;                               // getter hook captures the local UniqueNetId (no return-value writing needed any more)
     if (!have_uid_) UpdateRowSkill();
     CacheLocalSkill(); UpdateRowSkill();
     LoadLocalProfile();
@@ -710,4 +711,83 @@ void LocalRankedPlugin::ApplyRankedPlaylist(int playlist, int attempt) {   // ru
     Log("ranked_playlist: GRI.ReplicatedGamePlaylist " + std::to_string(before) + " -> " + std::to_string(playlist) + " (offset " + std::to_string(off) + ")");
     call0(gri, "HandleGamePlaylistSet"); call0(gri, "IsPlaylistRanked");
     if (ge) call0(ge, "IsPlaylistRanked");
+}
+
+// PRE hooks on the functions that choose the MatchType: make GRI_X.ReplicatedGamePlaylist the ranked playlist BEFORE GameEvent_TA.GetMatchTypeFromOptions
+// reads GetPlaylist().bRanked, so the match is created as MatchType_PublicRanked_TA (verified chain from bytecode: GetMatchTypeFromOptions -> GetPlaylist -> GRI_X.GetPlaylist -> ReplicatedGamePlaylist).
+void LocalRankedPlugin::HookRankedInit() {
+    if (ranked_init_hooked_) return; ranked_init_hooked_ = true;
+    for (const char* f : {"Function TAGame.GameEvent_TA.CreateMatchType"}) {   // GetMatchTypeFromOptions has its own PRE hook below (one PRE hook per function)
+        std::string full = f;
+        gameWrapper->HookEventWithCaller<ActorWrapper>(full, [this, full](ActorWrapper, void*, std::string) {
+            auto cv = cvarManager->getCvar("lr_ranked_playlist"); if (!local_match_active_ || !cv || !cv.getBoolValue()) return;
+            uintptr_t gcls = FindClass("GRI_TA"); int off = gcls ? PropOffset(gcls, "ReplicatedGamePlaylist") : -1; int n = 0;
+            if (off >= 0) for (uintptr_t o : Instances(gcls)) {   // write EVERY live GRI_TA (a stale one from the previous map can still exist)
+                std::string nm = FName(Rd<uint32_t>(o + 0x48)); if (nm.rfind("Default__", 0) == 0) continue;
+                uintptr_t outer = Rd<uintptr_t>(o + 0x40); int before = Rd<int>(o + off); WrRaw(o + off, &local_pl_, 4); ++n;
+                LogT("ranked_init: " + full + " -> " + nm + " (outer " + (outer ? FName(Rd<uint32_t>(outer + 0x48)) : std::string("-")) + ") ReplicatedGamePlaylist " + std::to_string(before) + " -> " + std::to_string(local_pl_));
+            }
+            if (!n) LogT("ranked_init: " + full + " fired, no GRI yet");
+        });
+        hooked_.push_back(full);
+    }
+    // PRE on GetMatchTypeFromOptions(string Options): the ranked branch is `HasOption(Options, "Public") -> bRanked ? PublicRanked : Public`
+    // (verified from bytecode 2026-12-06). RLBot's Open URL has no ?Public, so append it via the engine's own Concat_StrStr (engine-allocated FString).
+    gameWrapper->HookEventWithCaller<ActorWrapper>("Function TAGame.GameEvent_TA.GetMatchTypeFromOptions", [this](ActorWrapper caller, void* params, std::string) {
+        { auto cv0 = cvarManager->getCvar("lr_ranked_playlist");
+          if (local_match_active_ && cv0 && cv0.getBoolValue() && UeInit()) {   // same GRI write as the CreateMatchType hook
+            uintptr_t gcls = FindClass("GRI_TA"); int off = gcls ? PropOffset(gcls, "ReplicatedGamePlaylist") : -1;
+            if (off >= 0) for (uintptr_t o : Instances(gcls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+                int before = Rd<int>(o + off); WrRaw(o + off, &local_pl_, 4);
+                LogT("ranked_init: GetMatchTypeFromOptions -> " + FName(Rd<uint32_t>(o + 0x48)) + " ReplicatedGamePlaylist " + std::to_string(before) + " -> " + std::to_string(local_pl_)); } } }
+        if (!params) { LogT("public_opt: no params"); return; }
+        struct FStr { wchar_t* data; int num; int max; };
+        FStr* opt = reinterpret_cast<FStr*>(params);
+        std::wstring ws = (opt->data && opt->num > 0) ? std::wstring(opt->data, opt->num - 1) : L"";
+        LogT("public_opt: Options='" + std::string(ws.begin(), ws.end()) + "' num=" + std::to_string(opt->num) + " max=" + std::to_string(opt->max));
+        auto cv = cvarManager->getCvar("lr_ranked_playlist"); if (!local_match_active_ || !cv || !cv.getBoolValue()) return;
+        if (ws.find(L"?Public") != std::wstring::npos || !UeInit()) return;
+        uintptr_t objCls = FindClass("Object"); uintptr_t fn = objCls ? FindFunction(objCls, "Concat_StrStr") : 0;
+        if (!fn) { LogT("public_opt: Concat_StrStr not found"); return; }
+        int oA = -1, oB = -1, oR = -1;
+        for (uintptr_t c = Rd<uintptr_t>(fn + 0x88); c; c = Rd<uintptr_t>(c + 0x60)) {
+            std::string n = FName(Rd<uint32_t>(c + 0x48)); int o = Rd<int>(c + 0x98);
+            if (n == "A") oA = o; else if (n == "B") oB = o; else if (n == "ReturnValue") oR = o; }
+        if (oA < 0 || oB < 0 || oR < 0) { LogT("public_opt: Concat_StrStr params not resolved"); return; }
+        static wchar_t suffix[] = L"?Public";
+        std::vector<uint8_t> buf((std::max)(Rd<int>(fn + 0x90), oR + 16), 0);
+        memcpy(buf.data() + oA, opt, sizeof(FStr));
+        FStr b{ suffix, (int)(sizeof(suffix) / sizeof(wchar_t)), (int)(sizeof(suffix) / sizeof(wchar_t)) }; memcpy(buf.data() + oB, &b, sizeof(FStr));
+        bool ok = CallProcessEvent(caller.memory_address, fn, buf.data());
+        FStr r; memcpy(&r, buf.data() + oR, sizeof(FStr));
+        if (!ok || !r.data || r.num <= 0) { LogT("public_opt: Concat failed"); return; }
+        *opt = r;   // engine-allocated string now owned by the frame; the old buffer is leaked (a few bytes, once per match)
+        std::wstring nw(opt->data, opt->num - 1);
+        LogT("public_opt: Options now '" + std::string(nw.begin(), nw.end()) + "'");
+    });
+    // POST on CreateMatchType: log which MatchType object the live GameEvent actually got (certainty check for the ranked experiment)
+    gameWrapper->HookEventWithCallerPost<ActorWrapper>("Function TAGame.GameEvent_TA.CreateMatchType", [this](ActorWrapper caller, void*, std::string) {
+        uintptr_t ge = caller.memory_address; if (!ge || !UeInit()) return;
+        uintptr_t gcls = Rd<uintptr_t>(ge + 0x50); int omt = PropOffset(gcls, "MatchType"), omc = PropOffset(gcls, "MatchTypeClass");
+        uintptr_t mt = omt >= 0 ? Rd<uintptr_t>(ge + omt) : 0, mc = omc >= 0 ? Rd<uintptr_t>(ge + omc) : 0;
+        std::string mtc = mt ? FName(Rd<uint32_t>(Rd<uintptr_t>(mt + 0x50) + 0x48)) : "null", mcn = mc ? FName(Rd<uint32_t>(mc + 0x48)) : "null";
+        LogT("ranked_init POST CreateMatchType: ge=" + FName(Rd<uint32_t>(ge + 0x48)) + " MatchType obj class=" + mtc + " MatchTypeClass=" + mcn);
+        if (mt && mtc == "MatchType_PublicRanked_TA") {   // offline there is no Reservations object; ShouldCancelMatch -> IsWaitingForPlayersTimeExpired cancels at once (probe 2026-12-06)
+            int ow = PropOffset(Rd<uintptr_t>(mt + 0x50), "WaitForPlayersTime");
+            if (ow >= 0) { int before = Rd<int>(mt + ow), v = 600; WrRaw(mt + ow, &v, 4); LogT("ranked_init: WaitForPlayersTime " + std::to_string(before) + " -> 600"); }
+            else LogT("ranked_init: WaitForPlayersTime not found");
+        }
+        if (mt && mtc == "MatchType_PublicRanked_TA" && !cancel_patch_addr_) {
+            // MatchType_PublicRanked_TA.ShouldCancelMatch: `if (IsWaitingForPlayersTimeExpired()) return true; ...`. Expired is `default: return true` for any
+            // GameEvent state other than PreMatchLobby/WaitingForPlayers, so an RLBot-started match is cancelled at once (decoded 2026-12-06).
+            // Patch the script to `return false` (EX_Return 0x04, EX_False 0x28); original bytes restored in onUnload.
+            uintptr_t fn = FindFunction(FindClass("MatchType_PublicRanked_TA"), "ShouldCancelMatch");
+            uintptr_t sp = fn ? Rd<uintptr_t>(fn + 0x98) : 0;
+            if (sp && Rd<int>(fn + 0xA0) >= 2) { cancel_patch_addr_ = sp; memcpy(cancel_patch_orig_, (void*)sp, 2); uint8_t pb[2] = { 0x04, 0x28 }; WrRaw(sp, pb, 2);
+                LogT("ranked_init: patched PublicRanked.ShouldCancelMatch -> return false"); }
+            else LogT("ranked_init: ShouldCancelMatch script not found");
+        }
+    });
+    hooked_.push_back("Function TAGame.GameEvent_TA.CreateMatchType");
+    Log("ranked-init hooks registered");
 }

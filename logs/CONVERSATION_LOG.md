@@ -63,3 +63,20 @@ User screenshot confirmed: header CHAMPION 3/10 WINS, tiles DUEL 1110 + Champion
 
 ## 2026-12-06 turn 14
 Tried ranked playlist (GRI_X.ReplicatedGamePlaylist) + MatchType swap during local matches: IsPlaylistRanked true, VOTE REMATCH appears, but post-match layout/emblems/PROMOTION overlay unchanged. Experiments are off by default (cvars lr_ranked_playlist, lr_ranked_postgame). Test data removed.
+
+## Turn — PsyNet server emulator search (2026-12-06)
+User: "is there really no github project that does what ive just sead i mean act as a psynet server"
+Actions: 2 web searches + read github.com/xplodingeggo/rl-dedicated-server (README, docs/how-it-works.md, commits).
+Findings: no public PsyNet backend emulator found. Existing projects are clients of live PsyNet (AeonLucid/RocketLeaguePublic, e00E/Rocket-League-Api, dank/rlapi, rlrml/rlru psynet crate). Closest: xplodingeggo/rl-dedicated-server (MIT, 1 star, experimental, last commit 2026-11-14): patches a COPY of RL exe + ProjectX.upk/TAGame.upk to boot Psyonix's built-in server mode headless, LAN join on UDP 7777, skips PsyNet registration, uses -FakeServer (skips matchmaking reservation check) and -noeac; LAN/PrivateMatch playlist only; no ranked/prematch lobby; bots "only partly tested". Not run, source not read.
+Next: user decides approach A/B/C for ranked immersion.
+
+## Turn — Approach A spike: real MatchType_PublicRanked_TA offline (2026-12-06 19:38-19:53)
+User: "A first"; later "it needs to reserve the ai", "the ai should be put in the opposite [team] of mine", "im always spawning in orange", "match didnt start".
+Findings (all verified by bytecode/logs/screenshots):
+- GameEvent_TA.GetMatchTypeFromOptions: honor-duel check, then `HasOption(Options,"Public") -> GetPlaylist().bRanked ? MatchType_PublicRanked_TA : MatchType_Public_TA`, then Private/Tournament/AutoTournament/FaceIt/Lan, else Offline. Only caller: GameEvent_TA.InitGame.
+- RLBot Options = `?game=TAGame.GameInfo_Soccar_TA?GameTags=PlayerCount8,5Minutes,Max1?Playtest` (no ?Public) -> Offline.
+- Fix: PRE hook on GetMatchTypeFromOptions appends `?Public` via engine Object.Concat_StrStr (engine-allocated FString moved into the frame). Result: MatchType_PublicRanked_TA (log 19:45:35). BakkesMod keeps ONE PRE hook per function per plugin (second registration never fired) -> merged GRI write into that hook.
+- Post-match then shows the ONLINE layout: LEAVING IN 30, PLAY AGAIN, REPORT/BLOCK PLAYER, MMR column "+0 22529" (logs/screenshots/phase4_publicranked_first.jpg). Match had ended at once.
+- Cancel cause: MatchType_PublicRanked_TA.ShouldCancelMatch -> IsWaitingForPlayersTimeExpired; that function: Reservations && bAwaitingMigrationStart -> false; switch(GameEvent.GetStateName()) PreMatchLobby -> false, WaitingForPlayers -> TimeSeconds-WaitingForPlayersStartTime > WaitForPlayersTime (default 30), default -> TRUE. Offline Reservations is None.
+- Fix: patch ShouldCancelMatch script bytes 0..1 to 04 28 (return false), restored on unload. Result: match no longer cancels; native online waiting UI "fiShy ozu READY ✓ / Finding Player" (logs/screenshots/phase4_publicranked_waiting.jpg). Bot spawns but is not counted as the found player; human and bot both on ORANGE.
+Next: make the bot count as a reserved/found player (ShouldStartMatch / reservations), team assignment (human random team, bot opposite), MMR value 22529 in ranked column.

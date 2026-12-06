@@ -5,7 +5,7 @@ wait_for_agents = true
 
 [match]
 game_mode = "Soccar"
-game_map_upk = "Stadium_P"
+game_map_upk = "NeoTokyo_Standard_P"
 skip_replays = false
 start_without_countdown = false
 existing_match_behavior = "Restart"
@@ -18,5 +18,5 @@ type = "human"
 
 [[cars]]
 team = 1
-name = "MonoRider11"
+name = "Pixel_Kuxirxx"
 config_file = "D:/ranked mode/rl-local-ranked/meta_agent/bot.toml"

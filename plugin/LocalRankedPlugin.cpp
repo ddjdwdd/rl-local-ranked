@@ -272,7 +272,29 @@ void LocalRankedPlugin::Unlock(bool on) {
             if (!unlock_ || !params || !CompetitiveIdForGfx(caller.memory_address)) return;
             uint8_t t = Rd<uint8_t>((uintptr_t)params); if (t != 0) { uint8_t z = 0; WrRaw((uintptr_t)params, &z, 1); Log("unlock: SetBanner(type " + std::to_string(t) + ") -> 0"); }
         });
-        hooked_.push_back(f1); hooked_.push_back(f2); hooked_.push_back(f3);
+        std::string f4 = "Function TAGame.MenuTreeNode_Playlist_TA.HandleFirstTimeClicked";
+        gameWrapper->HookEventWithCallerPost<ActorWrapper>(f4, [this](ActorWrapper caller, void* params, std::string) {
+            if (!unlock_ || !params) return;
+            std::string id = NodeId(caller.memory_address);
+            if (id != "OnesCompetitive" && id != "TwosCompetitive") return;
+            uint32_t v = Rd<uint32_t>((uintptr_t)params); if (v & 1) { v &= ~1u; WrRaw((uintptr_t)params, &v, 4); Log("unlock: HandleFirstTimeClicked(" + id + ") true -> false"); }
+        });
+        // Play click on an unlocked competitive tile: the game's online privilege check fails offline (bHasRestriction),
+        // so its callback never calls the real StartMatchmaking. We leave that untouched (no PsyNet queue request is made)
+        // and start the local match ourselves instead.
+        std::string f5 = "Function TAGame.MenuTreeNode_Playlist_TA.HandlePrivilegeCheck";
+        gameWrapper->HookEventWithCaller<ActorWrapper>(f5, [this](ActorWrapper caller, void*, std::string) {
+            if (!unlock_) return;
+            std::string id = NodeId(caller.memory_address);
+            int pl = id == "OnesCompetitive" ? 10 : id == "TwosCompetitive" ? 11 : 0;
+            if (!pl) return;
+            DWORD now = GetTickCount();
+            if (now - last_play_ < 5000) { Log("PLAY: ignored repeat click on " + id); return; }
+            last_play_ = now;
+            Log("PLAY: " + id + " clicked -> local match playlist " + std::to_string(pl) + " (real StartMatchmaking not called)");
+            LaunchLocalMatch(pl);
+        });
+        hooked_.push_back(f1); hooked_.push_back(f2); hooked_.push_back(f3); hooked_.push_back(f4); hooked_.push_back(f5);
     }
     Log("unlock on: rows=" + std::to_string(RowCount()));
 }

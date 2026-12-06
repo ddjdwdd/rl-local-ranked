@@ -87,3 +87,11 @@ anked modeotpack	orch-archive`.
 - Live firing captured in `logs/ue3/hooks.log` while opening Play > Competitive; Competitive tiles are all UNAVAILABLE offline (user screenshot). See `docs/UE3_HOOKS_REFERENCE.md`.
 - Not done / unverified: param signatures; scoreboard functions; natural EventMatchEnded; post-match skill screen; matchmaking attempt (not possible offline).
 - Disk: C: used ~0 extra; pip websockets installed in venv (D:).
+
+## 2026-12-06 Phase 3 (competitive unlock + RLBotBridge)
+- Memory tooling (read-only ReadProcessMemory, `scripts/rlmem.py`): found GNames/GObjects, decoded UObject/UFunction/UProperty layout, dumped 876 signatures in 2.8 s. Layout in docs/UE3_HOOKS_REFERENCE.md.
+- Plugin: in-process object walker, ProcessEvent calls (vtable 67; first test: `UpdateLock` on the live 1v1 node, our own trace saw it), row creation via `InitPlaylistSkills`, node/banner/first-click overrides. One crash (access violation 0x2d2945) when writing the node `Playlist` field; avoided afterwards.
+- RLBotBridge: C++ with header-only flatbuffers v25.2.10 (cloned to D:\ranked mode\bots\flatbuffers; downloaded `flatc.exe` was NOT run, auto-mode blocked it). Messages hand-built from `RLBot/flatbuffers-schema@70bcb31`; decoded correctly by the official python lib. First attempt failed because ConnectionSettings used a non-empty agent_id (server drops it); the official match manager sends agent_id "". Also sends InitComplete(12) and holds the socket 15 s.
+- `meta_agent/roll_match.py` (+5 tests, total 50 pass): opponent nearest 5 archetypes by MMR, +-25 spread, map, names, match toml with a human car; goal replays now enabled (`skip_replays=false`).
+- **End-to-end (user click):** 1v1 tile click -> log `PLAY: OnesCompetitive clicked -> local match playlist 10` -> roll (Neo Tokyo, D3 opponent) -> `bridge: StartCommand sent` -> live MetaBot match (5 child processes). Screenshot logs/screenshots/phase3_play_click_match.png.
+- Not verified: 2v2 click path (only 1v1 clicked), local rank/MMR rendering on the tiles (Phase 4), opponent tuning from archetype (T/obs delay not wired into MetaBot), EventMatchEnded -> SkillRatingChange (Phase 4), that the real StartMatchmaking would be harmless (we never call it).

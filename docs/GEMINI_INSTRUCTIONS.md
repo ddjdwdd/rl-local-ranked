@@ -13,3 +13,5 @@ Benchmarks: every botpack child answers 120 Hz ticks with p99 1.1-4.8 ms round t
 Open items: (1) next = Phase 2 BakkesMod plugin; (2) verify flip resets of Chronos/Ducky in game; (3) true Softmax-T: Ripple ONNX exposes `logits` [276]; GGLBot .lt need a Python obs/action port; (4) arenas season pool unverified; (5) Phase 2 needs BakkesMod plugin build (MSVC ready).
 
 Phase 2 (2026-12-06): BakkesMod plugin (plugin/, C++20, MSVC/CMake via scripts/build_plugin.ps1) builds, injects into the -rlbot RocketLeague.exe and loads. 99 UFunction paths verified through BakkesMod's own 'not found' error (docs/UE3_HOOKS_REFERENCE.md). Competitive tiles are UNAVAILABLE offline; Phase 3 must override playlist availability. Signatures/scoreboard/natural match end unverified.
+
+Phase 3 (2026-12-06): Competitive 1v1 tile unlocked offline and its Play click launches a live human-vs-MetaBot match via C++ RLBotBridge (FlatBuffers StartCommand over TCP 23234, agent_id must be empty). Engine offsets and the unlock chain are in docs/UE3_HOOKS_REFERENCE.md. 2v2 click and native rank rendering not yet verified. Next: Phase 4 (local MMR + promotion screen).

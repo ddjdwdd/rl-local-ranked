@@ -46,6 +46,7 @@ private:
     void LaunchLocalMatch(int playlist);
     void HookPlay();
     bool play_hooked_ = false;
+    unsigned long last_play_ = 0;
     int CompetitiveIdForGfx(uintptr_t gfx);
     int RowCount();
     void SetNodeInt(const std::string& nodeId, const std::string& prop, int value);

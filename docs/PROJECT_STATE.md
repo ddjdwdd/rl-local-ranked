@@ -6,7 +6,8 @@
 - [x] Phase 0.5 bot research (`docs/BOT_RESEARCH_REPORT.md`) — approved 2026-12-06 (Epic RocketLeague.exe, multiplexer architecture)
 - [x] Phase 1: router+multiplexer, tests, benchmarks, live -rlbot matches (118 pkts/s, MetaBot step p99 0.37 ms) DONE. Flip resets: user reported seeing Ducky hit one live (human-observed, detector saw none in 300 s, not data-verified)
 - [~] Phase 2: plugin builds, injects and loads; 99 UFunction paths verified; live firing logged (docs/UE3_HOOKS_REFERENCE.md). Signatures, scoreboard, natural match end NOT verified.
-- [ ] Phase 3 .. 6 not started
+- [~] Phase 3: 1v1 tile unlock + Play -> local MetaBot match VERIFIED by user click (2026-12-06). 2v2 click, native rank rendering not yet verified.
+- [ ] Phase 4 .. 6 not started
 
 ## Verified local paths (checked on disk 2026-12-06)
 | Item | Path / value |
@@ -69,3 +70,10 @@ anked mode	orch-archive`.
 - Load: BakkesMod.exe running, then rcon `plugin load localrankedplugin` (scriptsm_rcon.py). Console control: `powershell -File scripts\lr_cmd.ps1 "lr_ping"` (plugin polls data/lr_cmd.txt).
 - Verified: 99 UFunctions (docs/UE3_HOOKS_REFERENCE.md). `GFxData_PlayerSkill_TA` and `SkillRatingChange` are not in this build's name table.
 - Blocker for Phase 3: Competitive tiles show UNAVAILABLE offline; need to override the availability/accessible-playlist data.
+
+## Phase 3 (2026-12-06)
+- Plugin commands (via data/lr_cmd.txt, `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\lr_cmd.ps1 "<cmd>"`): `lr_ue_init`, `lr_unlock`, `lr_trace <Function ...>`, `lr_start_match 10|11`, `lr_call`, `lr_active`, `lr_init_rows`.
+- Setup after each game start: load plugin (`scripts\bm_rcon.py "plugin load localrankedplugin"`), then `lr_ue_init`, `lr_unlock`; then Play > Competitive and click 1v1.
+- RLBot bridge: plugin/RLBotBridge.cpp; roller: `python -m meta_agent.roll_match 10|11`; outputs runtime/current_match.{json,toml}.
+- Build-specific offsets (GNames/GObjects RVAs) are for RocketLeague.exe 1.0.10897.0; re-verify after updates.
+- Known gap: plugin must be loaded/unlocked manually each game start (auto-load via plugins.cfg not done).

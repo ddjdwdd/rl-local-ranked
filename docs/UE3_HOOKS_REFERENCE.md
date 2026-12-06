@@ -149,3 +149,24 @@ First-seen time is local clock; counts are totals up to now.
 - Parameter and return struct layouts of every function (HookEvent gives no params; the typed `HookEventWithCaller` templates only cover Actor/Car/Ball/PRI/Server/PlayerController wrappers).
 - Whether each existing function is a script (`ProcessEvent`) call at runtime; only those listed under "Observed firing" are proven to fire.
 - Scoreboard function names, natural `EventMatchEnded` at full time, post-match skill screen, matchmaking attempt (impossible offline: tiles disabled).
+
+## Phase 3 additions (2026-12-06) — verified live on RocketLeague.exe 1.0.10897.0 (PE timestamp 0x6ae62eea)
+**Engine layout (byte offsets, verified by memory inspection; build-specific, re-verify after any game update):**
+- GNames `TArray<FNameEntry*>` header at `exe+0x2476938` {Data@0, Num@8}; entry: Index@+8, UTF-16 name @+0x18 (BakkesMod `GetFNameByIndex` used for strings).
+- GObjects `TArray<UObject*>` header at `exe+0x2476980` {Data, Num}.
+- UObject: vtbl@0, ObjectInternalInteger@0x38, Outer@0x40, Name FName@0x48 {index,number}, Class@0x50, Archetype@0x58. `ProcessEvent` = vtable slot 67 (BakkesMod's detour sits there).
+- UField.Next@0x60; UStruct: SuperField@0x80, Children@0x88, PropertySize@0x90; UFunction script ptr@0x98, script length@0xA0.
+- UProperty: ArrayDim@0x70, ElementSize@0x74, PropertyFlags@0x78 (Parm 0x80, Out 0x100, Return 0x400, Optional 0x10), Offset@0x98, type info@0xC8 (bool bit mask / array inner / object class / struct).
+- Tools: `scripts/rlmem.py`, `ue3_inst.py`, `ue3_refs.py`, `ue3_dump.py` (full signatures -> `docs/UE3_SIGNATURES_GENERATED.md`, 876 functions in 2.8 s). In-process equivalents are in `plugin/LocalRankedPlugin.cpp` (`UeInit`, `FindClass`, `PropOffset`).
+
+**Verified signatures:** `GFxData_Matchmaking_TA.StartMatchmaking(int ForcedPlaylistID [opt]) -> bool@4` (frame 112); `GameEvent_Soccar_TA.EventMatchEnded(GameEvent_Soccar_TA* GameEvent@0)`; `GFxData_Matchmaking_TA.GetAccessiblePlaylists() -> Array<name>`; `MenuTreeNode_Playlist_TA.HandleActivePlaylistUpdated(struct ActivePlaylistInfo@0)` with `ActivePlaylistInfo` (size 48): NodeID name@0, Playlist int@8, Type byte@12, StartTime qword@16, EndTime qword@24, DisparitySettings struct@32, bCompetitive bool@44; `MenuTreeNode_Playlist_TA.HandleFirstTimeClicked -> bool@0`; `HandlePrivilegeCheck(PrivilegeCheck_X*@0)`; `GFxData_MenuTreeNode_Playlist_TA.SetEnabled(bool@0)`; `GFxData_MenuTreeNode_TA.SetBanner(byte type@0, str title@8, str body@24)`; `GFxShell_TA.InitPlaylistSkills(GFxShell_TA*@0, DownloadedPlaylistsData_X*@8, SyncedSkillData_X*@16)`; `OnlineGamePlaylists_X.GetPlaylistByID(int@0) -> GameSettingPlaylist_X*@8`. Full list: `docs/UE3_SIGNATURES_GENERATED.md`.
+**`GFxData_Playlist_TA` rows** (members, offsets from class chain at runtime): Id, KeyName, bRanked, bEnabled, bRestricted, bSelected, TeamSize, SkillTier, SkillDivision, SkillMMR, SkillMatchesPlayed, PrevSkillTier, PrevSkillDivision ... (use for rank rendering in Phase 4).
+**Playlist ids:** 10 = `RankedSoloDuel`, 11 = `RankedTeamDoubles`, 13 = RankedStandard, 61 = RankedQuads (GameSettingPlaylist_TA objects exist in memory offline).
+
+**Why the competitive tiles are UNAVAILABLE offline (verified chain):**
+1. Server playlist data never arrives -> node `PlaylistId = -1`, no `GFxData_Playlist_TA` rows (`GFxShell_TA.InitPlaylistSkills` was never run with data).
+2. `MenuTreeNode_Playlist_TA.UpdateLock` then calls `GFxData_MenuTreeNode_Playlist_TA.SetEnabled(false)` and `SetBanner(Unavailable)`.
+3. On click, `OnClicked -> HandleFirstTimeClicked` (always "first time" offline) -> `OnlineGamePrivileges_X.TryToPlayOnlineWithAntiCheat` -> `HandlePrivilegeCheck`; `PrivilegeCheck_X.bHasRestriction = true` offline, so the real `SetPlaylistSelection`/`StartMatchmaking` are never reached (verified: neither fired on repeated clicks).
+
+**Unlock implemented (plugin `lr_unlock`):** run `InitPlaylistSkills` to create the 64 rows; on `OnGFxNodeSet` bind `PlaylistId` 10/11 for `OnesCompetitive`/`TwosCompetitive`; override `SetEnabled`->true and `SetBanner`->type 0 for those two nodes; override `HandleFirstTimeClicked`->false. **Play:** the `HandlePrivilegeCheck` hook launches the local match (real `StartMatchmaking` is NOT called; no PsyNet queue request is made). Observed: external TCP connections 6 before / 5 after the click, no new remote address (not a proof of zero traffic, only that no new connection appeared).
+**Crash note:** writing `MenuTreeNode_Playlist_TA.Playlist` directly before `UpdateSecondaryTitle` caused an access violation in RocketLeague.exe (fault offset 0x2d2945, a string-copy routine); do not write that field.

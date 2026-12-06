@@ -32,3 +32,7 @@
 **User:** sign off Phase 1 on own flip-reset sighting; start Phase 2. Mid-turn: asked to load cloud save (declined for the -rlbot window; user had already synced settings by launching RL normally), asked to parallelise the probe (not safe), "rewrite to cpp" (plugin is already C++).
 **Actions/findings:** built/deployed/injected plugin; dumped FName table; probed 33,394 UFunction paths -> 99 verified; observed live firing; wrote docs/UE3_HOOKS_REFERENCE.md. Competitive tiles are UNAVAILABLE offline.
 **Next:** user greenlight Phase 3 (unlock Competitive UI via availability/GetAccessiblePlaylists gate, RLBotBridge).
+
+## 2026-12-06 turn 7 (Phase 3)
+**User:** go to Phase 3: restore rcon cfg, use GObjects instead of string hooks, unlock Competitive 1v1/2v2, hook Play, wire RLBotBridge, verify, commit. Mid-turn: asked about goal replays (skip_replays was true -> fixed), reported tiles unlocked but Play inert (found HandleFirstTimeClicked / PrivilegeCheck chain), then confirmed "it runs the game".
+**Result:** Clicking the unlocked 1v1 tile launches a live MetaBot match through the C++ bridge. See BUILD_AND_TEST_LOG.md. Open: 2v2 click, rank rendering (Phase 4), archetype tuning in MetaBot.

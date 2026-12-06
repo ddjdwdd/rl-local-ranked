@@ -181,3 +181,167 @@
 12:45:33.979 play hook registered
 12:45:36.500 cmd> lr_start_match 10
 12:45:51.596 bridge: StartCommand sent
+12:46:34.068 unlock: TwosCompetitive PlaylistId 11 -> 11
+12:46:34.069 unlock: SetEnabled(false) -> true
+12:46:34.069 unlock: SetBanner(type 3) -> 0
+12:46:34.072 unlock: OnesCompetitive PlaylistId 10 -> 10
+12:46:34.072 unlock: SetEnabled(false) -> true
+12:46:34.072 unlock: SetBanner(type 3) -> 0
+12:46:34.249 unlock: SetEnabled(false) -> true
+12:46:34.249 unlock: SetBanner(type 3) -> 0
+12:46:34.251 unlock: SetEnabled(false) -> true
+12:46:34.251 unlock: SetBanner(type 3) -> 0
+12:47:36.706 unlock: TwosCompetitive PlaylistId 11 -> 11
+12:47:36.706 unlock: SetEnabled(false) -> true
+12:47:36.706 unlock: SetBanner(type 3) -> 0
+12:47:36.711 unlock: OnesCompetitive PlaylistId 10 -> 10
+12:47:36.711 unlock: SetEnabled(false) -> true
+12:47:36.711 unlock: SetBanner(type 3) -> 0
+12:47:36.909 unlock: SetEnabled(false) -> true
+12:47:36.909 unlock: SetBanner(type 3) -> 0
+12:47:36.911 unlock: SetEnabled(false) -> true
+12:47:36.911 unlock: SetBanner(type 3) -> 0
+12:47:56.548 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.OnClicked
+12:47:56.548 trace Function TAGame.MenuTreeNode_Playlist_TA.OnClicked
+12:47:58.060 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.HandleFirstTimeClicked
+12:47:58.060 trace Function TAGame.MenuTreeNode_Playlist_TA.HandleFirstTimeClicked
+12:47:59.573 cmd> lr_trace Function TAGame.MenuTreeNode_TA.EventNodeClicked
+12:47:59.573 trace Function TAGame.MenuTreeNode_TA.EventNodeClicked
+12:48:01.085 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.SetPlaylistSelection
+12:48:01.085 trace Function TAGame.GFxData_Matchmaking_TA.SetPlaylistSelection
+12:48:02.598 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.SetPlaylistSelectionByPlaylistID
+12:48:02.598 trace Function TAGame.GFxData_Matchmaking_TA.SetPlaylistSelectionByPlaylistID
+12:48:04.111 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.StartMatchmaking
+12:48:04.111 trace Function TAGame.GFxData_Matchmaking_TA.StartMatchmaking
+12:48:05.623 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.GetOnlineStatusError
+12:48:05.623 trace Function TAGame.GFxData_Matchmaking_TA.GetOnlineStatusError
+12:48:07.136 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.GetAntiCheatErrorForPlaylists
+12:48:07.136 trace Function TAGame.GFxData_Matchmaking_TA.GetAntiCheatErrorForPlaylists
+12:48:08.648 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.CancelSearchOnError
+12:48:08.648 trace Function TAGame.GFxData_Matchmaking_TA.CancelSearchOnError
+12:48:10.161 cmd> lr_trace Function TAGame.GFxData_OnlineMatch_TA.SetOnlineStatusError
+12:48:10.161 trace Function TAGame.GFxData_OnlineMatch_TA.SetOnlineStatusError
+12:48:18.317 unlock: TwosCompetitive PlaylistId 11 -> 11
+12:48:18.317 unlock: SetEnabled(false) -> true
+12:48:18.317 unlock: SetBanner(type 3) -> 0
+12:48:18.321 unlock: OnesCompetitive PlaylistId 10 -> 10
+12:48:18.321 unlock: SetEnabled(false) -> true
+12:48:18.321 unlock: SetBanner(type 3) -> 0
+12:48:18.508 unlock: SetEnabled(false) -> true
+12:48:18.508 unlock: SetBanner(type 3) -> 0
+12:48:18.511 unlock: SetEnabled(false) -> true
+12:48:18.511 unlock: SetBanner(type 3) -> 0
+12:48:55.682 unlock: TwosCompetitive PlaylistId 11 -> 11
+12:48:55.682 unlock: SetEnabled(false) -> true
+12:48:55.682 unlock: SetBanner(type 3) -> 0
+12:48:55.686 unlock: OnesCompetitive PlaylistId 10 -> 10
+12:48:55.686 unlock: SetEnabled(false) -> true
+12:48:55.686 unlock: SetBanner(type 3) -> 0
+12:48:55.908 unlock: SetEnabled(false) -> true
+12:48:55.908 unlock: SetBanner(type 3) -> 0
+12:48:55.910 unlock: SetEnabled(false) -> true
+12:48:55.910 unlock: SetBanner(type 3) -> 0
+12:49:05.395 unhooked 14
+12:49:05.395 LocalRankedPlugin unloaded
+12:49:10.912 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+12:49:17.971 cmd> lr_ue_init
+12:49:18.023 UeInit: objs=250344 names=136466 map=135810 obj[1]=Object
+12:49:18.031 UeInit: node cls=000002040B2B7C00 NodeID@96 PlaylistId@416 Playlist@424 pl10=00000202BC2C4C00 pl11=00000202BC2C4E00
+12:49:25.532 cmd> lr_unlock
+12:49:25.542 unlock on: rows=64
+12:49:28.555 cmd> lr_hook_play
+12:49:28.555 play hook registered
+12:49:31.580 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.SetPlaylistSelection
+12:49:31.581 trace Function TAGame.GFxData_Matchmaking_TA.SetPlaylistSelection
+12:49:33.095 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.SetPlaylistSelectionByPlaylistID
+12:49:33.095 trace Function TAGame.GFxData_Matchmaking_TA.SetPlaylistSelectionByPlaylistID
+12:49:34.607 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.OnClicked
+12:49:34.607 trace Function TAGame.MenuTreeNode_Playlist_TA.OnClicked
+12:49:41.069 unlock: TwosCompetitive PlaylistId 11 -> 11
+12:49:41.070 unlock: SetEnabled(false) -> true
+12:49:41.070 unlock: SetBanner(type 3) -> 0
+12:49:41.074 unlock: OnesCompetitive PlaylistId 10 -> 10
+12:49:41.074 unlock: SetEnabled(false) -> true
+12:49:41.074 unlock: SetBanner(type 3) -> 0
+12:49:41.274 unlock: SetEnabled(false) -> true
+12:49:41.274 unlock: SetBanner(type 3) -> 0
+12:49:41.277 unlock: SetEnabled(false) -> true
+12:49:41.277 unlock: SetBanner(type 3) -> 0
+12:49:57.910 unlock: TwosCompetitive PlaylistId 11 -> 11
+12:49:57.910 unlock: SetEnabled(false) -> true
+12:49:57.910 unlock: SetBanner(type 3) -> 0
+12:49:57.914 unlock: OnesCompetitive PlaylistId 10 -> 10
+12:49:57.914 unlock: SetEnabled(false) -> true
+12:49:57.914 unlock: SetBanner(type 3) -> 0
+12:49:58.099 unlock: SetEnabled(false) -> true
+12:49:58.099 unlock: SetBanner(type 3) -> 0
+12:49:58.101 unlock: SetEnabled(false) -> true
+12:49:58.101 unlock: SetBanner(type 3) -> 0
+12:50:44.607 unlock: TwosCompetitive PlaylistId 11 -> 11
+12:50:44.607 unlock: SetEnabled(false) -> true
+12:50:44.608 unlock: SetBanner(type 3) -> 0
+12:50:44.611 unlock: OnesCompetitive PlaylistId 10 -> 10
+12:50:44.611 unlock: SetEnabled(false) -> true
+12:50:44.611 unlock: SetBanner(type 3) -> 0
+12:50:44.809 unlock: SetEnabled(false) -> true
+12:50:44.809 unlock: SetBanner(type 3) -> 0
+12:50:44.811 unlock: SetEnabled(false) -> true
+12:50:44.811 unlock: SetBanner(type 3) -> 0
+12:50:54.135 cmd> lr_trace Function ProjectX.OnlineGamePrivileges_X.TryToPlayOnlineWithAntiCheat
+12:50:54.135 trace Function ProjectX.OnlineGamePrivileges_X.TryToPlayOnlineWithAntiCheat
+12:50:55.648 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.HandlePrivilegeCheck
+12:50:55.648 trace Function TAGame.MenuTreeNode_Playlist_TA.HandlePrivilegeCheck
+12:50:57.160 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.HandleFirstTimeClicked
+12:50:57.160 trace Function TAGame.MenuTreeNode_Playlist_TA.HandleFirstTimeClicked
+12:50:58.673 cmd> lr_trace Function TAGame.GFxShell_TA.AlertError
+12:50:58.673 trace Function TAGame.GFxShell_TA.AlertError
+12:51:05.236 unlock: TwosCompetitive PlaylistId 11 -> 11
+12:51:05.236 unlock: SetEnabled(false) -> true
+12:51:05.236 unlock: SetBanner(type 3) -> 0
+12:51:05.240 unlock: OnesCompetitive PlaylistId 10 -> 10
+12:51:05.240 unlock: SetEnabled(false) -> true
+12:51:05.240 unlock: SetBanner(type 3) -> 0
+12:51:05.410 unlock: SetEnabled(false) -> true
+12:51:05.410 unlock: SetBanner(type 3) -> 0
+12:51:05.413 unlock: SetEnabled(false) -> true
+12:51:05.413 unlock: SetBanner(type 3) -> 0
+12:52:09.956 unhooked 12
+12:52:09.956 LocalRankedPlugin unloaded
+12:52:15.327 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+12:52:22.386 cmd> lr_ue_init
+12:52:22.433 UeInit: objs=250344 names=136477 map=135821 obj[1]=Object
+12:52:22.440 UeInit: node cls=000002040B2B7C00 NodeID@96 PlaylistId@416 Playlist@424 pl10=00000202BC2C4C00 pl11=00000202BC2C4E00
+12:52:30.454 cmd> lr_unlock
+12:52:30.464 unlock on: rows=64
+12:52:32.972 cmd> lr_hook_play
+12:52:32.972 play hook registered
+12:52:35.997 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.SetPlaylistSelection
+12:52:35.997 trace Function TAGame.GFxData_Matchmaking_TA.SetPlaylistSelection
+12:52:37.510 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.StartMatchmaking
+12:52:37.510 trace Function TAGame.GFxData_Matchmaking_TA.StartMatchmaking
+12:52:39.022 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.HandlePrivilegeCheck
+12:52:39.022 trace Function TAGame.MenuTreeNode_Playlist_TA.HandlePrivilegeCheck
+12:53:08.503 unhooked 9
+12:53:08.503 LocalRankedPlugin unloaded
+12:53:13.786 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+12:53:20.911 cmd> lr_ue_init
+12:53:20.966 UeInit: objs=250344 names=136477 map=135821 obj[1]=Object
+12:53:20.975 UeInit: node cls=000002040B2B7C00 NodeID@96 PlaylistId@416 Playlist@424 pl10=00000202BC2C4C00 pl11=00000202BC2C4E00
+12:53:28.976 cmd> lr_unlock
+12:53:28.987 unlock on: rows=64
+12:53:31.496 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.StartMatchmaking
+12:53:31.496 trace Function TAGame.GFxData_Matchmaking_TA.StartMatchmaking
+12:53:33.008 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.SetPlaylistSelection
+12:53:33.008 trace Function TAGame.GFxData_Matchmaking_TA.SetPlaylistSelection
+12:53:58.739 unlock: TwosCompetitive PlaylistId 11 -> 11
+12:53:58.739 unlock: SetEnabled(false) -> true
+12:53:58.739 unlock: SetBanner(type 3) -> 0
+12:53:58.743 unlock: OnesCompetitive PlaylistId 10 -> 10
+12:53:58.743 unlock: SetEnabled(false) -> true
+12:53:58.743 unlock: SetBanner(type 3) -> 0
+12:53:58.910 unlock: SetEnabled(false) -> true
+12:53:58.910 unlock: SetBanner(type 3) -> 0
+12:53:58.913 unlock: SetEnabled(false) -> true
+12:53:58.913 unlock: SetBanner(type 3) -> 0
+12:53:59.607 PLAY: OnesCompetitive clicked -> local match playlist 10 (real StartMatchmaking not called)
+12:54:14.705 bridge: StartCommand sent

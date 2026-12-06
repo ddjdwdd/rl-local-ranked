@@ -122,3 +122,4 @@ User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5
 - Results: see BUILD_AND_TEST_LOG 2026-12-06 Phase 5A (1v1 lazy spawn A17, 2v2 GC switching BASE/AERIAL, p99 < 0.3 ms, cold start + auto-load + AUTO-READY verified; warm-up exit via plugin command UNVERIFIED; menu map name UNVERIFIED).
 - Next: commit 5A, then 5B.
 - User: "in the test it didnt show the rank uis" -> cause + fix above (hooks before launch). User: "rank already shows in placements not supposed to be like that" [screenshot +33 633, UNRANKED 1 OF 10] -> human PRI tier now 0 during placements; MMR number still shown, asked user.
+- User sent a Google AI answer screenshot: since Season 22, RL shows your own MMR natively even during placements (opponents' MMR only via plugins like BakkesMod). Decision: keep the MMR number on the scoreboard during placements; no change.

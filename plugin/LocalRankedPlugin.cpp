@@ -128,6 +128,8 @@ void LocalRankedPlugin::onLoad() {
     cvarManager->registerNotifier("lr_update_skill", [this](std::vector<std::string>) { UpdateRowSkill(); }, "run UpdateSkillData on competitive rows", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_cache_skill", [this](std::vector<std::string>) { CacheLocalSkill(); }, "call OnlineGameSkill_X.CacheSkill with the local profile (10 and 11)", PERMISSION_ALL);
     cvarManager->registerCvar("lr_ranked_postgame", "0", "EXPERIMENT: after a local match ends re-create the game event MatchType as MatchType_PublicRanked_TA so the ranked post-game layout is used");
+    cvarManager->registerCvar("lr_ranked_playlist", "0", "EXPERIMENT: once the local match is live set GRI_X.ReplicatedGamePlaylist to the ranked playlist id");
+    cvarManager->registerNotifier("lr_set_playlist", [this](std::vector<std::string> a) { UeInit(); ApplyRankedPlaylist(a.size() > 1 ? std::stoi(a[1]) : 10, 99); }, "lr_set_playlist <id>: GRI_X.ReplicatedGamePlaylist + HandleGamePlaylistSet on the live match", PERMISSION_ALL);
     cvarManager->registerCvar("lr_reveal_archetype", "1", "show opponent archetype toast/log after a local ranked match");
     cvarManager->registerNotifier("lr_rank_sync", [this](std::vector<std::string>) { RankSync(); }, "hooks + capture id + cache local rating + refresh rows", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_hook_end", [this](std::vector<std::string>) { UeInit(); HookMatchEnd(); }, "hook natural match end", PERMISSION_ALL);
@@ -427,6 +429,7 @@ void LocalRankedPlugin::LaunchLocalMatch(int playlist) {
         std::string err;
         bool ok = rlbridge::SendStartMatch(root + "/runtime/current_match.toml", &err);
         LogT(std::string("bridge: StartCommand ") + (ok ? "sent" : "FAILED " + err));
+        if (ok) { auto cv = cvarManager->getCvar("lr_ranked_playlist"); if (cv && cv.getBoolValue()) gameWrapper->SetTimeout([this, playlist](GameWrapper*) { ApplyRankedPlaylist(playlist, 0); }, 1.0f); }
     }).detach();
 }
 void LocalRankedPlugin::HookPlay() {
@@ -689,4 +692,22 @@ void LocalRankedPlugin::RankedPostMatch(int playlist, double humanPrev, double h
         Log("ranked_post: PRI '" + nm + (bot ? "' (bot)" : "' (human)") + " tier=" + std::to_string(tier) + " div=" + std::to_string(div) + " mmr=" + std::to_string((int)mmr) + " prev=" + std::to_string((int)prev) + " ok=" + std::to_string(ok));
     }
     Log("ranked_post: ReplicateSkillTier on " + std::to_string(n) + " PRIs");
+}
+
+void LocalRankedPlugin::ApplyRankedPlaylist(int playlist, int attempt) {   // runs on the game thread (SetTimeout / console command)
+    if (!UeInit()) return;
+    uintptr_t gcls = FindClass("GRI_TA"); uintptr_t gri = 0;
+    if (gcls) for (uintptr_t o : Instances(gcls)) if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) != 0) { gri = o; break; }
+    uintptr_t ecls = FindClass("GameEvent_Soccar_TA"); uintptr_t ge = 0;
+    if (ecls) for (uintptr_t o : Instances(ecls)) if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) != 0) { ge = o; break; }
+    if ((!gri || !ge) && attempt < 8) { gameWrapper->SetTimeout([this, playlist, attempt](GameWrapper*) { ApplyRankedPlaylist(playlist, attempt + 1); }, 4.0f); Log("ranked_playlist: match not live yet (attempt " + std::to_string(attempt) + ")"); return; }
+    if (!gri) { Log("ranked_playlist: no GRI_TA instance"); return; }
+    int off = PropOffset(gcls, "ReplicatedGamePlaylist"); int before = off >= 0 ? Rd<int>(gri + off) : -1;
+    if (off >= 0) WrRaw(gri + off, &playlist, 4);
+    auto call0 = [&](uintptr_t obj, const char* name) { uintptr_t fn = FindFunction(Rd<uintptr_t>(obj + 0x50), name); if (!fn) { Log(std::string("ranked_playlist: no ") + name); return; }
+        std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 16), 0); bool ok = CallProcessEvent(obj, fn, p.data()); int r = 0; memcpy(&r, p.data(), 4);
+        Log(std::string("ranked_playlist: ") + name + " ok=" + std::to_string(ok) + " first4=" + std::to_string(r)); };
+    Log("ranked_playlist: GRI.ReplicatedGamePlaylist " + std::to_string(before) + " -> " + std::to_string(playlist) + " (offset " + std::to_string(off) + ")");
+    call0(gri, "HandleGamePlaylistSet"); call0(gri, "IsPlaylistRanked");
+    if (ge) call0(ge, "IsPlaylistRanked");
 }

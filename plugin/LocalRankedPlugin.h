@@ -56,6 +56,7 @@ private:
     void OnMatchEnd(uintptr_t gameEvent, const char* via);
     void RankSync();
     void MmrProbe();
+    void ApplyRankedPlaylist(int playlist, int attempt);
     void RankedPostMatch(int playlist, double humanPrev, double humanNew, double delta, bool won, const std::map<std::string, std::string>& kv);
     void SetSeasonReward(int level, int wins);
     int prev_pl_ = 0;

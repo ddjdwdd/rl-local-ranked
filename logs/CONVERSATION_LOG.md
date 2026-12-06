@@ -90,3 +90,12 @@ Findings (bytecode, verified):
 Changes: PRE MatchType_TA.PickTeam sets bPreAssignedTeams + human LoginURL ?Team=<lr_human_team> (default 0 blue, -1 random); RankedFoundPoll waits for all PRIs then ForceMatchStart after rolled 2-5 s; PRI SkillTier MMR/PrevMMR written as (mmr-100)/20; lr_ranked_playlist default 1; new CVar lr_human_team. data/fast_match.flag removed after tests.
 Verified live: human on BLUE, "Finding Player" -> countdown -> match; post-match ranked layout with emblems, "CURRENT TIER CHAMPION III DIVISION II", MMR + delta per row; user confirmed a native DIVISION-UP (C3 Div II -> III) "genuinely perfect".
 Open: bot still shows "AI" badge; prematch lobby (PreMatchLobby state) not used; 2v2 untested; profile holds test MMR (1140).
+
+## Turn — 2v2 + placements + tile MMR field (2026-12-06 20:00-20:11)
+User: demotion trusted (no test); AI badge can be an overlay later, not important; check 2v2; "give me 9/10 on placements in platinum 3"; 2v2 bots only "self driving car" (github.com/whatisaphone/self-driving-car, NOT installed locally) "or the party cannon one both work equally fine"; "menu numbers are multiplied by 20 ... for the ingame counter, bakkesmod shows the correct ones".
+Actions/findings:
+- roll_match.py: playlist 11 -> all 3 bots use D:/ranked mode/botpack/PartyCannonV2/bot.toml (installed, tags 1v1+teamplay); 1v1 unchanged (MetaBot). New test; 6 tests pass.
+- data/player_profile.json 2v2 set to mmr 790 (P3 Div II), placement 9, sigma 3.083 (test setup per user).
+- Live 2v2 (20:06): ranked flow worked with 4 players (human + teammate BLUE, 2 bots ORANGE), ForceMatchStart after 4 PRIs; WIN 790 -> 801; post-match "PROMOTION PLATINUM III 10 OF 10 MATCHES PLAYED" with emblems and +-11 per row (logs/screenshots/phase4_2v2_placement_done.jpg).
+- Game's own tile MMR showed 16121/22915 (= raw*20+100). Cause: FillRating wrote raw MMR into UpdatedPlayerSkillRating.MMR@28 (and raw PrevMMR@128); that field is mu-scale like the PRI SkillTier one. Fixed -> tiles 801 / 1141, equal to the plugin text (logs/screenshots/phase4_tiles_mmr_field_fix.jpg).
+- data/fast_match.flag removed after tests.

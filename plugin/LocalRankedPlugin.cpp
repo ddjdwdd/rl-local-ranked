@@ -497,9 +497,10 @@ void LocalRankedPlugin::FillRating(uintptr_t r, int playlist, bool updated) {
     float sigma = (float)m.sigma, mmr = (float)m.mmr, mu = (mmr - 100.f) / 20.f;    // verified: game shows MMR = mu*20+100 (tile label 361 for mu 13.04, 160 for mu 3.0; GetMMR(mu,sigma) returns mu)
     int tier = GameTier(m), div = m.division, played = m.wins + m.losses, place = (std::min)(m.placement, 10), zero = 0;
     WrRaw(r + 0, &mu, 4); WrRaw(r + 4, &sigma, 4); WrRaw(r + 8, &tier, 4); WrRaw(r + 12, &div, 4); WrRaw(r + 16, &played, 4); WrRaw(r + 20, &place, 4); WrRaw(r + 24, &zero, 4);
-    WrRaw(r + 28, &mmr, 4); WrRaw(r + 32, &playlist, 4);
+float pmPrev = 0; (void)pmPrev;
+    WrRaw(r + 28, &mu, 4); WrRaw(r + 32, &playlist, 4);   // MMR field is mu-scale too: game shows field*20+100 (tile showed 22915 for raw 1140.7, 2026-12-06)
     if (updated) {                                                   // previous rating (pre-match snapshot if we have one, else current)
-        bool usePrev = prev_valid_ && playlist == prev_pl_; int pt = usePrev ? prev_tier_ : tier, pd = usePrev ? prev_div_ : div; float pm = usePrev ? (float)prev_mmr_ : mmr;
+        bool usePrev = prev_valid_ && playlist == prev_pl_; int pt = usePrev ? prev_tier_ : tier, pd = usePrev ? prev_div_ : div; float pm = (float)(((usePrev ? prev_mmr_ : (double)mmr) - 100.0) / 20.0);
         WrRaw(r + 112, &mu, 4); WrRaw(r + 116, &sigma, 4); WrRaw(r + 120, &pt, 4); WrRaw(r + 124, &pd, 4); WrRaw(r + 128, &pm, 4);
     }
 }

@@ -1,0 +1,73 @@
+{
+  "season": "2026 Season 23",
+  "note": "Values supplied by project owner; SSL entry is a floor (1342+ / 1863+).",
+  "playlists": {
+    "1v1": {
+      "start_mmr": {
+        "B1": 100,
+        "B2": 155,
+        "B3": 215,
+        "S1": 275,
+        "S2": 335,
+        "S3": 395,
+        "G1": 440,
+        "G2": 500,
+        "G3": 560,
+        "P1": 620,
+        "P2": 680,
+        "P3": 740,
+        "D1": 800,
+        "D2": 875,
+        "D3": 920,
+        "C1": 995,
+        "C2": 1054,
+        "C3": 1100,
+        "GC1": 1175,
+        "GC2": 1224,
+        "GC3": 1284,
+        "SSL": 1342
+      },
+      "ssl_is_floor": true
+    },
+    "2v2": {
+      "start_mmr": {
+        "B1": 100,
+        "B2": 175,
+        "B3": 235,
+        "S1": 295,
+        "S2": 355,
+        "S3": 415,
+        "G1": 475,
+        "G2": 535,
+        "G3": 595,
+        "P1": 655,
+        "P2": 715,
+        "P3": 775,
+        "D1": 835,
+        "D2": 915,
+        "D3": 995,
+        "C1": 1075,
+        "C2": 1195,
+        "C3": 1315,
+        "GC1": 1435,
+        "GC2": 1575,
+        "GC3": 1715,
+        "SSL": 1863
+      },
+      "ssl_is_floor": true
+    }
+  },
+  "math": {
+    "algorithm": "Glicko-2 (TrueSkill-style mu/sigma)",
+    "settled_equal_match_delta": 9,
+    "placement_matches": 10,
+    "sigma_start": 8.333,
+    "sigma_settled": 2.5,
+    "demotion_hysteresis_mmr": [
+      10,
+      15
+    ],
+    "opponent_spread_mmr": 25,
+    "opponent_spread_mmr_gc2_plus": 45
+  }
+}

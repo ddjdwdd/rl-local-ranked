@@ -1,0 +1,1057 @@
+{
+  "count": 50,
+  "note": "role-slot placeholders only; softmax_T / obs_delay_ticks are uncalibrated starting guesses for Phase 6.",
+  "archetypes": [
+    {
+      "id": "A01",
+      "name": "Bronze demo-happy",
+      "rank_group": "Bronze",
+      "tier": "B1",
+      "mmr_1v1": 100,
+      "mmr_2v2": 100,
+      "slot_weights": {
+        "LOW_RANK_SCRIPT": 1.0
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.9,
+        "obs_delay_ticks": 14,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A02",
+      "name": "Bronze backboard-reader",
+      "rank_group": "Bronze",
+      "tier": "B2",
+      "mmr_1v1": 155,
+      "mmr_2v2": 175,
+      "slot_weights": {
+        "LOW_RANK_SCRIPT": 1.0
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.86,
+        "obs_delay_ticks": 13,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A03",
+      "name": "Bronze wall-hugger",
+      "rank_group": "Bronze",
+      "tier": "B3",
+      "mmr_1v1": 215,
+      "mmr_2v2": 235,
+      "slot_weights": {
+        "LOW_RANK_SCRIPT": 1.0
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.81,
+        "obs_delay_ticks": 13,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A04",
+      "name": "Bronze power-shooter",
+      "rank_group": "Bronze",
+      "tier": "B3",
+      "mmr_1v1": 215,
+      "mmr_2v2": 235,
+      "slot_weights": {
+        "LOW_RANK_SCRIPT": 1.0
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.81,
+        "obs_delay_ticks": 13,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A05",
+      "name": "Silver boost-starver",
+      "rank_group": "Silver",
+      "tier": "S1",
+      "mmr_1v1": 275,
+      "mmr_2v2": 295,
+      "slot_weights": {
+        "LOW_RANK_SCRIPT": 0.51,
+        "BASE_SUBRANK": 0.49
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.77,
+        "obs_delay_ticks": 12,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A06",
+      "name": "Silver fast-aerial-hopeful",
+      "rank_group": "Silver",
+      "tier": "S1",
+      "mmr_1v1": 275,
+      "mmr_2v2": 295,
+      "slot_weights": {
+        "LOW_RANK_SCRIPT": 0.674,
+        "BASE_SUBRANK": 0.326
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.77,
+        "obs_delay_ticks": 12,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A07",
+      "name": "Silver greedy-challenger",
+      "rank_group": "Silver",
+      "tier": "S2",
+      "mmr_1v1": 335,
+      "mmr_2v2": 355,
+      "slot_weights": {
+        "LOW_RANK_SCRIPT": 0.413,
+        "BASE_SUBRANK": 0.587
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.73,
+        "obs_delay_ticks": 11,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A08",
+      "name": "Silver kickoff-gambler",
+      "rank_group": "Silver",
+      "tier": "S3",
+      "mmr_1v1": 395,
+      "mmr_2v2": 415,
+      "slot_weights": {
+        "LOW_RANK_SCRIPT": 0.578,
+        "BASE_SUBRANK": 0.422
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.69,
+        "obs_delay_ticks": 11,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A09",
+      "name": "Silver dribbler",
+      "rank_group": "Silver",
+      "tier": "S3",
+      "mmr_1v1": 395,
+      "mmr_2v2": 415,
+      "slot_weights": {
+        "LOW_RANK_SCRIPT": 0.516,
+        "BASE_SUBRANK": 0.484
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.69,
+        "obs_delay_ticks": 11,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A10",
+      "name": "Gold passive-rotator",
+      "rank_group": "Gold",
+      "tier": "G1",
+      "mmr_1v1": 440,
+      "mmr_2v2": 475,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.296,
+        "LOW_RANK_SCRIPT": 0.704
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.64,
+        "obs_delay_ticks": 10,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A11",
+      "name": "Gold shadow-defender",
+      "rank_group": "Gold",
+      "tier": "G1",
+      "mmr_1v1": 440,
+      "mmr_2v2": 475,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.622,
+        "LOW_RANK_SCRIPT": 0.378
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.64,
+        "obs_delay_ticks": 10,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A12",
+      "name": "Gold ball-chaser",
+      "rank_group": "Gold",
+      "tier": "G2",
+      "mmr_1v1": 500,
+      "mmr_2v2": 535,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.322,
+        "LOW_RANK_SCRIPT": 0.678
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.6,
+        "obs_delay_ticks": 9,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A13",
+      "name": "Gold demo-happy",
+      "rank_group": "Gold",
+      "tier": "G2",
+      "mmr_1v1": 500,
+      "mmr_2v2": 535,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.603,
+        "LOW_RANK_SCRIPT": 0.397
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.6,
+        "obs_delay_ticks": 9,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A14",
+      "name": "Gold backboard-reader",
+      "rank_group": "Gold",
+      "tier": "G3",
+      "mmr_1v1": 560,
+      "mmr_2v2": 595,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.603,
+        "LOW_RANK_SCRIPT": 0.397
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.56,
+        "obs_delay_ticks": 9,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A15",
+      "name": "Gold wall-hugger",
+      "rank_group": "Gold",
+      "tier": "G3",
+      "mmr_1v1": 560,
+      "mmr_2v2": 595,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.36,
+        "LOW_RANK_SCRIPT": 0.64
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.56,
+        "obs_delay_ticks": 9,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A16",
+      "name": "Platinum power-shooter",
+      "rank_group": "Platinum",
+      "tier": "P1",
+      "mmr_1v1": 620,
+      "mmr_2v2": 655,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.475,
+        "GROUND_FLICK": 0.525
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.51,
+        "obs_delay_ticks": 8,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A17",
+      "name": "Platinum boost-starver",
+      "rank_group": "Platinum",
+      "tier": "P1",
+      "mmr_1v1": 620,
+      "mmr_2v2": 655,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.522,
+        "GROUND_FLICK": 0.478
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.51,
+        "obs_delay_ticks": 8,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A18",
+      "name": "Platinum fast-aerial-hopeful",
+      "rank_group": "Platinum",
+      "tier": "P2",
+      "mmr_1v1": 680,
+      "mmr_2v2": 715,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.529,
+        "GROUND_FLICK": 0.471
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.47,
+        "obs_delay_ticks": 7,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A19",
+      "name": "Platinum greedy-challenger",
+      "rank_group": "Platinum",
+      "tier": "P2",
+      "mmr_1v1": 680,
+      "mmr_2v2": 715,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.58,
+        "GROUND_FLICK": 0.42
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.47,
+        "obs_delay_ticks": 7,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A20",
+      "name": "Platinum kickoff-gambler",
+      "rank_group": "Platinum",
+      "tier": "P3",
+      "mmr_1v1": 740,
+      "mmr_2v2": 775,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.559,
+        "GROUND_FLICK": 0.441
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.43,
+        "obs_delay_ticks": 7,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A21",
+      "name": "Platinum dribbler",
+      "rank_group": "Platinum",
+      "tier": "P3",
+      "mmr_1v1": 740,
+      "mmr_2v2": 775,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.327,
+        "GROUND_FLICK": 0.673
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.43,
+        "obs_delay_ticks": 7,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A22",
+      "name": "Platinum passive-rotator",
+      "rank_group": "Platinum",
+      "tier": "P3",
+      "mmr_1v1": 740,
+      "mmr_2v2": 775,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.413,
+        "GROUND_FLICK": 0.587
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.43,
+        "obs_delay_ticks": 7,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A23",
+      "name": "Diamond shadow-defender",
+      "rank_group": "Diamond",
+      "tier": "D1",
+      "mmr_1v1": 800,
+      "mmr_2v2": 835,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.206,
+        "GROUND_FLICK": 0.278,
+        "AERIAL_ALLROUND": 0.517
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.39,
+        "obs_delay_ticks": 6,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A24",
+      "name": "Diamond ball-chaser",
+      "rank_group": "Diamond",
+      "tier": "D1",
+      "mmr_1v1": 800,
+      "mmr_2v2": 835,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.479,
+        "GROUND_FLICK": 0.266,
+        "AERIAL_ALLROUND": 0.255
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.39,
+        "obs_delay_ticks": 6,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A25",
+      "name": "Diamond demo-happy",
+      "rank_group": "Diamond",
+      "tier": "D1",
+      "mmr_1v1": 800,
+      "mmr_2v2": 835,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.35,
+        "GROUND_FLICK": 0.328,
+        "AERIAL_ALLROUND": 0.322
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.39,
+        "obs_delay_ticks": 6,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A26",
+      "name": "Diamond backboard-reader",
+      "rank_group": "Diamond",
+      "tier": "D2",
+      "mmr_1v1": 875,
+      "mmr_2v2": 915,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.476,
+        "GROUND_FLICK": 0.236,
+        "AERIAL_ALLROUND": 0.288
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.34,
+        "obs_delay_ticks": 5,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A27",
+      "name": "Diamond wall-hugger",
+      "rank_group": "Diamond",
+      "tier": "D2",
+      "mmr_1v1": 875,
+      "mmr_2v2": 915,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.508,
+        "GROUND_FLICK": 0.238,
+        "AERIAL_ALLROUND": 0.254
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.34,
+        "obs_delay_ticks": 5,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A28",
+      "name": "Diamond power-shooter",
+      "rank_group": "Diamond",
+      "tier": "D3",
+      "mmr_1v1": 920,
+      "mmr_2v2": 995,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.476,
+        "GROUND_FLICK": 0.327,
+        "AERIAL_ALLROUND": 0.197
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.3,
+        "obs_delay_ticks": 5,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A29",
+      "name": "Diamond boost-starver",
+      "rank_group": "Diamond",
+      "tier": "D3",
+      "mmr_1v1": 920,
+      "mmr_2v2": 995,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.255,
+        "GROUND_FLICK": 0.363,
+        "AERIAL_ALLROUND": 0.382
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.3,
+        "obs_delay_ticks": 5,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A30",
+      "name": "Diamond fast-aerial-hopeful",
+      "rank_group": "Diamond",
+      "tier": "D3",
+      "mmr_1v1": 920,
+      "mmr_2v2": 995,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.296,
+        "GROUND_FLICK": 0.444,
+        "AERIAL_ALLROUND": 0.26
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.3,
+        "obs_delay_ticks": 5,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A31",
+      "name": "Champion greedy-challenger",
+      "rank_group": "Champion",
+      "tier": "C1",
+      "mmr_1v1": 995,
+      "mmr_2v2": 1075,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.212,
+        "GROUND_FLICK": 0.344,
+        "AERIAL_ALLROUND": 0.292,
+        "DEFENSE_WALL": 0.153
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.26,
+        "obs_delay_ticks": 4,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A32",
+      "name": "Champion kickoff-gambler",
+      "rank_group": "Champion",
+      "tier": "C1",
+      "mmr_1v1": 995,
+      "mmr_2v2": 1075,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.252,
+        "GROUND_FLICK": 0.192,
+        "AERIAL_ALLROUND": 0.385,
+        "DEFENSE_WALL": 0.17
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.26,
+        "obs_delay_ticks": 4,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A33",
+      "name": "Champion dribbler",
+      "rank_group": "Champion",
+      "tier": "C1",
+      "mmr_1v1": 995,
+      "mmr_2v2": 1075,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.304,
+        "GROUND_FLICK": 0.331,
+        "AERIAL_ALLROUND": 0.17,
+        "DEFENSE_WALL": 0.195
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.26,
+        "obs_delay_ticks": 4,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A34",
+      "name": "Champion passive-rotator",
+      "rank_group": "Champion",
+      "tier": "C2",
+      "mmr_1v1": 1054,
+      "mmr_2v2": 1195,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.277,
+        "GROUND_FLICK": 0.255,
+        "AERIAL_ALLROUND": 0.306,
+        "DEFENSE_WALL": 0.162
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.21,
+        "obs_delay_ticks": 3,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A35",
+      "name": "Champion shadow-defender",
+      "rank_group": "Champion",
+      "tier": "C2",
+      "mmr_1v1": 1054,
+      "mmr_2v2": 1195,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.289,
+        "GROUND_FLICK": 0.209,
+        "AERIAL_ALLROUND": 0.212,
+        "DEFENSE_WALL": 0.29
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.21,
+        "obs_delay_ticks": 3,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A36",
+      "name": "Champion ball-chaser",
+      "rank_group": "Champion",
+      "tier": "C2",
+      "mmr_1v1": 1054,
+      "mmr_2v2": 1195,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.184,
+        "GROUND_FLICK": 0.237,
+        "AERIAL_ALLROUND": 0.415,
+        "DEFENSE_WALL": 0.165
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.21,
+        "obs_delay_ticks": 3,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A37",
+      "name": "Champion demo-happy",
+      "rank_group": "Champion",
+      "tier": "C3",
+      "mmr_1v1": 1100,
+      "mmr_2v2": 1315,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.211,
+        "GROUND_FLICK": 0.273,
+        "AERIAL_ALLROUND": 0.337,
+        "DEFENSE_WALL": 0.18
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.17,
+        "obs_delay_ticks": 3,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A38",
+      "name": "Champion backboard-reader",
+      "rank_group": "Champion",
+      "tier": "C3",
+      "mmr_1v1": 1100,
+      "mmr_2v2": 1315,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.17,
+        "GROUND_FLICK": 0.277,
+        "AERIAL_ALLROUND": 0.346,
+        "DEFENSE_WALL": 0.207
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.17,
+        "obs_delay_ticks": 3,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A39",
+      "name": "Champion wall-hugger",
+      "rank_group": "Champion",
+      "tier": "C3",
+      "mmr_1v1": 1100,
+      "mmr_2v2": 1315,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.218,
+        "GROUND_FLICK": 0.403,
+        "AERIAL_ALLROUND": 0.209,
+        "DEFENSE_WALL": 0.17
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.17,
+        "obs_delay_ticks": 3,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A40",
+      "name": "Grand Champion power-shooter",
+      "rank_group": "Grand Champion",
+      "tier": "GC1",
+      "mmr_1v1": 1175,
+      "mmr_2v2": 1435,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.243,
+        "GROUND_FLICK": 0.182,
+        "AERIAL_ALLROUND": 0.189,
+        "AERIAL_RESET": 0.224,
+        "DEFENSE_WALL": 0.162
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.13,
+        "obs_delay_ticks": 2,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A41",
+      "name": "Grand Champion boost-starver",
+      "rank_group": "Grand Champion",
+      "tier": "GC1",
+      "mmr_1v1": 1175,
+      "mmr_2v2": 1435,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.237,
+        "GROUND_FLICK": 0.156,
+        "AERIAL_ALLROUND": 0.219,
+        "AERIAL_RESET": 0.249,
+        "DEFENSE_WALL": 0.138
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.13,
+        "obs_delay_ticks": 2,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A42",
+      "name": "Grand Champion fast-aerial-hopeful",
+      "rank_group": "Grand Champion",
+      "tier": "GC1",
+      "mmr_1v1": 1175,
+      "mmr_2v2": 1435,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.201,
+        "GROUND_FLICK": 0.28,
+        "AERIAL_ALLROUND": 0.165,
+        "AERIAL_RESET": 0.167,
+        "DEFENSE_WALL": 0.188
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.13,
+        "obs_delay_ticks": 2,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A43",
+      "name": "Grand Champion greedy-challenger",
+      "rank_group": "Grand Champion",
+      "tier": "GC2",
+      "mmr_1v1": 1224,
+      "mmr_2v2": 1575,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.27,
+        "GROUND_FLICK": 0.146,
+        "AERIAL_ALLROUND": 0.209,
+        "AERIAL_RESET": 0.273,
+        "DEFENSE_WALL": 0.103
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.09,
+        "obs_delay_ticks": 1,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A44",
+      "name": "Grand Champion kickoff-gambler",
+      "rank_group": "Grand Champion",
+      "tier": "GC2",
+      "mmr_1v1": 1224,
+      "mmr_2v2": 1575,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.111,
+        "GROUND_FLICK": 0.266,
+        "AERIAL_ALLROUND": 0.175,
+        "AERIAL_RESET": 0.177,
+        "DEFENSE_WALL": 0.272
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.09,
+        "obs_delay_ticks": 1,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A45",
+      "name": "Grand Champion dribbler",
+      "rank_group": "Grand Champion",
+      "tier": "GC3",
+      "mmr_1v1": 1284,
+      "mmr_2v2": 1715,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.118,
+        "GROUND_FLICK": 0.226,
+        "AERIAL_ALLROUND": 0.279,
+        "AERIAL_RESET": 0.146,
+        "DEFENSE_WALL": 0.231
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.04,
+        "obs_delay_ticks": 1,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A46",
+      "name": "Grand Champion passive-rotator",
+      "rank_group": "Grand Champion",
+      "tier": "GC3",
+      "mmr_1v1": 1284,
+      "mmr_2v2": 1715,
+      "slot_weights": {
+        "BASE_SUBRANK": 0.215,
+        "GROUND_FLICK": 0.123,
+        "AERIAL_ALLROUND": 0.266,
+        "AERIAL_RESET": 0.142,
+        "DEFENSE_WALL": 0.253
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.04,
+        "obs_delay_ticks": 1,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A47",
+      "name": "SSL shadow-defender",
+      "rank_group": "SSL",
+      "tier": "SSL",
+      "mmr_1v1": 1342,
+      "mmr_2v2": 1863,
+      "slot_weights": {
+        "GROUND_FLICK": 0.22,
+        "AERIAL_RESET": 0.145,
+        "AERIAL_ALLROUND": 0.327,
+        "DEFENSE_WALL": 0.308
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.0,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A48",
+      "name": "SSL ball-chaser",
+      "rank_group": "SSL",
+      "tier": "SSL",
+      "mmr_1v1": 1342,
+      "mmr_2v2": 1863,
+      "slot_weights": {
+        "GROUND_FLICK": 0.365,
+        "AERIAL_RESET": 0.125,
+        "AERIAL_ALLROUND": 0.296,
+        "DEFENSE_WALL": 0.214
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.0,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A49",
+      "name": "SSL demo-happy",
+      "rank_group": "SSL",
+      "tier": "SSL",
+      "mmr_1v1": 1342,
+      "mmr_2v2": 1863,
+      "slot_weights": {
+        "GROUND_FLICK": 0.309,
+        "AERIAL_RESET": 0.259,
+        "AERIAL_ALLROUND": 0.253,
+        "DEFENSE_WALL": 0.179
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.0,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    },
+    {
+      "id": "A50",
+      "name": "SSL backboard-reader",
+      "rank_group": "SSL",
+      "tier": "SSL",
+      "mmr_1v1": 1342,
+      "mmr_2v2": 1863,
+      "slot_weights": {
+        "GROUND_FLICK": 0.289,
+        "AERIAL_RESET": 0.129,
+        "AERIAL_ALLROUND": 0.305,
+        "DEFENSE_WALL": 0.276
+      },
+      "bot_binding": null,
+      "tuning": {
+        "softmax_T": 1.0,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 28,
+        "airborne_lock": true,
+        "calibrated": false
+      }
+    }
+  ]
+}

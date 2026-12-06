@@ -1,0 +1,55 @@
+{
+  "verified_in_game": false,
+  "note": "Standard (non-Heatseeker/non-Rumble) competitive arenas as recalled by the planner. NOT verified against the installed build or the 2026 S23 map pool. Phase 2 must verify against the UE3 dump / in-game map list before use.",
+  "arenas": [
+    {
+      "id": "Stadium_P",
+      "name": "DFH Stadium"
+    },
+    {
+      "id": "EuroStadium_P",
+      "name": "Mannfield"
+    },
+    {
+      "id": "cs_p",
+      "name": "Champions Field"
+    },
+    {
+      "id": "park_p",
+      "name": "Beckwith Park"
+    },
+    {
+      "id": "Utopia_Stadium_P",
+      "name": "Utopia Coliseum"
+    },
+    {
+      "id": "wasteland_s_p",
+      "name": "Wasteland"
+    },
+    {
+      "id": "NeoTokyo_Standard_P",
+      "name": "Neo Tokyo"
+    },
+    {
+      "id": "Underwater_P",
+      "name": "AquaDome"
+    },
+    {
+      "id": "Farm_P",
+      "name": "Farmstead"
+    },
+    {
+      "id": "Stadium_Foggy_P",
+      "name": "DFH Stadium (Stormy)"
+    },
+    {
+      "id": "outlaw_p",
+      "name": "Deadeye Canyon"
+    },
+    {
+      "id": "ARC_Standard_P",
+      "name": "Starbase ARC"
+    }
+  ],
+  "map_ids_verified": false
+}

@@ -26,3 +26,112 @@
 11:45:46.178 pong
 11:45:54.178 cmd> lr_probe_file
 11:53:23.179 lr_probe_file: probed 33394
+12:21:38.541 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+12:21:38.541 cmd> lr_ue_init
+12:22:06.769 cmd> lr_ue_init
+12:22:06.827 UeInit: objs=180460 names=135570 map=134914 obj[1]=Object
+12:22:06.836 UeInit: node cls=000001F5B60BFC00 NodeID@96 PlaylistId@416 Playlist@424 pl10=000001F5C5104C00 pl11=000001F5C5104E00
+12:22:22.892 cmd> lr_unlock
+12:22:22.892 unlock on: hooks registered
+12:22:57.019 UNLOCK OnGFxNodeSet node=000001F5C50A1080 TwosCompetitive PlaylistId -1->11 Playlist 0000000000000000->000001F5C5104E00
+12:22:57.019 UNLOCK UpdatePlaylistInfo node=000001F5C50A1080 TwosCompetitive PlaylistId 11->11 Playlist 000001F5C5104E00->000001F5C5104E00
+12:22:57.019 UNLOCK UpdateSecondaryTitle node=000001F5C50A1080 TwosCompetitive PlaylistId 11->11 Playlist 0000000000000000->000001F5C5104E00
+12:25:08.329 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+12:25:14.363 cmd> lr_ue_init
+12:25:14.413 UeInit: objs=180466 names=135559 map=134903 obj[1]=Object
+12:25:14.420 UeInit: node cls=000002040B2B7C00 NodeID@96 PlaylistId@416 Playlist@424 pl10=00000202BC2C4C00 pl11=00000202BC2C4E00
+12:25:22.367 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.OnInit
+12:25:22.367 trace Function TAGame.MenuTreeNode_Playlist_TA.OnInit
+12:25:22.367 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.OnGFxNodeSet
+12:25:22.367 trace Function TAGame.MenuTreeNode_Playlist_TA.OnGFxNodeSet
+12:25:22.367 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.UpdatePlaylistInfo
+12:25:22.367 trace Function TAGame.MenuTreeNode_Playlist_TA.UpdatePlaylistInfo
+12:25:22.367 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.UpdateLock
+12:25:22.367 trace Function TAGame.MenuTreeNode_Playlist_TA.UpdateLock
+12:25:22.367 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.UpdateSecondaryTitle
+12:25:22.367 trace Function TAGame.MenuTreeNode_Playlist_TA.UpdateSecondaryTitle
+12:25:22.367 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.HandleActivePlaylistUpdated
+12:25:22.367 trace Function TAGame.MenuTreeNode_Playlist_TA.HandleActivePlaylistUpdated
+12:25:22.367 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.GetPlaylistName
+12:25:22.367 trace Function TAGame.MenuTreeNode_Playlist_TA.GetPlaylistName
+12:25:22.367 cmd> lr_trace Function TAGame.MenuTreeNode_TA.IsNodeEnabled
+12:25:22.367 trace Function TAGame.MenuTreeNode_TA.IsNodeEnabled
+12:25:22.367 cmd> lr_trace Function TAGame.MenuTreePlaylistManager_TA.HandlePlaylistRPCComplete
+12:25:22.367 trace Function TAGame.MenuTreePlaylistManager_TA.HandlePlaylistRPCComplete
+12:25:22.367 cmd> lr_trace Function TAGame.MenuTreePlaylistManager_TA.RequestPlaylists
+12:25:22.367 trace Function TAGame.MenuTreePlaylistManager_TA.RequestPlaylists
+12:25:22.367 cmd> lr_trace Function TAGame.MenuTreePlaylistManager_TA.EventActivePlaylistsUpdated
+12:25:22.367 trace Function TAGame.MenuTreePlaylistManager_TA.EventActivePlaylistsUpdated
+12:25:22.367 cmd> lr_unlock
+12:25:22.372 stage1: playlist objects by id: 75
+12:25:22.372 unlock on (stage1)
+12:28:02.582 unhooked 12
+12:28:02.582 LocalRankedPlugin unloaded
+12:28:16.454 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+12:28:16.454 cmd> lr_ue_init
+12:28:46.188 cmd> lr_ue_init
+12:28:46.240 UeInit: objs=192749 names=135960 map=135304 obj[1]=Object
+12:28:46.247 UeInit: node cls=000002040B2B7C00 NodeID@96 PlaylistId@416 Playlist@424 pl10=00000202BC2C4C00 pl11=00000202BC2C4E00
+12:28:58.290 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.UpdateLock
+12:28:58.290 trace Function TAGame.MenuTreeNode_Playlist_TA.UpdateLock
+12:28:58.290 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.UpdatePlaylistInfo
+12:28:58.291 trace Function TAGame.MenuTreeNode_Playlist_TA.UpdatePlaylistInfo
+12:28:58.291 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.HandleActivePlaylistUpdated
+12:28:58.291 trace Function TAGame.MenuTreeNode_Playlist_TA.HandleActivePlaylistUpdated
+12:29:02.316 cmd> lr_call OnesCompetitive UpdateLock
+12:29:02.320 call: node/function not found OnesCompetitive UpdateLock
+12:29:37.913 cmd> lr_call OnesCompetitive UpdateLock
+12:29:37.917 call OnesCompetitive.UpdateLock node=00000202BC261300 frame=24 -> returned
+12:29:53.915 cmd> lr_active OnesCompetitive 10
+12:29:53.919 call OnesCompetitive.HandleActivePlaylistUpdated node=00000202BC261300 frame=48 -> returned
+12:31:40.619 unhooked 3
+12:31:40.619 LocalRankedPlugin unloaded
+12:31:46.264 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+12:31:53.265 cmd> lr_ue_init
+12:31:53.318 UeInit: objs=217931 names=135964 map=135308 obj[1]=Object
+12:31:53.325 UeInit: node cls=000002040B2B7C00 NodeID@96 PlaylistId@416 Playlist@424 pl10=00000202BC2C4C00 pl11=00000202BC2C4E00
+12:32:00.784 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.UpdateLock
+12:32:00.784 trace Function TAGame.MenuTreeNode_Playlist_TA.UpdateLock
+12:32:00.784 cmd> lr_trace Function TAGame.MenuTreeNode_Playlist_TA.UpdatePlaylistInfo
+12:32:00.784 trace Function TAGame.MenuTreeNode_Playlist_TA.UpdatePlaylistInfo
+12:32:00.784 cmd> lr_trace Function TAGame.GFxData_Matchmaking_TA.InitPlaylists
+12:32:00.784 trace Function TAGame.GFxData_Matchmaking_TA.InitPlaylists
+12:32:00.784 cmd> lr_trace Function TAGame.GFxData_Playlist_TA.SetPlaylist
+12:32:00.784 trace Function TAGame.GFxData_Playlist_TA.SetPlaylist
+12:32:04.784 cmd> lr_init_rows
+12:32:04.796 init_rows: shell=00000202BBF2E780 downloaded=00000202B06E5E50 skill=0000000000000000 fn=000002029FF55F00
+12:32:04.803 init_rows: returned, rows=0 ids: 
+12:32:41.284 cmd> lr_active OnesCompetitive 10
+12:32:41.288 call OnesCompetitive.HandleActivePlaylistUpdated node=00000202BC261300 frame=48 -> returned
+12:32:43.786 cmd> lr_active TwosCompetitive 11
+12:32:43.791 call TwosCompetitive.HandleActivePlaylistUpdated node=00000202BC261080 frame=48 -> returned
+12:33:31.387 unhooked 4
+12:33:31.387 LocalRankedPlugin unloaded
+12:33:36.869 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+12:33:43.928 cmd> lr_ue_init
+12:33:43.975 UeInit: objs=244754 names=135967 map=135311 obj[1]=Object
+12:33:43.982 UeInit: node cls=000002040B2B7C00 NodeID@96 PlaylistId@416 Playlist@424 pl10=00000202BC2C4C00 pl11=00000202BC2C4E00
+12:33:51.492 cmd> lr_setint OnesCompetitive MinCompetitiveXPLevelRequired 0
+12:33:51.496 setint OnesCompetitive.MinCompetitiveXPLevelRequired 20 -> 0
+12:33:51.496 cmd> lr_setint TwosCompetitive MinCompetitiveXPLevelRequired 0
+12:33:51.500 setint TwosCompetitive.MinCompetitiveXPLevelRequired 20 -> 0
+12:33:54.518 cmd> lr_call OnesCompetitive UpdateLock
+12:33:54.522 call OnesCompetitive.UpdateLock node=00000202BC261300 frame=24 -> returned
+12:33:54.522 cmd> lr_call TwosCompetitive UpdateLock
+12:33:54.526 call TwosCompetitive.UpdateLock node=00000202BC261080 frame=24 -> returned
+12:34:52.841 unhooked 0
+12:34:52.841 LocalRankedPlugin unloaded
+12:34:58.462 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+12:35:05.521 cmd> lr_ue_init
+12:35:05.571 UeInit: objs=250344 names=135967 map=135311 obj[1]=Object
+12:35:05.579 UeInit: node cls=000002040B2B7C00 NodeID@96 PlaylistId@416 Playlist@424 pl10=00000202BC2C4C00 pl11=00000202BC2C4E00
+12:35:13.084 cmd> lr_unlock
+12:35:13.093 unlock on: rows=64
+12:35:17.115 cmd> lr_call OnesCompetitive UpdateLock
+12:35:17.121 unlock: SetEnabled(false) -> true
+12:35:17.121 unlock: SetBanner(type 3) -> 0
+12:35:17.121 call OnesCompetitive.UpdateLock node=00000202BC261300 frame=24 -> returned
+12:35:17.121 cmd> lr_call TwosCompetitive UpdateLock
+12:35:17.124 unlock: SetEnabled(false) -> true
+12:35:17.124 unlock: SetBanner(type 3) -> 0
+12:35:17.124 call TwosCompetitive.UpdateLock node=00000202BC261080 frame=24 -> returned

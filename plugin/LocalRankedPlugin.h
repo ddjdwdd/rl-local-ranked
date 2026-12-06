@@ -4,6 +4,8 @@
 #include <string>
 #include <vector>
 #include <fstream>
+#include <unordered_map>
+#include <cstdint>
 
 constexpr auto kPluginVersion = "0.1.0-phase2";
 
@@ -23,6 +25,32 @@ private:
     void DumpNames(const std::vector<std::string>& needles, int maxIndex);
     void CheckNames(const std::vector<std::string>& names);  // does FName exist in this build?
 
+    // ---- UE3 object access (offsets verified 2026-12-06 on this RL build, see docs/UE3_HOOKS_REFERENCE.md) ----
+    bool UeInit();
+    std::string FName(uint32_t idx);
+    uintptr_t FindClass(const std::string& name);
+    std::vector<uintptr_t> Instances(uintptr_t cls);
+    uintptr_t FindObject(const std::string& cls, const std::string& name);
+    int PropOffset(uintptr_t cls, const std::string& prop, uint32_t* bitmask = nullptr);
+    std::string NodeId(uintptr_t node);
+    void FixCompetitiveNode(uintptr_t node, const char* via);
+    void Unlock(bool on);
+    void Trace(const std::string& fullName);
+    uintptr_t FindFunction(uintptr_t cls, const std::string& name);
+    uintptr_t LiveNode(const std::string& nodeId);
+    void CallNode(const std::string& nodeId, const std::string& fname, const std::vector<uint8_t>* parms);
+    uintptr_t LiveInstance(const std::string& cls);
+    void InitRows();
+    int CompetitiveIdForGfx(uintptr_t gfx);
+    int RowCount();
+    void SetNodeInt(const std::string& nodeId, const std::string& prop, int value);
+    void ActivePlaylist(const std::string& nodeId, int playlistId);
+    bool ue_ok_ = false;
+    uintptr_t exe_ = 0, gobj_ = 0; int nobj_ = 0, ngn_ = 0;
+    std::unordered_map<std::string, uint32_t> name2idx_;
+    uintptr_t cls_node_ = 0, pl10_ = 0, pl11_ = 0; int off_nodeid_ = -1, off_plid_ = -1, off_pl_ = -1;
+    bool unlock_ = false, ids_hooked_ = false;
+    std::unordered_map<int, uintptr_t> pl_by_id_;
     bool alive_ = false;
     std::mutex mtx_;
     std::ofstream plugin_log_, hook_log_;

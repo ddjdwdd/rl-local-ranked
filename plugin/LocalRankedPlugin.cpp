@@ -3,10 +3,24 @@
 #include <filesystem>
 #include <sstream>
 #include <ctime>
+#include <windows.h>
 
 BAKKESMOD_PLUGIN(LocalRankedPlugin, "Local Ranked (Phase 2 discovery)", kPluginVersion, PLUGINTYPE_THREADED)
 
 namespace fs = std::filesystem;
+
+// ---- raw memory helpers (SEH; no destructible locals) ----
+static bool RdRaw(uintptr_t a, void* out, size_t n) {
+    __try { memcpy(out, (const void*)a, n); return true; } __except (EXCEPTION_EXECUTE_HANDLER) { return false; }
+}
+static bool WrRaw(uintptr_t a, const void* in, size_t n) {
+    __try { memcpy((void*)a, in, n); return true; } __except (EXCEPTION_EXECUTE_HANDLER) { return false; }
+}
+template <class T> static T Rd(uintptr_t a, T def = T{}) { T v = def; RdRaw(a, &v, sizeof v); return v; }
+
+// UE3 layout facts (verified live): GNames hdr exe+0x2476938 {Data,Num}, GObjects hdr exe+0x2476980 {Data,Num};
+// UObject: Outer@0x40 Name@0x48 Class@0x50; UStruct: SuperField@0x80 Children@0x88; UField.Next@0x60;
+// UProperty: Offset@0x98 BoolBitMask@0xC8
 
 static std::string Stamp() {
     using namespace std::chrono;
@@ -97,6 +111,13 @@ void LocalRankedPlugin::onLoad() {
     cvarManager->registerNotifier("lr_hook_file", [this](std::vector<std::string> a) {
         HookFile(a.size() > 1 ? a[1] : root_ + "/data/hook_candidates.txt");
     }, "lr_hook_file [path]", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_ue_init", [this](std::vector<std::string>) { UeInit(); }, "init UE3 object access", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_unlock", [this](std::vector<std::string> a) { Unlock(a.size() < 2 || a[1] != "off"); }, "lr_unlock [off]", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_trace", [this](std::vector<std::string> a) { std::string n; for (size_t i = 1; i < a.size(); ++i) n += (i > 1 ? " " : "") + a[i]; Trace(n); Log("trace " + n); }, "lr_trace <Function ...>", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_call", [this](std::vector<std::string> a) { if (a.size() >= 3) CallNode(a[1], a[2], nullptr); }, "lr_call <NodeID> <Function>", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_active", [this](std::vector<std::string> a) { if (a.size() >= 3) ActivePlaylist(a[1], std::stoi(a[2])); }, "lr_active <NodeID> <PlaylistId>", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_init_rows", [this](std::vector<std::string>) { InitRows(); }, "GFxShell_TA.InitPlaylistSkills(shell, DownloadedPlaylistsData, SyncedSkillData)", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_setint", [this](std::vector<std::string> a) { if (a.size() >= 4) SetNodeInt(a[1], a[2], std::stoi(a[3])); }, "lr_setint <NodeID> <IntProp> <value>", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_unhook_all", [this](std::vector<std::string>) { UnhookAll(); }, "remove all lr hooks", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_probe_file", [this](std::vector<std::string> a) {
         // registers PRE hooks only; BakkesMod logs 'ERROR: <name> not found' for non-existent functions
@@ -142,4 +163,193 @@ void LocalRankedPlugin::onUnload() {
     alive_ = false;
     UnhookAll();
     Log("LocalRankedPlugin unloaded");
+}
+
+// ===================== UE3 object access =====================
+bool LocalRankedPlugin::UeInit() {
+    if (ue_ok_) return true;
+    exe_ = (uintptr_t)GetModuleHandleA(nullptr);
+    gobj_ = Rd<uintptr_t>(exe_ + 0x2476980); nobj_ = Rd<int>(exe_ + 0x2476988);
+    ngn_ = Rd<int>(exe_ + 0x2476938 + 8);
+    if (!gobj_ || nobj_ < 1000 || ngn_ < 1000) { Log("UeInit: header sanity failed"); return false; }
+    // self-check against BakkesMod's own FName table: object[1].Name must match GetFNameByIndex
+    for (int i = 0; i < ngn_; ++i) { std::string s; try { s = gameWrapper->GetFNameByIndex(i); } catch (...) { break; } if (!s.empty() && !name2idx_.count(s)) name2idx_[s] = (uint32_t)i; }
+    uintptr_t o1 = Rd<uintptr_t>(gobj_ + 8);
+    std::string n1 = o1 ? FName(Rd<uint32_t>(o1 + 0x48)) : "";
+    Log("UeInit: objs=" + std::to_string(nobj_) + " names=" + std::to_string(ngn_) + " map=" + std::to_string(name2idx_.size()) + " obj[1]=" + n1);
+    if (n1.empty()) return false;
+    ue_ok_ = true;
+    cls_node_ = FindClass("MenuTreeNode_Playlist_TA");
+    off_nodeid_ = PropOffset(cls_node_, "NodeID"); off_plid_ = PropOffset(cls_node_, "PlaylistId"); off_pl_ = PropOffset(cls_node_, "Playlist");
+    pl10_ = FindObject("GameSettingPlaylist_TA", "RankedSoloDuel"); pl11_ = FindObject("GameSettingPlaylist_TA", "RankedTeamDoubles");
+    char b[300]; snprintf(b, sizeof b, "UeInit: node cls=%p NodeID@%d PlaylistId@%d Playlist@%d pl10=%p pl11=%p", (void*)cls_node_, off_nodeid_, off_plid_, off_pl_, (void*)pl10_, (void*)pl11_);
+    Log(b);
+    return true;
+}
+std::string LocalRankedPlugin::FName(uint32_t idx) { try { return gameWrapper->GetFNameByIndex((int)idx); } catch (...) { return ""; } }
+uintptr_t LocalRankedPlugin::FindClass(const std::string& name) {
+    auto ci = name2idx_.find("Class"); auto ni = name2idx_.find(name);
+    if (ci == name2idx_.end() || ni == name2idx_.end()) return 0;
+    for (int i = 0; i < nobj_; ++i) {
+        uintptr_t o = Rd<uintptr_t>(gobj_ + (uintptr_t)i * 8); if (!o) continue;
+        if (Rd<uint32_t>(o + 0x48) != ni->second) continue;
+        uintptr_t k = Rd<uintptr_t>(o + 0x50);
+        if (k && Rd<uint32_t>(k + 0x48) == ci->second) return o;
+    }
+    return 0;
+}
+std::vector<uintptr_t> LocalRankedPlugin::Instances(uintptr_t cls) {
+    std::vector<uintptr_t> r; gobj_ = Rd<uintptr_t>(exe_ + 0x2476980); nobj_ = Rd<int>(exe_ + 0x2476988);
+    for (int i = 0; i < nobj_; ++i) { uintptr_t o = Rd<uintptr_t>(gobj_ + (uintptr_t)i * 8); if (o && Rd<uintptr_t>(o + 0x50) == cls) r.push_back(o); }
+    return r;
+}
+uintptr_t LocalRankedPlugin::FindObject(const std::string& cls, const std::string& name) {
+    uintptr_t c = FindClass(cls); auto ni = name2idx_.find(name); if (!c || ni == name2idx_.end()) return 0;
+    for (int i = 0; i < nobj_; ++i) { uintptr_t o = Rd<uintptr_t>(gobj_ + (uintptr_t)i * 8); if (o && Rd<uintptr_t>(o + 0x50) == c && Rd<uint32_t>(o + 0x48) == ni->second) return o; }
+    return 0;
+}
+int LocalRankedPlugin::PropOffset(uintptr_t cls, const std::string& prop, uint32_t* bitmask) {
+    auto ni = name2idx_.find(prop); if (ni == name2idx_.end()) return -1;
+    for (uintptr_t c = cls; c; c = Rd<uintptr_t>(c + 0x80))
+        for (uintptr_t p = Rd<uintptr_t>(c + 0x88); p; p = Rd<uintptr_t>(p + 0x60))
+            if (Rd<uint32_t>(p + 0x48) == ni->second) { if (bitmask) *bitmask = Rd<uint32_t>(p + 0xC8); return Rd<int>(p + 0x98); }
+    return -1;
+}
+std::string LocalRankedPlugin::NodeId(uintptr_t node) { return off_nodeid_ < 0 ? "" : FName(Rd<uint32_t>(node + off_nodeid_)); }
+
+void LocalRankedPlugin::FixCompetitiveNode(uintptr_t node, const char* via) {
+    std::string id = NodeId(node); int want = id == "OnesCompetitive" ? 10 : id == "TwosCompetitive" ? 11 : 0;
+    if (!want) return;
+    uintptr_t pl = want == 10 ? pl10_ : pl11_;
+    int cur = Rd<int>(node + off_plid_); uintptr_t curp = Rd<uintptr_t>(node + off_pl_);
+    if (cur != want) WrRaw(node + off_plid_, &want, 4);
+    if (curp != pl) WrRaw(node + off_pl_, &pl, 8);
+    char b[200]; snprintf(b, sizeof b, "UNLOCK %s node=%p %s PlaylistId %d->%d Playlist %p->%p", via, (void*)node, id.c_str(), cur, want, (void*)curp, (void*)pl);
+    Log(b);
+}
+
+int LocalRankedPlugin::CompetitiveIdForGfx(uintptr_t gfx) {
+    // GFxData_MenuTreeNode_TA.ProxyObject -> MenuTreeNode_Playlist_TA.NodeID
+    static int offProxy = -2; if (offProxy == -2) offProxy = PropOffset(FindClass("GFxData_MenuTreeNode_Playlist_TA"), "ProxyObject");
+    if (offProxy < 0) return 0;
+    uintptr_t proxy = Rd<uintptr_t>(gfx + offProxy); if (!proxy || Rd<uintptr_t>(proxy + 0x50) != cls_node_) return 0;
+    std::string id = NodeId(proxy);
+    return id == "OnesCompetitive" ? 10 : id == "TwosCompetitive" ? 11 : 0;
+}
+int LocalRankedPlugin::RowCount() {
+    uintptr_t rowCls = FindClass("GFxData_Playlist_TA"); int n = 0;
+    for (uintptr_t o : Instances(rowCls)) if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) != 0) ++n;
+    return n;
+}
+void LocalRankedPlugin::Unlock(bool on) {
+    if (!on) { unlock_ = false; Log("unlock off (hooks stay registered but inactive)"); return; }
+    if (!UeInit()) return;
+    unlock_ = true;
+    if (RowCount() == 0) InitRows();
+    if (!ids_hooked_) {
+        ids_hooked_ = true;
+        std::string f1 = "Function TAGame.MenuTreeNode_Playlist_TA.OnGFxNodeSet";
+        gameWrapper->HookEventWithCaller<ActorWrapper>(f1, [this](ActorWrapper caller, void*, std::string) {
+            if (!unlock_) return;
+            std::string id = NodeId(caller.memory_address); int want = id == "OnesCompetitive" ? 10 : id == "TwosCompetitive" ? 11 : 0;
+            if (!want) return;
+            if (RowCount() == 0) InitRows();
+            int cur = Rd<int>(caller.memory_address + off_plid_);
+            if (cur != want) WrRaw(caller.memory_address + off_plid_, &want, 4);
+            Log("unlock: " + id + " PlaylistId " + std::to_string(cur) + " -> " + std::to_string(want));
+        });
+        std::string f2 = "Function TAGame.GFxData_MenuTreeNode_Playlist_TA.SetEnabled";
+        gameWrapper->HookEventWithCaller<ActorWrapper>(f2, [this](ActorWrapper caller, void* params, std::string) {
+            if (!unlock_ || !params || !CompetitiveIdForGfx(caller.memory_address)) return;
+            uint32_t v = Rd<uint32_t>((uintptr_t)params); if (!(v & 1)) { v |= 1; WrRaw((uintptr_t)params, &v, 4); Log("unlock: SetEnabled(false) -> true"); }
+        });
+        std::string f3 = "Function TAGame.GFxData_MenuTreeNode_TA.SetBanner";
+        gameWrapper->HookEventWithCaller<ActorWrapper>(f3, [this](ActorWrapper caller, void* params, std::string) {
+            if (!unlock_ || !params || !CompetitiveIdForGfx(caller.memory_address)) return;
+            uint8_t t = Rd<uint8_t>((uintptr_t)params); if (t != 0) { uint8_t z = 0; WrRaw((uintptr_t)params, &z, 1); Log("unlock: SetBanner(type " + std::to_string(t) + ") -> 0"); }
+        });
+        hooked_.push_back(f1); hooked_.push_back(f2); hooked_.push_back(f3);
+    }
+    Log("unlock on: rows=" + std::to_string(RowCount()));
+}
+
+void LocalRankedPlugin::Trace(const std::string& fullName) {
+    gameWrapper->HookEventWithCaller<ActorWrapper>(fullName, [this](ActorWrapper caller, void*, std::string n) {
+        std::string extra; if (ue_ok_ && cls_node_) { std::string id = NodeId(caller.memory_address); if (!id.empty()) extra = " NodeID=" + id; }
+        char b[64]; snprintf(b, sizeof b, " caller=%p", (void*)caller.memory_address); HookLine(n + b + extra, false);
+    });
+    hooked_.push_back(fullName);
+}
+
+// ===================== calling UFunctions (ProcessEvent = vtable slot 67; BakkesMod's detour sits there, so our own hooks see these calls) =====================
+using ProcessEventFn = void(__fastcall*)(uintptr_t self, uintptr_t fn, void* parms, void* result);
+static bool CallProcessEvent(uintptr_t obj, uintptr_t fn, void* parms) {
+    __try {
+        uintptr_t vt = *(uintptr_t*)obj; auto pe = (ProcessEventFn)*(uintptr_t*)(vt + 67 * 8);
+        pe(obj, fn, parms, nullptr); return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) { return false; }
+}
+uintptr_t LocalRankedPlugin::FindFunction(uintptr_t cls, const std::string& name) {
+    auto ni = name2idx_.find(name); if (ni == name2idx_.end()) return 0;
+    for (uintptr_t c = cls; c; c = Rd<uintptr_t>(c + 0x80))
+        for (uintptr_t p = Rd<uintptr_t>(c + 0x88); p; p = Rd<uintptr_t>(p + 0x60))
+            if (Rd<uint32_t>(p + 0x48) == ni->second) return p;
+    return 0;
+}
+uintptr_t LocalRankedPlugin::LiveNode(const std::string& nodeId) {
+    int gfx = PropOffset(cls_node_, "GFxNode"); uintptr_t best = 0;
+    for (uintptr_t o : Instances(cls_node_)) {
+        if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        if (NodeId(o) != nodeId) continue;
+        if (gfx >= 0 && Rd<uintptr_t>(o + gfx)) best = o;   // the live one has a GFx node bound
+    }
+    return best;
+}
+void LocalRankedPlugin::CallNode(const std::string& nodeId, const std::string& fname, const std::vector<uint8_t>* parms) {
+    if (!UeInit()) return;
+    uintptr_t node = LiveNode(nodeId); uintptr_t fn = FindFunction(cls_node_, fname);
+    if (!node || !fn) { Log("call: node/function not found " + nodeId + " " + fname); return; }
+    int frame = Rd<int>(fn + 0x90); std::vector<uint8_t> buf((std::max)(frame, 8), 0);
+    if (parms) memcpy(buf.data(), parms->data(), (std::min)(parms->size(), buf.size()));
+    bool ok = CallProcessEvent(node, fn, buf.data());
+    char b[200]; snprintf(b, sizeof b, "call %s.%s node=%p frame=%d -> %s", nodeId.c_str(), fname.c_str(), (void*)node, frame, ok ? "returned" : "EXCEPTION");
+    Log(b);
+}
+void LocalRankedPlugin::ActivePlaylist(const std::string& nodeId, int playlistId) {
+    if (!UeInit()) return;
+    auto ni = name2idx_.find(nodeId); if (ni == name2idx_.end()) { Log("active: unknown NodeID"); return; }
+    std::vector<uint8_t> b(48, 0);
+    uint32_t nameIdx = ni->second, num = 0; memcpy(b.data(), &nameIdx, 4); memcpy(b.data() + 4, &num, 4);   // NodeID FName {index, number}
+    memcpy(b.data() + 8, &playlistId, 4);                    // Playlist (id)
+    uint32_t comp = 1; memcpy(b.data() + 44, &comp, 4);      // bCompetitive
+    CallNode(nodeId, "HandleActivePlaylistUpdated", &b);
+}
+
+uintptr_t LocalRankedPlugin::LiveInstance(const std::string& cls) {
+    uintptr_t k = FindClass(cls); if (!k) return 0;
+    auto ni = name2idx_.find(cls);
+    for (uintptr_t o : Instances(k)) if (ni != name2idx_.end() && Rd<uint32_t>(o + 0x48) == ni->second) return o;   // live instance is named like its class
+    return 0;
+}
+void LocalRankedPlugin::InitRows() {
+    if (!UeInit()) return;
+    uintptr_t shell = LiveInstance("GFxShell_TA"), dl = LiveInstance("DownloadedPlaylistsData_X"), skill = LiveInstance("SyncedSkillData_X");
+    uintptr_t fn = FindFunction(FindClass("GFxShell_TA"), "InitPlaylistSkills");
+    char b[260]; snprintf(b, sizeof b, "init_rows: shell=%p downloaded=%p skill=%p fn=%p", (void*)shell, (void*)dl, (void*)skill, (void*)fn); Log(b);
+    if (!shell || !dl || !fn) return;
+    std::vector<uint8_t> parms((std::max)(Rd<int>(fn + 0x90), 24), 0);
+    memcpy(parms.data(), &shell, 8); memcpy(parms.data() + 8, &dl, 8); memcpy(parms.data() + 16, &skill, 8);
+    bool ok = CallProcessEvent(shell, fn, parms.data());
+    uintptr_t rowCls = FindClass("GFxData_Playlist_TA"); int idOff = PropOffset(rowCls, "Id");
+    std::string ids; int n = 0;
+    for (uintptr_t o : Instances(rowCls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue; ++n; ids += std::to_string(Rd<int>(o + idOff)) + " "; }
+    Log(std::string("init_rows: ") + (ok ? "returned" : "EXCEPTION") + ", rows=" + std::to_string(n) + " ids: " + ids);
+}
+
+void LocalRankedPlugin::SetNodeInt(const std::string& nodeId, const std::string& prop, int value) {
+    if (!UeInit()) return;
+    uintptr_t node = LiveNode(nodeId); int off = PropOffset(cls_node_, prop);
+    if (!node || off < 0) { Log("setint: not found " + nodeId + "." + prop); return; }
+    int old = Rd<int>(node + off); WrRaw(node + off, &value, 4);
+    Log("setint " + nodeId + "." + prop + " " + std::to_string(old) + " -> " + std::to_string(value));
 }

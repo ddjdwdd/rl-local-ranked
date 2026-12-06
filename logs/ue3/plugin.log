@@ -1,0 +1,28 @@
+11:39:41.738 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+11:40:19.926 fname GFxData_Playlist_TA -> 82524
+11:40:19.932 fname GFxData_PlayerSkill_TA -> -825963493
+11:40:19.938 fname OnlineGameSkill_TA -> 89820
+11:40:19.944 fname GFxData_Matchmaking_TA -> 82477
+11:40:19.949 fname SkillRatingChange -> -825963493
+11:40:28.898 fname ZzzNotARealName123 -> 96
+11:40:28.904 fname GFxData_PlayerSkill_TA -> -825963493
+11:40:28.910 fname GFxData_Skill_TA -> -825963493
+11:40:30.436 exception at fname index 135567
+11:40:30.436 lr_dump_names: scanned to index 135566, matched 3159 -> D:/ranked mode/rl-local-ranked\logs\ue3\fnames_filtered.txt
+11:40:58.935 hooked Function TAGame.GameEvent_Soccar_TA.EventMatchEnded
+11:41:00.471 hooked Function TAGame.NotARealClass_TA.NotAFunction
+11:41:17.363 exception at fname index 135567
+11:41:17.363 lr_dump_names: scanned to index 135566, matched 134278 -> D:/ranked mode/rl-local-ranked\logs\ue3\fnames_filtered.txt
+11:41:50.906 LocalRankedPlugin unloaded
+11:42:01.000 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+11:43:14.431 unhooked 0
+11:43:14.431 LocalRankedPlugin unloaded
+11:43:23.014 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+11:45:37.443 unhooked 0
+11:45:37.443 LocalRankedPlugin unloaded
+11:45:42.177 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+11:45:42.177 cmd> lr_ping
+11:45:46.178 cmd> lr_ping
+11:45:46.178 pong
+11:45:54.178 cmd> lr_probe_file
+11:53:23.179 lr_probe_file: probed 33394

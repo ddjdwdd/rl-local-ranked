@@ -4,3 +4,12 @@ runtime/*.json
 !runtime/.gitkeep
 .venv/
 logs/vs_install_stdout.txt
+plugin/build/
+logs/screenshots/phase2_*
+data/probe.txt
+data/_cls.txt
+data/_fun.txt
+data/lr_cmd.txt
+logs/ue3/hooks.log
+logs/ue3/fnames_all.txt
+logs/ue3/fnames_filtered.txt

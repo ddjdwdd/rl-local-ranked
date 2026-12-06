@@ -5,7 +5,8 @@
 - [x] Phase 0 env discovery (`scripts/setup_env.ps1` -> `runtime/env_discovery.json`)
 - [x] Phase 0.5 bot research (`docs/BOT_RESEARCH_REPORT.md`) — approved 2026-12-06 (Epic RocketLeague.exe, multiplexer architecture)
 - [x] Phase 1: router+multiplexer, tests, benchmarks, live -rlbot matches (118 pkts/s, MetaBot step p99 0.37 ms) DONE. Flip resets: user reported seeing Ducky hit one live (human-observed, detector saw none in 300 s, not data-verified)
-- [ ] Phase 2 .. 6 not started
+- [~] Phase 2: plugin builds, injects and loads; 99 UFunction paths verified; live firing logged (docs/UE3_HOOKS_REFERENCE.md). Signatures, scoreboard, natural match end NOT verified.
+- [ ] Phase 3 .. 6 not started
 
 ## Verified local paths (checked on disk 2026-12-06)
 | Item | Path / value |
@@ -58,6 +59,13 @@ none yet (Phase 2).
 - Live -rlbot works: RL 64-bit Epic launched by RLBotServer; packet rate 110-118/s with FPS cap 240 (cap 60 gave 62/s).
 - MetaBot live: mux.step p50 0.21 / p99 0.37 / max 0.57 ms over 11213 ticks; CPU game ~200% (of 1600), bots ~9-22%.
 - Kilobyte ladder (Bronze I..SSL): MetaBot 4-0, 1-1, 2-1, 2-0, 2-1, 2-1, 2-1 (75 s each, one sample, see BUILD_AND_TEST_LOG).
-- Launch rules: no BOM / forward slashes in toml; run_command without spaces in path; Nexto needs junction `D:anked mode	orch-archive`.
+- Launch rules: no BOM / forward slashes in toml; run_command without spaces in path; Nexto needs junction `D:
+anked mode	orch-archive`.
 - Match configs: config/matches/test_*.toml; scripts: observe_match.py, ladder.py. Screenshots via PowerShell GDI (computer-use cannot see RL).
 - Next: Phase 2 BakkesMod plugin + UFunction dump.
+
+## Phase 2 (2026-12-06)
+- Build: `powershell -File scriptsuild_plugin.ps1` (CMake is in the WinGet package folder on C:, found via PATH). Plugin DLL deployed to `%APPDATA%akkesmodakkesmod\plugins\LocalRankedPlugin.dll`.
+- Load: BakkesMod.exe running, then rcon `plugin load localrankedplugin` (scriptsm_rcon.py). Console control: `powershell -File scripts\lr_cmd.ps1 "lr_ping"` (plugin polls data/lr_cmd.txt).
+- Verified: 99 UFunctions (docs/UE3_HOOKS_REFERENCE.md). `GFxData_PlayerSkill_TA` and `SkillRatingChange` are not in this build's name table.
+- Blocker for Phase 3: Competitive tiles show UNAVAILABLE offline; need to override the availability/accessible-playlist data.

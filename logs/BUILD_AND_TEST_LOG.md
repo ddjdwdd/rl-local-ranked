@@ -57,7 +57,10 @@ Cold start (first run): Ripple 23.7 s, Ducky 9.6 s, Rain 10.6 s; warm 1-3 s.
 
 ### Live in-game results (2026-12-06, RL 64-bit Epic, -rlbot, window 1286x749, FPS cap raised to 240 by user)
 - Packet rate: 118.4 /s (Psyonix test) after the user lifted the 60 FPS cap (earlier 62/s was the cap). In-game RLBot overlay showed `120hz 99% Good p95 8.5ms p99 8.7ms` (game-side tick timing, read from screenshot logs/screenshots/live_meta_vs_psyonix_check.png). Over all live runs 110-118 packets/s.
-- Launch bugs fixed: (1) match toml/bot.toml need valid TOML (no BOM, forward slashes); (2) server run_command must not contain unquoted spaces -> `.venv\Scripts\python.exe -u -m meta_agent.meta_bot` with root_dir; (3) Nexto launched by the server runs from its bot folder, so `../../torch-archive` failed (ModuleNotFoundError torch) -> junctions `D:anked mode	orch-archive` and `D:anked mode\RLBot5_data	orch-archive` -> `D:anked modeotpack	orch-archive`.
+- Launch bugs fixed: (1) match toml/bot.toml need valid TOML (no BOM, forward slashes); (2) server run_command must not contain unquoted spaces -> `.venv\Scripts\python.exe -u -m meta_agent.meta_bot` with root_dir; (3) Nexto launched by the server runs from its bot folder, so `../../torch-archive` failed (ModuleNotFoundError torch) -> junctions `D:
+anked mode	orch-archive` and `D:
+anked mode\RLBot5_data	orch-archive` -> `D:
+anked modeotpack	orch-archive`.
 - MetaBot live (BASE Megabyte, GROUND Nexto, AERIAL ChronosV2, DEFENSE Rain): per-tick `mux.step` vs Nexto, 11213 ticks: p50 0.213, p95 0.302, p99 0.370, max 0.573 ms; vs Psyonix Pro, 6625 ticks: p50 0.207, p99 0.348, max 0.663 ms. Roles used vs Nexto: GROUND 8560, DEFENSE 1739, AERIAL 887, BASE 27. NOTE: this is the Python mux step only; the reply latency of children is measured in the earlier synthetic benchmark.
 - CPU during live play (sum over cores, % of one core; 16 cores): game ~180-210 mean (max ~265), RLBotServer ~5-6, bot processes ~9-22 mean (max 98 during startup). Measured by scripts/observe_match.py (psutil, 1 s samples).
 - MetaBot vs Psyonix Pro: 2-0 in 45 s. MetaBot vs Nexto: 1-0 in 90 s.
@@ -75,3 +78,12 @@ Cold start (first run): Ripple 23.7 s, Ducky 9.6 s, Rain 10.6 s; warm 1-3 s.
 - Chronos vs Nexto 150 s: Chronos 7-1, 0 flip-reset candidates. Ducky vs Nexto 150 s: 2-2, 0 flip-reset candidates. Detector = airborne has_dodged/has_double_jumped True->False. **Flip resets NOT verified**: none seen in 300 s; detector itself never exercised on a known reset.
 - Raw files: logs/live/*.json, screenshots logs/screenshots/live_*.png (captured with PowerShell GDI; computer-use cannot grant Rocket League because it is not in the Start-menu app list).
 - **User-reported flip reset (2026-12-06, Ducky vs Nexto, live):** user watched the live match and reported "it just hit a flip reset". Screenshot after the report: logs/screenshots/live_after_user_flipreset_report.png (Ducky 3-2 Nexto, 2:43 left; shows the aftermath only, not the reset). NOT machine-verified: observe_match.py's 150 s window (final 2-2) had already ended and its detector reported 0 candidates; detector validity untested. Status: human-observed, unconfirmed by data.
+
+## 2026-12-06 Phase 2 (BakkesMod plugin skeleton + UE3 discovery)
+- Build: `scripts/build_plugin.ps1` (CMake 4.4.4 from the WinGet package folder on C:, NOT `C:\Program Files\CMake`; VS generator, MSVC 14.44, x64 Release, /EHa, C++20) -> `plugin/build/Release/LocalRankedPlugin.dll` (~115 KB), auto-deployed to `%APPDATA%akkesmodakkesmod\plugins`. Compiled on the first try; exports `getPlugin`, `deleteMe`, `exports`.
+- Injection: BakkesMod.exe (D:\BakkesMod) injected `bakkesmod.dll` into the running `-rlbot` RocketLeague.exe (module list verified). `plugin load localrankedplugin` over BakkesMod rcon (port 9002, password from cfg/config.cfg) loaded it: plugin.log "LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229". Hot unload/rebuild/reload works.
+- Control channel: rcon only accepts names in `data/rcon_commands.cfg` (my append merged two lines by mistake; backup `rcon_commands.cfg.bak`). Replaced by a file channel: plugin polls `data/lr_cmd.txt` every 0.5 s (`scripts/lr_cmd.ps1`).
+- FName table dump: 135,566 names. Existence probe: 33,394 candidate `Function Pkg.Class.Func` paths hooked in ~8 min (game main thread frozen/"Not Responding" while registering, ~70 log lines/s); 33,295 not found, **99 exist** (`logs/ue3/verified_functions.txt`).
+- Live firing captured in `logs/ue3/hooks.log` while opening Play > Competitive; Competitive tiles are all UNAVAILABLE offline (user screenshot). See `docs/UE3_HOOKS_REFERENCE.md`.
+- Not done / unverified: param signatures; scoreboard functions; natural EventMatchEnded; post-match skill screen; matchmaking attempt (not possible offline).
+- Disk: C: used ~0 extra; pip websockets installed in venv (D:).

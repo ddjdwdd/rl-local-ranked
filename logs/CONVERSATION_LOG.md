@@ -27,3 +27,8 @@
 **User:** FPS cap raised; asked: re-measure rate, live MetaBot vs bot with CPU/latency, Chronos/Ducky flip-reset check, finish Phase 1 logs. Mid-turn: screenshot rule in CLAUDE.md; "is meta bot ml or hc" (router rules are hard-coded, driving is ML children); use stronger opponent than Wolfman -> Nexto; MetaBot vs Kilobyte ladder.
 **Actions/findings:** see BUILD_AND_TEST_LOG.md "Live in-game results". Packet rate 118/s, MetaBot step p99 0.37 ms, ladder 7 levels, Chronos/Ducky no flip reset seen (unverified). Fixed three launch bugs (TOML, run_command spaces, Nexto torch path).
 **Next:** user decision on Phase 1 sign-off; then Phase 2 (BakkesMod plugin skeleton + UFunction dump).
+
+## 2026-12-06 turn 6 (Phase 2)
+**User:** sign off Phase 1 on own flip-reset sighting; start Phase 2. Mid-turn: asked to load cloud save (declined for the -rlbot window; user had already synced settings by launching RL normally), asked to parallelise the probe (not safe), "rewrite to cpp" (plugin is already C++).
+**Actions/findings:** built/deployed/injected plugin; dumped FName table; probed 33,394 UFunction paths -> 99 verified; observed live firing; wrote docs/UE3_HOOKS_REFERENCE.md. Competitive tiles are UNAVAILABLE offline.
+**Next:** user greenlight Phase 3 (unlock Competitive UI via availability/GetAccessiblePlaylists gate, RLBotBridge).

@@ -11,3 +11,5 @@ Architecture (built): meta_agent/ = Router (roles BASE/GROUND/AERIAL/DEFENSE, Ai
 Benchmarks: every botpack child answers 120 Hz ticks with p99 1.1-4.8 ms round trip; whole mux step with 4 real children p99 0.29 ms, max 0.67 ms.
 
 Open items: (1) next = Phase 2 BakkesMod plugin; (2) verify flip resets of Chronos/Ducky in game; (3) true Softmax-T: Ripple ONNX exposes `logits` [276]; GGLBot .lt need a Python obs/action port; (4) arenas season pool unverified; (5) Phase 2 needs BakkesMod plugin build (MSVC ready).
+
+Phase 2 (2026-12-06): BakkesMod plugin (plugin/, C++20, MSVC/CMake via scripts/build_plugin.ps1) builds, injects into the -rlbot RocketLeague.exe and loads. 99 UFunction paths verified through BakkesMod's own 'not found' error (docs/UE3_HOOKS_REFERENCE.md). Competitive tiles are UNAVAILABLE offline; Phase 3 must override playlist availability. Signatures/scoreboard/natural match end unverified.

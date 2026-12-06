@@ -4,7 +4,7 @@
 - [x] Task A scaffold (repo, CLAUDE.md, configs)
 - [x] Phase 0 env discovery (`scripts/setup_env.ps1` -> `runtime/env_discovery.json`)
 - [x] Phase 0.5 bot research (`docs/BOT_RESEARCH_REPORT.md`) — approved 2026-12-06 (Epic RocketLeague.exe, multiplexer architecture)
-- [x] Phase 1: router+multiplexer, tests, benchmarks, live -rlbot matches (118 pkts/s, MetaBot step p99 0.37 ms) DONE. Open caveat: flip-reset behaviour of Chronos/Ducky NOT verified (none observed in 300 s)
+- [x] Phase 1: router+multiplexer, tests, benchmarks, live -rlbot matches (118 pkts/s, MetaBot step p99 0.37 ms) DONE. Flip resets: user reported seeing Ducky hit one live (human-observed, detector saw none in 300 s, not data-verified)
 - [ ] Phase 2 .. 6 not started
 
 ## Verified local paths (checked on disk 2026-12-06)

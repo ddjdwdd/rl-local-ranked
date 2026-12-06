@@ -213,6 +213,7 @@ void LocalRankedPlugin::UnhookAll() {
 
 void LocalRankedPlugin::onUnload() {
     if (cancel_patch_addr_) { WrRaw(cancel_patch_addr_, cancel_patch_orig_, 2); cancel_patch_addr_ = 0; }
+    if (forfeit_patch_addr_) { WrRaw(forfeit_patch_addr_, forfeit_patch_orig_, 2); forfeit_patch_addr_ = 0; }
     alive_ = false;
     UnhookAll();
     Log("LocalRankedPlugin unloaded");
@@ -844,6 +845,17 @@ void LocalRankedPlugin::HookRankedInit() {
             if (sp && Rd<int>(fn + 0xA0) >= 2) { cancel_patch_addr_ = sp; memcpy(cancel_patch_orig_, (void*)sp, 2); uint8_t pb[2] = { 0x04, 0x28 }; WrRaw(sp, pb, 2);
                 LogT("ranked_init: patched PublicRanked.ShouldCancelMatch -> return false"); }
             else LogT("ranked_init: ShouldCancelMatch script not found");
+        }
+        if (mt && mtc == "MatchType_PublicRanked_TA" && !forfeit_patch_addr_) {
+            // Instant WIN at kickoff (user report 2026-12-06; every ranked match ended ~4 s after ForceMatchStart): Countdown.EndState,
+            // WaitingForPlayers.CheckStart and ShouldTeamForfeitFromPlayerLeave call MatchType.CanCheckForForfeit() (virtual, FName 0x11bba);
+            // MatchType_Public_TA returns true -> the all-bot team is forfeited. Patch it to `return false`. The forfeit VOTE path
+            // (Team_TA.HandleForfeitVoteFinished -> Forfeit) does not use it. Original bytes restored in onUnload.
+            uintptr_t fn = FindFunction(FindClass("MatchType_PublicRanked_TA"), "CanCheckForForfeit");
+            uintptr_t sp = fn ? Rd<uintptr_t>(fn + 0x98) : 0;
+            if (sp && Rd<int>(fn + 0xA0) >= 2) { forfeit_patch_addr_ = sp; memcpy(forfeit_patch_orig_, (void*)sp, 2); uint8_t pb[2] = { 0x04, 0x28 }; WrRaw(sp, pb, 2);
+                LogT("ranked_init: patched MatchType_Public_TA.CanCheckForForfeit -> return false"); }
+            else LogT("ranked_init: CanCheckForForfeit script not found");
         }
         if (mt && mtc == "MatchType_PublicRanked_TA") { ranked_ge_ = ge; found_polls_ = 0; gameWrapper->SetTimeout([this](GameWrapper*) { RankedFoundPoll(); }, 1.0f); }
     });

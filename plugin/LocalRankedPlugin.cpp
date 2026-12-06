@@ -1,4 +1,6 @@
 #include "LocalRankedPlugin.h"
+#include "RLBotBridge.h"
+#include <thread>
 #include <chrono>
 #include <filesystem>
 #include <sstream>
@@ -118,6 +120,8 @@ void LocalRankedPlugin::onLoad() {
     cvarManager->registerNotifier("lr_active", [this](std::vector<std::string> a) { if (a.size() >= 3) ActivePlaylist(a[1], std::stoi(a[2])); }, "lr_active <NodeID> <PlaylistId>", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_init_rows", [this](std::vector<std::string>) { InitRows(); }, "GFxShell_TA.InitPlaylistSkills(shell, DownloadedPlaylistsData, SyncedSkillData)", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_setint", [this](std::vector<std::string> a) { if (a.size() >= 4) SetNodeInt(a[1], a[2], std::stoi(a[3])); }, "lr_setint <NodeID> <IntProp> <value>", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_start_match", [this](std::vector<std::string> a) { LaunchLocalMatch(a.size() > 1 ? std::stoi(a[1]) : 10); }, "lr_start_match [10|11]: roll + start via RLBotBridge", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_hook_play", [this](std::vector<std::string>) { UeInit(); HookPlay(); Log("play hook registered"); }, "hook StartMatchmaking -> local match", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_unhook_all", [this](std::vector<std::string>) { UnhookAll(); }, "remove all lr hooks", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_probe_file", [this](std::vector<std::string> a) {
         // registers PRE hooks only; BakkesMod logs 'ERROR: <name> not found' for non-existent functions
@@ -352,4 +356,45 @@ void LocalRankedPlugin::SetNodeInt(const std::string& nodeId, const std::string&
     if (!node || off < 0) { Log("setint: not found " + nodeId + "." + prop); return; }
     int old = Rd<int>(node + off); WrRaw(node + off, &value, 4);
     Log("setint " + nodeId + "." + prop + " " + std::to_string(old) + " -> " + std::to_string(value));
+}
+
+// ===================== Play button -> local match =====================
+void LocalRankedPlugin::LogT(const std::string& line) {   // thread-safe: file only
+    std::lock_guard<std::mutex> g(mtx_);
+    if (plugin_log_.is_open()) { plugin_log_ << Stamp() << ' ' << line << '\n'; plugin_log_.flush(); }
+}
+int LocalRankedPlugin::SelectedCompetitive() {
+    uintptr_t rowCls = FindClass("GFxData_Playlist_TA"); uint32_t mask = 0; int selOff = PropOffset(rowCls, "bSelected", &mask), idOff = PropOffset(rowCls, "Id");
+    for (uintptr_t o : Instances(rowCls)) {
+        if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        int id = Rd<int>(o + idOff);
+        if ((id == 10 || id == 11) && (Rd<uint32_t>(o + selOff) & mask)) return id;
+    }
+    return 0;
+}
+void LocalRankedPlugin::LaunchLocalMatch(int playlist) {
+    std::string root = root_;
+    std::thread([this, playlist, root]() {
+        std::string py = root + "/.venv/Scripts/python.exe";
+        std::string cmd = "\"" + py + "\" -m meta_agent.roll_match " + std::to_string(playlist);
+        STARTUPINFOA si{}; si.cb = sizeof si; si.dwFlags = STARTF_USESHOWWINDOW; si.wShowWindow = SW_HIDE; PROCESS_INFORMATION pi{};
+        std::vector<char> buf(cmd.begin(), cmd.end()); buf.push_back(0);
+        if (!CreateProcessA(nullptr, buf.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, root.c_str(), &si, &pi)) { LogT("roll: CreateProcess failed"); return; }
+        DWORD w = WaitForSingleObject(pi.hProcess, 15000); DWORD code = 1; GetExitCodeProcess(pi.hProcess, &code); CloseHandle(pi.hProcess); CloseHandle(pi.hThread);
+        if (w != WAIT_OBJECT_0 || code != 0) { LogT("roll: failed code=" + std::to_string(code)); return; }
+        std::string err;
+        bool ok = rlbridge::SendStartMatch(root + "/runtime/current_match.toml", &err);
+        LogT(std::string("bridge: StartCommand ") + (ok ? "sent" : "FAILED " + err));
+    }).detach();
+}
+void LocalRankedPlugin::HookPlay() {
+    if (play_hooked_) return; play_hooked_ = true;
+    std::string full = "Function TAGame.GFxData_Matchmaking_TA.StartMatchmaking";
+    gameWrapper->HookEventWithCaller<ActorWrapper>(full, [this](ActorWrapper, void* params, std::string) {
+        int forced = params ? Rd<int>((uintptr_t)params) : -1; int sel = SelectedCompetitive();
+        int pl = (forced == 10 || forced == 11) ? forced : sel;
+        Log("PLAY: StartMatchmaking forced=" + std::to_string(forced) + " selectedRow=" + std::to_string(sel) + " -> playlist " + std::to_string(pl));
+        if (unlock_ && (pl == 10 || pl == 11)) LaunchLocalMatch(pl);
+    });
+    hooked_.push_back(full);
 }

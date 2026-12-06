@@ -135,3 +135,49 @@
 12:35:17.124 unlock: SetEnabled(false) -> true
 12:35:17.124 unlock: SetBanner(type 3) -> 0
 12:35:17.124 call TwosCompetitive.UpdateLock node=00000202BC261080 frame=24 -> returned
+12:40:18.761 unhooked 3
+12:40:18.761 LocalRankedPlugin unloaded
+12:40:28.234 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+12:40:31.260 cmd> lr_ue_init
+12:40:31.312 UeInit: objs=250344 names=135967 map=135311 obj[1]=Object
+12:40:31.319 UeInit: node cls=000002040B2B7C00 NodeID@96 PlaylistId@416 Playlist@424 pl10=00000202BC2C4C00 pl11=00000202BC2C4E00
+12:40:38.821 cmd> lr_unlock
+12:40:38.835 unlock on: rows=64
+12:40:38.835 cmd> lr_hook_play
+12:40:38.835 play hook registered
+12:40:46.886 cmd> lr_start_match 10
+12:40:47.296 bridge: StartCommand sent
+12:41:45.081 unlock: TwosCompetitive PlaylistId 11 -> 11
+12:41:45.081 unlock: SetEnabled(false) -> true
+12:41:45.081 unlock: SetBanner(type 3) -> 0
+12:41:45.086 unlock: OnesCompetitive PlaylistId 10 -> 10
+12:41:45.086 unlock: SetEnabled(false) -> true
+12:41:45.086 unlock: SetBanner(type 3) -> 0
+12:41:45.267 unlock: SetEnabled(false) -> true
+12:41:45.267 unlock: SetBanner(type 3) -> 0
+12:41:45.270 unlock: SetEnabled(false) -> true
+12:41:45.270 unlock: SetBanner(type 3) -> 0
+12:43:05.769 unhooked 4
+12:43:05.769 LocalRankedPlugin unloaded
+12:43:19.444 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+12:43:19.444 cmd> lr_ue_init
+12:43:26.000 cmd> lr_unlock
+12:43:26.052 UeInit: objs=250344 names=136443 map=135787 obj[1]=Object
+12:43:26.059 UeInit: node cls=000002040B2B7C00 NodeID@96 PlaylistId@416 Playlist@424 pl10=00000202BC2C4C00 pl11=00000202BC2C4E00
+12:43:26.065 unlock on: rows=64
+12:43:26.065 cmd> lr_hook_play
+12:43:26.065 play hook registered
+12:43:44.146 cmd> lr_start_match 10
+12:43:44.254 bridge: StartCommand sent
+12:44:46.446 unhooked 4
+12:44:46.446 LocalRankedPlugin unloaded
+12:44:52.138 LocalRankedPlugin loaded, version 0.1.0-phase2, BakkesMod 229
+12:45:23.395 cmd> lr_ue_init
+12:45:23.444 UeInit: objs=250344 names=136449 map=135793 obj[1]=Object
+12:45:23.451 UeInit: node cls=000002040B2B7C00 NodeID@96 PlaylistId@416 Playlist@424 pl10=00000202BC2C4C00 pl11=00000202BC2C4E00
+12:45:30.952 cmd> lr_unlock
+12:45:30.962 unlock on: rows=64
+12:45:33.979 cmd> lr_hook_play
+12:45:33.979 play hook registered
+12:45:36.500 cmd> lr_start_match 10
+12:45:51.596 bridge: StartCommand sent

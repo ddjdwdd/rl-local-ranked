@@ -41,6 +41,11 @@ private:
     void CallNode(const std::string& nodeId, const std::string& fname, const std::vector<uint8_t>* parms);
     uintptr_t LiveInstance(const std::string& cls);
     void InitRows();
+    void LogT(const std::string& line);
+    int SelectedCompetitive();
+    void LaunchLocalMatch(int playlist);
+    void HookPlay();
+    bool play_hooked_ = false;
     int CompetitiveIdForGfx(uintptr_t gfx);
     int RowCount();
     void SetNodeInt(const std::string& nodeId, const std::string& prop, int value);

@@ -1,0 +1,45 @@
+import json, random
+from pathlib import Path
+import pytest
+from meta_agent.roll_match import roll_match, render_toml
+
+ROOT = Path(__file__).resolve().parents[2]
+
+def load():
+    return (json.loads((ROOT/"config/archetypes.json").read_text(encoding="utf-8")),
+            json.loads((ROOT/"config/arenas.json").read_text(encoding="utf-8")),
+            json.loads((ROOT/"config/player_names.json").read_text(encoding="utf-8")))
+
+def test_opponent_within_spread_of_local_mmr():
+    arch, arenas, names = load()
+    for seed in range(30):
+        m = roll_match(playlist=10, local_mmr=920, archetypes=arch, arenas=arenas, names=names, rng=random.Random(seed))
+        assert abs(m["opponents"][0]["mmr"] - 920) <= 120   # nearest archetype band; spread applied on top
+        assert m["playlist"] == 10 and m["mode"] == "1v1"
+
+def test_2v2_has_teammate_and_two_opponents():
+    arch, arenas, names = load()
+    m = roll_match(playlist=11, local_mmr=835, archetypes=arch, arenas=arenas, names=names, rng=random.Random(1))
+    assert m["mode"] == "2v2" and len(m["opponents"]) == 2 and len(m["teammates"]) == 1
+
+def test_deterministic_for_seed():
+    arch, arenas, names = load()
+    a = roll_match(10, 920, arch, arenas, names, random.Random(7)); b = roll_match(10, 920, arch, arenas, names, random.Random(7))
+    assert a == b
+
+def test_toml_has_human_and_bots_and_valid_paths():
+    arch, arenas, names = load()
+    m = roll_match(11, 835, arch, arenas, names, random.Random(3))
+    t = render_toml(m, bot_toml="D:/ranked mode/rl-local-ranked/meta_agent/bot.toml")
+    import tomllib; d = tomllib.loads(t)
+    cars = d["cars"]
+    assert cars[0]["type"] == "human" and cars[0]["team"] == 0
+    assert sum(1 for c in cars if c["team"] == 0) == 2 and sum(1 for c in cars if c["team"] == 1) == 2
+    assert all("config_file" in c for c in cars[1:])
+    assert d["match"]["game_map_upk"] == m["map_upk"]
+
+def test_goal_replays_enabled_for_ranked_matches():
+    arch, arenas, names = load()
+    m = roll_match(10, 920, arch, arenas, names, random.Random(2))
+    import tomllib
+    assert tomllib.loads(render_toml(m))["match"]["skip_replays"] is False

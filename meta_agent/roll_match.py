@@ -1,0 +1,54 @@
+"""Roll a local-ranked match: pick opponent archetype(s) near the player's MMR, a map and display names.
+CLI (called by the BakkesMod plugin when Play is pressed): python -m meta_agent.roll_match <playlist 10|11> [local_mmr]
+Writes runtime/current_match.json and runtime/current_match.toml (the match file RLBotServer is told to start)."""
+import json, random, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+META_BOT_TOML = "D:/ranked mode/rl-local-ranked/meta_agent/bot.toml"
+SPREAD = 25          # +-MMR spread from config/mmr_thresholds.json (math.opponent_spread_mmr); wider at GC2+ in Phase 4
+DEFAULT_MMR = {10: 920, 11: 835}   # PLACEHOLDER local start MMR (Platinum-ish) until Phase 4 profile exists
+
+def _pick(arch, key, target, rng, exclude=()):
+    pool = [a for a in arch["archetypes"] if a["id"] not in exclude]
+    pool.sort(key=lambda a: abs(a[key] - target))
+    near = pool[:5]                      # nearest 5 archetypes by MMR, rolled uniformly
+    a = rng.choice(near)
+    mmr = a[key] + rng.randint(-SPREAD, SPREAD)
+    return {"archetype": a["id"], "archetype_name": a["name"], "tier": a["tier"], "mmr": mmr, "tuning": a["tuning"]}
+
+def roll_match(playlist, local_mmr, archetypes, arenas, names, rng):
+    if playlist not in (10, 11): raise ValueError("playlist must be 10 (1v1) or 11 (2v2)")
+    key = "mmr_1v1" if playlist == 10 else "mmr_2v2"
+    n_opp, n_mate = (1, 0) if playlist == 10 else (2, 1)
+    taken, picks = [], []
+    for _ in range(n_opp + n_mate):
+        p = _pick(archetypes, key, local_mmr, rng, exclude=taken); taken.append(p["archetype"]); picks.append(p)
+    pool = list(names["names"]); rng.shuffle(pool)
+    for p in picks: p["name"] = pool.pop()
+    arena = rng.choice(arenas["arenas"])
+    return {"playlist": playlist, "mode": "1v1" if playlist == 10 else "2v2", "local_mmr": local_mmr,
+            "map_upk": arena["id"], "map_name": arena["name"], "opponents": picks[:n_opp], "teammates": picks[n_opp:],
+            "created": time.time(), "calibrated": False}
+
+def render_toml(m, bot_toml=META_BOT_TOML):
+    L = ['[rlbot]', 'launcher = "Epic"', 'auto_start_agents = true', 'wait_for_agents = true', '',
+         '[match]', 'game_mode = "Soccar"', f'game_map_upk = "{m["map_upk"]}"', 'skip_replays = false',
+         'start_without_countdown = false', 'existing_match_behavior = "Restart"', 'enable_rendering = false', 'enable_state_setting = true', '',
+         '[[cars]]', 'team = 0', 'type = "human"', '']
+    for team, group in ((0, m["teammates"]), (1, m["opponents"])):
+        for p in group:
+            L += ['[[cars]]', f'team = {team}', f'name = "{p["name"]}"', f'config_file = "{bot_toml}"', '']
+    return "\n".join(L)
+
+def main(argv):
+    playlist = int(argv[1]); mmr = int(argv[2]) if len(argv) > 2 else DEFAULT_MMR[playlist]
+    ld = lambda f: json.loads((ROOT / "config" / f).read_text(encoding="utf-8"))
+    m = roll_match(playlist, mmr, ld("archetypes.json"), ld("arenas.json"), ld("player_names.json"), random.Random())
+    (ROOT / "runtime").mkdir(exist_ok=True)
+    (ROOT / "runtime" / "current_match.json").write_text(json.dumps(m, indent=2), encoding="utf-8")
+    (ROOT / "runtime" / "current_match.toml").write_text(render_toml(m), encoding="utf-8", newline="\n")
+    print(json.dumps({"mode": m["mode"], "map": m["map_name"], "opponents": [(p["name"], p["tier"], p["mmr"]) for p in m["opponents"]]}))
+
+if __name__ == "__main__":
+    main(sys.argv)

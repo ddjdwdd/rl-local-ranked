@@ -444,6 +444,9 @@ int LocalRankedPlugin::SelectedCompetitive() {
     return 0;
 }
 void LocalRankedPlugin::LaunchLocalMatch(int playlist) {
+    // Phase 5A fix: a launch must never run before the ranked hooks exist (else the match is plain Offline: no Finding Player,
+    // no ranked post-match). Live case 2026-12-06: plugin reloaded in freeplay, hooks registered 0.7 s after StartCommand.
+    if ((!ranked_init_hooked_ || !match_end_hooked_ || !have_uid_) && UeInit()) { Log("launch: ranked hooks missing -> RankSync before launch"); RankSync(); }
     std::string root = root_;
     LoadLocalProfile(); int myMmr = (int)(playlist == 10 ? profile_.m1.mmr : profile_.m2.mmr);
     match_end_done_ = false; local_match_active_ = true; local_pl_ = playlist;
@@ -716,6 +719,11 @@ void LocalRankedPlugin::RankedPostMatch(int playlist, double humanPrev, double h
         lr::Rank r = lr::PlainRank(playlist, mmr);
         std::vector<uint8_t> parms((std::max)(Rd<int>(fn + 0x90), 136), 0); uintptr_t b = (uintptr_t)parms.data();
         float mu = (float)((mmr - 100.0) / 20.0), sg = 2.5f, fm = mu, fp = (float)((prev - 100.0) / 20.0), pmu = (float)((prev - 100.0) / 20.0); int tier = r.tier + 1, div = r.division, played = 20, place = 10, pl = playlist; lr::Rank pr = lr::PlainRank(playlist, prev); int ptier = pr.tier + 1, pdiv = pr.division;
+        if (!bot) {   // human: real placement state from the profile (tier 0 = unranked until 10/10 placements; user report 2026-12-06)
+            const lr::ModeProfile& hm = playlist == 10 ? profile_.m1 : profile_.m2;
+            tier = GameTier(hm); div = hm.division; place = (std::min)(hm.placement, 10); played = hm.wins + hm.losses; sg = (float)hm.sigma;
+            if (prev_valid_) { ptier = prev_tier_; pdiv = prev_div_; }
+        }
         WrRaw(b + 0, &mu, 4); WrRaw(b + 4, &sg, 4); WrRaw(b + 8, &tier, 4); WrRaw(b + 12, &div, 4); WrRaw(b + 16, &played, 4); WrRaw(b + 20, &place, 4); WrRaw(b + 28, &fm, 4); WrRaw(b + 32, &pl, 4);
         WrRaw(b + 112, &pmu, 4); WrRaw(b + 116, &sg, 4); WrRaw(b + 120, &ptier, 4); WrRaw(b + 124, &pdiv, 4); WrRaw(b + 128, &fp, 4);
         bool ok = CallProcessEvent(o, fn, parms.data()); ++n;

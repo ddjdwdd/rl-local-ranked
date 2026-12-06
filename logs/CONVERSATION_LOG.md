@@ -121,3 +121,4 @@ User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5
 - User mid-turn: "i went to freeplay myself" (explains freeplay after the queued disconnect). User declined a second game restart for cold-start re-test; then "continue".
 - Results: see BUILD_AND_TEST_LOG 2026-12-06 Phase 5A (1v1 lazy spawn A17, 2v2 GC switching BASE/AERIAL, p99 < 0.3 ms, cold start + auto-load + AUTO-READY verified; warm-up exit via plugin command UNVERIFIED; menu map name UNVERIFIED).
 - Next: commit 5A, then 5B.
+- User: "in the test it didnt show the rank uis" -> cause + fix above (hooks before launch). User: "rank already shows in placements not supposed to be like that" [screenshot +33 633, UNRANKED 1 OF 10] -> human PRI tier now 0 during placements; MMR number still shown, asked user.

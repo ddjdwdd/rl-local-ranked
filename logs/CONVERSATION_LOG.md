@@ -53,3 +53,6 @@
 ## 2026-12-06 turn 11 (Phase 4: counters)
 **User:** screenshots of Competitive page; confirmed top-left season-reward header is RL's own counter and wants the BakkesMod/local data to equal it. Tile label now verified (DUEL 1110 / DOUBLES 700 after Mu=(MMR-100)/20 fix).
 **Done:** season reward injection command `lr_season` + RankSync wiring (header not yet verified on screen). Test profile deleted again. Next: user re-opens Competitive page; verify header text/level mapping; then native promotion screen, scoreboard spoof.
+
+## 2026-12-06 turn 12
+User screenshot confirmed: header CHAMPION 3/10 WINS, tiles DUEL 1110 + Champion emblem, DOUBLES 700. Tile label, emblem and season-reward header now all driven by the local profile. Still open: native promotion/division screen, scoreboard rank spoof, level mapping beyond Champion.

@@ -7,7 +7,7 @@
 - [x] Phase 1: router+multiplexer, tests, benchmarks, live -rlbot matches (118 pkts/s, MetaBot step p99 0.37 ms) DONE. Flip resets: user reported seeing Ducky hit one live (human-observed, detector saw none in 300 s, not data-verified)
 - [~] Phase 2: plugin builds, injects and loads; 99 UFunction paths verified; live firing logged (docs/UE3_HOOKS_REFERENCE.md). Signatures, scoreboard, natural match end NOT verified.
 - [x] Phase 3 (2v2 launch also verified; physical 2v2 mouse click not tested): 1v1 tile unlock + Play -> local MetaBot match VERIFIED by user click (2026-12-06). 2v2 click, native rank rendering not yet verified.
-- [~] Phase 4: MMR math + profile + history done; local rating injected into native skill cache (CacheSkill) and natural match end -> MMR update VERIFIED live; native promotion/division screen NOT observed, scoreboard spoof NOT done, tile emblem not yet seen in a screenshot (see UE3_HOOKS_REFERENCE.md Phase 4 update)
+- [~] Phase 4: MMR math + profile + history done; local rating injected into native skill cache (CacheSkill) and natural match end -> MMR update VERIFIED live; native promotion/division screen NOT observed, scoreboard spoof NOT done, tile emblem + MMR label + season-reward header VERIFIED in user screenshots (Champion 3/10, Duel 1110, Doubles 700) (see UE3_HOOKS_REFERENCE.md Phase 4 update)
 - [ ] Phase 5 not started (now also includes the Authentic Online Competitive Immersion & Toxic AI Chat spec, see bottom); Phase 6 not started
 
 ## Verified local paths (checked on disk 2026-12-06)

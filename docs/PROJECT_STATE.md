@@ -3,7 +3,7 @@
 ## Phase checklist
 - [x] Task A scaffold (repo, CLAUDE.md, configs)
 - [x] Phase 0 env discovery (`scripts/setup_env.ps1` -> `runtime/env_discovery.json`)
-- [x] Phase 0.5 bot research (`docs/BOT_RESEARCH_REPORT.md`) — **awaiting user approval**
+- [x] Phase 0.5 bot research (`docs/BOT_RESEARCH_REPORT.md`) — approved 2026-12-06 (Epic RocketLeague.exe, multiplexer architecture)
 - [~] Phase 1: tooling, botpack, router+multiplexer, tests, benchmarks DONE; live `-rlbot` 1v1 launch BLOCKED (Epic prerequisite UAC)
 - [ ] Phase 2 .. 6 not started
 
@@ -31,11 +31,11 @@
 none yet (Phase 2).
 
 ## Active blockers / open questions
-1. **Which RL is the "non-EAC" instance?** D:\epic build ships EAC files; the 2018 build is an old Win32 build that predates modern Competitive UI and is incompatible with 64-bit BakkesMod/RLBot v5. Needs user decision.
-2. No C++ toolchain (VS Build Tools 2022 + CMake) — install needs explicit OK (download).
-3. RLBotServer missing; run/inspect the installer or download release v5.0.1 (needs OK).
-4. Python 3.15 vs torch/onnxruntime wheels unverified.
-5. No verified flip-reset bot.
+1. **Epic prerequisite UAC (PQE1223)** blocks any Rocket League launch via the Epic launcher; needs one approval on the PC. Until then no live `-rlbot` match, no flip-reset check, no in-game verification.
+2. True Softmax-T only for Ripple (ONNX `logits`); GGLBot `.lt` models need a Python port of the C++ obs/action code.
+3. No verified flip-reset bot (Chronos/Ducky to be checked in game).
+4. Season 23 competitive map pool unverified.
+5. C: has 33.7 GB free; keep installs on D:.
 
 ## Commands
 - Tests: `.venv\Scripts\python.exe -m pytest -q` (45 pass)

@@ -102,3 +102,6 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
 - **Auto-load:** plugins.cfg has `plugin load localrankedplugin`. Plugin AutoReady (1 s loop): in menus (map name contains "menu" — UNVERIFIED name) runs UeInit -> Unlock -> RankSync until UniqueNetId captured; re-syncs 3 s after returning to menus from a match (UNVERIFIED live).
 - **Launcher:** scripts/launch_local_ranked.bat -> .ps1 -> scripts/cold_start.py: starts BakkesMod, RLBotServer, launches RL by a human-only warm-up match (config/warmup_match.toml; RLBot v5 has no launch-only command), then queues `unreal_command disconnect` through data/lr_cmd.txt (RLBot ConsoleCommand "disconnect" did NOT work; rcon rejects unreal_command). Waits for `AUTO-READY: unlocked` in logs/ue3/plugin.log.
 - **Gotcha:** killing RLBotServer leaves bot child processes running (found 3 orphaned Party Cannon Bot.exe).
+
+## Status 2026-12-06 21:00 (break)
+5A done (dcd9230). 5B: forfeit verified natively offline (3:30 rule, LOSS + ranked post-match), kickoff insta-win fixed, placement scoreboard fixed. Remaining 5B: online pause layout (bOnline test), queue banner (bSearching test / fallback), offline chat forwarding. See PROJECT_STATE.md last entry.

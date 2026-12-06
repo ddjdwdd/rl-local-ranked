@@ -49,7 +49,7 @@ Use D: for everything: installs, venv, pip cache (`PIP_CACHE_DIR=D:\ranked mode\
 ## Screenshot rule (user, 2026-12-06)
 Whenever a live Rocket League window is running and a screenshot would give easy-to-access information (match state, scoreboard, bot names, errors, menus), take one with computer use (`mcp__computer-use__screenshot`) and save it under `logs/screenshots/`. Do it at the start and end of every live test, and whenever data looks suspicious. Check the screenshot before claiming what is in the game.
 
-## Phase 5 plan (user-approved spec, 2026-12-06) — NOT STARTED
+## Phase 5 plan (user-approved spec, 2026-12-06) — 5A DONE, 5B IN PROGRESS (see docs/PROJECT_STATE.md last entry)
 Source: user's Phase 5 prompt (via Gemini, 2026-12-06) + Claude's review notes. Phase 4 is DONE (see docs/GEMINI_INSTRUCTIONS.md). Work 5A -> 5B -> 5C in order; after EACH sub-phase: git commit + update the 4 logs. Do not stop between sub-phases unless a downloaded binary needs execution approval or a blocking error persists after 5 retries. Everything on D:. Follow Phase 4 gotchas: binary-mode edits of LocalRankedPlugin.cpp, one PRE hook per function per plugin, never guess (mark UNVERIFIED), no live PsyNet, never call real StartMatchmaking.
 
 ### 5A — MetaBot archetype wiring, auto-load, one-click launcher

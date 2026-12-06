@@ -49,3 +49,8 @@ Cold start (first run): Ripple 23.7 s, Ducky 9.6 s, Rain 10.6 s; warm 1-3 s.
 - Direct `RocketLeague.exe -rlbot ...` (Epic build) exits immediately with code 0 (needs Epic auth args).
 - RLBotServer `launcher="Epic"` path: Epic launcher fails the game start with `LS-0019-IS-PQE1223` (prerequisite `EasyAntiCheat_EOS_Setup.exe install` could not start; 1223 = elevation cancelled/unanswered). Needs one UAC approval on the PC. Computer-use access request timed out (user away).
 - RLBot launch args confirmed from core source: `-rlbot RLBot_ControllerURL=127.0.0.1:23233 RLBot_PacketSendRate=240 -nomovie`; server port 23234; Epic path reads auth args from the launcher log, kills the EAC-started game and relaunches RocketLeague.exe directly with those args.
+
+### Live launch (2026-12-06, after user woke/approved Epic prerequisite)
+- RocketLeague.exe (64-bit, DX11, Cooked) + RLBotServer running. `launch_match.py config/matches/test_psyonix_1v1.toml 10`: match_started True in 2.0 s, players 2, phase Active.
+- packets_per_s measured = 62.0 (requested RLBot_PacketSendRate=240). UNVERIFIED why lower (window unfocused/throttled? python handler?). Investigate before MetaBot live test.
+- Not yet: MetaBot vs Psyonix live, flip-reset check, CPU load.

@@ -4,7 +4,7 @@
 - [x] Task A scaffold (repo, CLAUDE.md, configs)
 - [x] Phase 0 env discovery (`scripts/setup_env.ps1` -> `runtime/env_discovery.json`)
 - [x] Phase 0.5 bot research (`docs/BOT_RESEARCH_REPORT.md`) — approved 2026-12-06 (Epic RocketLeague.exe, multiplexer architecture)
-- [~] Phase 1: tooling, botpack, router+multiplexer, tests, benchmarks DONE; live `-rlbot` 1v1 launch BLOCKED (Epic prerequisite UAC)
+- [~] Phase 1: software DONE; live -rlbot 1v1 Psyonix match VERIFIED running (2026-12-06, 62 pkts/s, rate cause unverified); MetaBot live match + flip-reset check pending
 - [ ] Phase 2 .. 6 not started
 
 ## Verified local paths (checked on disk 2026-12-06)

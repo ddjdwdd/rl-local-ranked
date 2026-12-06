@@ -144,6 +144,20 @@ void LocalRankedPlugin::onLoad() {
         m.mmr = std::stod(a[2]); m.placement = std::stoi(a[3]); m.sigma = m.placement >= 10 ? 2.5 : 8.333 - 5.833 * m.placement / 10.0;
         lr::Rank r = lr::PlainRank(pl, m.mmr); m.tier = r.tier; m.division = r.division; if (m.mmr > m.peak) { m.peak = m.mmr; m.peakTier = m.tier; }
         SaveLocalProfile(); Log("profile set pl=" + std::to_string(pl) + " mmr=" + a[2] + " placement=" + a[3] + " -> " + lr::RankString(r)); }, "debug", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_set", [this](std::vector<std::string> a) {   // lr_set <Class> <Prop> <int|0/1>: write an Int/Bool/Float/Byte property on every live instance (5B experiments)
+        if (a.size() < 4 || !UeInit()) return;
+        uintptr_t cls = FindClass(a[1]); auto ni = name2idx_.find(a[2]); if (!cls || ni == name2idx_.end()) { Log("lr_set: class/prop not found"); return; }
+        uintptr_t prop = 0; for (uintptr_t c = cls; c && !prop; c = Rd<uintptr_t>(c + 0x80)) for (uintptr_t q = Rd<uintptr_t>(c + 0x88); q; q = Rd<uintptr_t>(q + 0x60)) if (Rd<uint32_t>(q + 0x48) == ni->second) { prop = q; break; }
+        if (!prop) { Log("lr_set: prop not in chain"); return; }
+        std::string ty = FName(Rd<uint32_t>(Rd<uintptr_t>(prop + 0x50) + 0x48)); int off = Rd<int>(prop + 0x98); int n = 0;
+        for (uintptr_t o : Instances(cls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+            if (ty == "BoolProperty") { uint32_t m = Rd<uint32_t>(prop + 0xC8), v = Rd<uint32_t>(o + off); v = std::stoi(a[3]) ? (v | m) : (v & ~m); WrRaw(o + off, &v, 4); }
+            else if (ty == "FloatProperty") { float f = std::stof(a[3]); WrRaw(o + off, &f, 4); }
+            else if (ty == "ByteProperty") { uint8_t v = (uint8_t)std::stoi(a[3]); WrRaw(o + off, &v, 1); }
+            else { int v = std::stoi(a[3]); WrRaw(o + off, &v, 4); }
+            ++n; }
+        Log("lr_set: " + a[1] + "." + a[2] + " (" + ty + "@" + std::to_string(off) + ") = " + a[3] + " on " + std::to_string(n) + " instance(s)");
+    }, "lr_set <Class> <Prop> <value>", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_unhook_all", [this](std::vector<std::string>) { UnhookAll(); }, "remove all lr hooks", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_probe_file", [this](std::vector<std::string> a) {
         // registers PRE hooks only; BakkesMod logs 'ERROR: <name> not found' for non-existent functions
@@ -186,7 +200,7 @@ void LocalRankedPlugin::AutoReady() {
     std::string map = gameWrapper->GetCurrentMap();
     if (map != last_map_) { Log("AUTO-READY: map '" + last_map_ + "' -> '" + map + "' IsInGame=" + std::to_string(gameWrapper->IsInGame()) + " IsInFreeplay=" + std::to_string(gameWrapper->IsInFreeplay()) + " IsInOnlineGame=" + std::to_string(gameWrapper->IsInOnlineGame())); last_map_ = map; }
     std::string lm = map; for (auto& ch : lm) ch = (char)tolower((unsigned char)ch);
-    bool inGame = lm.find("menu") == std::string::npos;   // main menu map name contains "menu" (logged above to verify)
+    bool inGame = lm != "music_p" && lm.find("menu") == std::string::npos;   // main menu map verified live 2026-12-06: "music_p"
     if (inGame) { was_in_game_ = true; menu_ticks_ = 0; }
     else {
         ++menu_ticks_;

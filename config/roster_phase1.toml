@@ -1,0 +1,17 @@
+# Phase 1 test roster (role -> installed botpack bot). Paths are on D:. Not final: Phase 6 calibrates.
+[[child]]
+role = "BASE"
+bot_toml = 'D:\ranked mode\botpack\Megabyte\bot.toml'
+args = ["--no-ui"]
+
+[[child]]
+role = "GROUND"
+bot_toml = 'D:\ranked mode\botpack\Nexto\bot.toml'
+
+[[child]]
+role = "AERIAL"
+bot_toml = 'D:\ranked mode\botpack\ChronosV2\bot.toml'
+
+[[child]]
+role = "DEFENSE"
+bot_toml = 'D:\ranked mode\botpack\Rain\bot.toml'

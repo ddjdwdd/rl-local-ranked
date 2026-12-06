@@ -42,3 +42,6 @@ Glicko-2/TrueSkill style: +/-9 for a settled equal match; 10 placement matches w
 ## Project facts
 - Git: commit at the end of each milestone. Attribution trailer per session reminder.
 - Prior unrelated project on this PC: `D:\rl\rl` (reverse engineering of RL v1.42 2018 Win32 build). Read-only reference; do not modify.
+
+## Disk rule (user, 2026-12-06) — C: is nearly full
+Use D: for everything: installs, venv, pip cache (`PIP_CACHE_DIR=D:\ranked mode\cache\pip`), TEMP/TMP (`D:\ranked mode\tmp`), RLBot, bots, build output. Use C: only if absolutely unavoidable, and log why in BUILD_AND_TEST_LOG.md.

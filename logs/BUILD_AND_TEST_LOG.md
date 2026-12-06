@@ -6,3 +6,46 @@
 - Build toolchain: cl/msbuild/cmake/ninja not found. No builds attempted.
 - Latency benchmarks (<1.5 ms/tick @120 Hz): none yet.
 - UE3 dumps: none yet.
+
+## 2026-12-06 Phase 1
+### Tooling installed (all via winget / official releases)
+- Python 3.12.10 (winget, C:\Users\mu\AppData\Local\Programs\Python\Python312, 155 MB — C: unavoidable via winget), CMake 4.4.4 (C:\Program Files\CMake).
+- VS Build Tools 2022 17.14.45 + MSVC 14.44.35207 at `D:\VS2022BuildTools` (cl.exe verified present). Installer shared components still wrote to C:.
+- C: free 37 GB -> 33.7 GB over the session; D: 217 GB free. Venv/caches/bots/botpack/RLBot all on D:.
+- `.venv` (Python 3.12) packages: pytest, numpy 2.5.5, onnxruntime 1.32.0, torch 2.15.0+cpu, rlbot 2.0.0b58 (v5 lib), rlbot_flatbuffers 0.19.0 (also rlbot 1.68.0 v4 pulled first by mistake; harmless).
+- RLBot launcher installed to `D:\ranked mode\RLBot`; it downloaded `RLBotServer.exe` v5.0.1 and rlbotgui beta26 to `C:\Users\mu\AppData\Local\RLBot5`, which was MOVED to `D:\ranked mode\RLBot5_data` and replaced by a junction. `RLBot5_data\bots` is a junction to `D:\ranked mode\botpack`.
+- Botpack r-59 Windows (922 MB, sha256 9c9349...c973 verified) extracted to `D:\ranked mode\botpack` (33 bots incl. Megabyte, KilobyteReduced, ChronosV2, Ducky, Nexto, Necto, Ripple v1.0/v1.1, LeBot, SeerV6 32400, Rain). CPU torch runtime `torch-archive` (VirxEC/pytorch-archive r-1, sha256 ac228f...aa05 verified) extracted into the botpack root.
+- Source clones for reference: `D:\ranked mode\bots` (ByteBotpack, NectoFamily, Ripple, Chronos, Ducky, Seer).
+
+### Tests (TDD, red verified before green)
+- `pytest`: **45 passed** (obs delay, softmax-T, router/airborne lock/28-tick hysteresis, throttle, framing, child host w/ real RLBot v5 python bot, mux, roster).
+
+### Real-bot latency behind fake core, 120 Hz, synthetic packets, idle CPU (Ryzen 7 5700X)
+Measured as send->first reply, polled every ~0.3 ms, so values include ~0.3-0.5 ms timer granularity (upper bounds).
+| Bot | replies/ticks | p50 | p95 | p99 | max (ms) |
+|---|---|---|---|---|---|
+| Megabyte (GGLBot, --no-ui) | 1800/1800 | 0.57 | 1.60 | 1.63 | 2.67 |
+| KilobyteReduced | 1440/1440 | 0.57 | 1.07 | 1.62 | 3.15 |
+| ChronosV2 | 1440/1440 (2 late ticks) | 0.57 | 1.10 | 1.11 | 3.17 |
+| Ducky | 1440/1440 | 0.57 | 0.60 | 1.10 | 3.24 |
+| Rain | 1440/1440 | 0.57 | 1.09 | 1.11 | 5.32 |
+| Nexto | 1434/1440 | 0.57 | 1.63 | 2.15 | 2.19 |
+| LeBot (Seer) | 1440/1440 | 0.57 | 2.13 | 2.15 | 3.65 |
+| SeerV6 32400 | 1440/1440 | 0.57 | 2.66 | 2.67 | 4.73 |
+| Ripple v1.1 | 1434/1440 | 0.58 | 3.18 | 3.20 | 4.20 |
+| Ripple v1.0 | 1434/1440 | 0.58 | 4.69 | 4.77 | 5.28 |
+Cold start (first run): Ripple 23.7 s, Ducky 9.6 s, Rain 10.6 s; warm 1-3 s.
+
+### Full multiplexer (BASE=Megabyte, GROUND=Nexto, AERIAL=ChronosV2, DEFENSE=Rain; 4 real processes), 25 s @120 Hz
+- 3000 ticks, 0 late ticks; roles exercised: BASE 27, GROUND 1052, AERIAL 1080, DEFENSE 841.
+- `mux.step` time: p50 0.240 ms, p95 0.258, p99 0.288, max 0.669 ms (target <2 ms ideal, <8.33 ms ceiling: MET). Child replies 3000/2994/3000/3000.
+- Not measured yet: game-side overhead, CPU load under a real match, 2v2.
+
+### Model introspection
+- Ripple ONNX (v1.0/v1.1, incl. -bcm): output `logits` shape [batch, 276] -> true Softmax-T possible. Inputs: main[32], others[5,21], ball[6,9], actions[6,8], boosts[34,5].
+- GGLBot `.lt` (Byte/Chronos/Ducky POLICY.lt, SHARED_HEAD.lt) load in Python torch 2.15 CPU (params 2.9M / 2.7M / 0.83M). Their observation builder is C++, so true Softmax-T for these needs a Python port of the obs/action code: NOT done.
+
+### Rocket League launch (BLOCKED)
+- Direct `RocketLeague.exe -rlbot ...` (Epic build) exits immediately with code 0 (needs Epic auth args).
+- RLBotServer `launcher="Epic"` path: Epic launcher fails the game start with `LS-0019-IS-PQE1223` (prerequisite `EasyAntiCheat_EOS_Setup.exe install` could not start; 1223 = elevation cancelled/unanswered). Needs one UAC approval on the PC. Computer-use access request timed out (user away).
+- RLBot launch args confirmed from core source: `-rlbot RLBot_ControllerURL=127.0.0.1:23233 RLBot_PacketSendRate=240 -nomovie`; server port 23234; Epic path reads auth args from the launcher log, kills the EAC-started game and relaunches RocketLeague.exe directly with those args.

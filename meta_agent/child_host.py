@@ -1,0 +1,99 @@
+"""Hosts one RLBot v5 bot process behind a fake RLBotServer socket (the multiplexer's child side)."""
+import os
+import socket
+import subprocess
+import threading
+import time
+
+from rlbot import flat
+from meta_agent.framing import FrameReader, pack_frame
+
+
+class ChildHost:
+    def __init__(self, agent_id, command, cwd, match_config, field_info, team, player_index, player_id, env_extra=None, log_file=None):
+        self.agent_id, self.command, self.cwd = agent_id, command, cwd
+        self.match_config, self.field_info = match_config, field_info
+        self.team, self.player_index, self.player_id = team, player_index, player_id
+        self.env_extra = env_extra or {}
+        self.log_file = log_file
+        self.process = None
+        self._srv = self._conn = None
+        self._ready = threading.Event()
+        self._latest = None
+        self._lock = threading.Lock()
+        self._alive = False
+        self.replies = 0
+
+    def _send(self, msg):
+        self._conn.sendall(pack_frame(flat.CorePacket(msg).pack()))
+
+    def start(self, timeout=60):
+        self._srv = socket.socket()
+        self._srv.bind(("127.0.0.1", 0))
+        self._srv.listen(1)
+        env = dict(os.environ, RLBOT_AGENT_ID=self.agent_id, RLBOT_SERVER_IP="127.0.0.1",
+                   RLBOT_SERVER_PORT=str(self._srv.getsockname()[1]), **self.env_extra)
+        out = open(self.log_file, "wb") if self.log_file else subprocess.DEVNULL
+        self.process = subprocess.Popen(self.command, cwd=self.cwd, env=env, stdout=out, stderr=subprocess.STDOUT)
+        self._srv.settimeout(timeout)
+        self._conn, _ = self._srv.accept()
+        self._conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        self._alive = True
+        threading.Thread(target=self._reader, daemon=True).start()
+        if not self._ready.wait(timeout):
+            self.stop()
+            raise TimeoutError(f"{self.agent_id}: no InitComplete within {timeout}s")
+
+    def _reader(self):
+        fr = FrameReader()
+        sent_setup = False
+        try:
+            while self._alive:
+                data = self._conn.recv(65536)
+                if not data:
+                    break
+                for raw in fr.feed(data):
+                    msg = flat.InterfacePacket.unpack(raw).message
+                    if isinstance(msg, flat.ConnectionSettings) and not sent_setup:
+                        sent_setup = True
+                        self._send(self.match_config)
+                        self._send(self.field_info)
+                        self._send(flat.ControllableTeamInfo(self.team, [flat.ControllableInfo(self.player_index, self.player_id)]))
+                    elif isinstance(msg, flat.InitComplete):
+                        self._ready.set()
+                    elif isinstance(msg, flat.PlayerInput):
+                        with self._lock:
+                            self._latest = msg
+                            self.replies += 1
+        except OSError:
+            pass
+        finally:
+            self._alive = False
+
+    def send_packet(self, packet):
+        self._send(packet)
+
+    def poll_input(self):
+        """Return the newest PlayerInput received since the last call, or None."""
+        with self._lock:
+            msg, self._latest = self._latest, None
+        return msg
+
+    def stop(self):
+        self._alive = False
+        try:
+            if self._conn:
+                self._send(flat.DisconnectSignal())
+        except OSError:
+            pass
+        for s in (self._conn, self._srv):
+            try:
+                s and s.close()
+            except OSError:
+                pass
+        if self.process and self.process.poll() is None:
+            try:
+                self.process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.process.wait(timeout=5)

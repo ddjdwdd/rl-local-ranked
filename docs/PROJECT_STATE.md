@@ -4,7 +4,8 @@
 - [x] Task A scaffold (repo, CLAUDE.md, configs)
 - [x] Phase 0 env discovery (`scripts/setup_env.ps1` -> `runtime/env_discovery.json`)
 - [x] Phase 0.5 bot research (`docs/BOT_RESEARCH_REPORT.md`) — **awaiting user approval**
-- [ ] Phase 1 .. 6 not started
+- [~] Phase 1: tooling, botpack, router+multiplexer, tests, benchmarks DONE; live `-rlbot` 1v1 launch BLOCKED (Epic prerequisite UAC)
+- [ ] Phase 2 .. 6 not started
 
 ## Verified local paths (checked on disk 2026-12-06)
 | Item | Path / value |
@@ -37,5 +38,18 @@ none yet (Phase 2).
 5. No verified flip-reset bot.
 
 ## Commands
+- Tests: `.venv\Scripts\python.exe -m pytest -q` (45 pass)
+- Child bench: `$env:PYTHONPATH='.'; .venv\Scripts\python.exe scripts\bench_children.py <BotFolder> bot.toml 12`
+- Mux bench: `.venv\Scripts\python.exe scripts\bench_mux.py config\roster_phase1.toml 25`
+- Live match (after UAC fix): `.venv\Scripts\python.exe scripts\launch_match.py config\matches\test_psyonix_1v1.toml 10`
 - Discovery: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup_env.ps1`
 - Configs: `python -I scripts\gen_configs.py`
+
+## Phase 1 updates (2026-12-06)
+- Installed: Python 3.12.10, CMake 4.4.4, VS Build Tools 2022 (MSVC 14.44.35207, `D:\VS2022BuildTools`), RLBotServer v5.0.1 (`D:\ranked mode\RLBot5_data\bin`, junction from `%LOCALAPPDATA%\RLBot5`), botpack r-59 (`D:\ranked mode\botpack`, junction `RLBot5_data\bots`), torch-archive CPU runtime.
+- Venv: `D:\ranked mode\rl-local-ranked\.venv` (Python 3.12). pip cache/TEMP: `D:\ranked mode\cache\pip`, `D:\ranked mode\tmp`.
+- Resolved blockers: toolchain (installed), Python (3.12 venv), RLBotServer (installed), bot weights (botpack). C: free 33.7 GB.
+- **New blocker:** Epic launcher cannot start Rocket League: prerequisite `EasyAntiCheat_EOS_Setup.exe install` fails (PQE1223, elevation not approved). Needs a UAC click on the PC (or user launches RL once from Epic). Computer-use access request timed out.
+- Phase 1 bots in roster: BASE Megabyte (`--no-ui`), GROUND Nexto, AERIAL ChronosV2, DEFENSE Rain. Ducky, KilobyteReduced, Ripple, LeBot, SeerV6 also benchmarked OK. GGLBot accepts `--skill 0..22` (22 levels, likely maps 1:1 to B1..SSL; unverified) and `--no-ui`.
+- Bots resolve `../../torch-archive` relative to their exe folder, so children must run with cwd = exe folder.
+- Verified map UPK ids come from rlbot lib; S23 competitive pool still unverified.

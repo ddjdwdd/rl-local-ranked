@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 runtime/*.json
 !runtime/.gitkeep
+.venv/
+logs/vs_install_stdout.txt

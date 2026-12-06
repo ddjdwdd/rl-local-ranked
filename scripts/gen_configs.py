@@ -31,23 +31,19 @@ w("mmr_thresholds.json", {
 })
 
 w("arenas.json", {
-    "verified_in_game": False,
-    "note": "Standard (non-Heatseeker/non-Rumble) competitive arenas as recalled by the planner. NOT verified against the installed build or the 2026 S23 map pool. Phase 2 must verify against the UE3 dump / in-game map list before use.",
+    "ids_source": "rlbot python lib 2.0.0b58 utils/maps.py GAME_MAP_TO_UPK (UPK ids are library-verified)",
+    "season_pool_verified": False,
+    "note": "Which of these are in the Season 23 competitive pool is NOT verified; confirm in-game in Phase 2.",
     "arenas": [
-        {"id": "Stadium_P", "name": "DFH Stadium"},
-        {"id": "EuroStadium_P", "name": "Mannfield"},
-        {"id": "cs_p", "name": "Champions Field"},
-        {"id": "park_p", "name": "Beckwith Park"},
-        {"id": "Utopia_Stadium_P", "name": "Utopia Coliseum"},
-        {"id": "wasteland_s_p", "name": "Wasteland"},
-        {"id": "NeoTokyo_Standard_P", "name": "Neo Tokyo"},
-        {"id": "Underwater_P", "name": "AquaDome"},
-        {"id": "Farm_P", "name": "Farmstead"},
-        {"id": "Stadium_Foggy_P", "name": "DFH Stadium (Stormy)"},
-        {"id": "outlaw_p", "name": "Deadeye Canyon"},
-        {"id": "ARC_Standard_P", "name": "Starbase ARC"},
+        {"id": "Stadium_P", "name": "DFH Stadium"}, {"id": "EuroStadium_P", "name": "Mannfield"},
+        {"id": "cs_p", "name": "Champions Field"}, {"id": "TrainStation_P", "name": "Urban Central"},
+        {"id": "Park_P", "name": "Beckwith Park"}, {"id": "UtopiaStadium_P", "name": "Utopia Coliseum"},
+        {"id": "wasteland_s_p", "name": "Wasteland"}, {"id": "NeoTokyo_Standard_P", "name": "Neo Tokyo"},
+        {"id": "Underwater_P", "name": "AquaDome"}, {"id": "arc_standard_p", "name": "Starbase ARC"},
+        {"id": "farm_p", "name": "Farmstead"}, {"id": "beach_P", "name": "Salty Shores"},
+        {"id": "Outlaw_P", "name": "Deadeye Canyon"}, {"id": "CHN_Stadium_P", "name": "Forbidden Temple"},
+        {"id": "cs_hw_p", "name": "Rivals Arena"}, {"id": "music_p", "name": "Neon Fields"},
     ],
-    "map_ids_verified": False,
 })
 
 # ---- player names (deterministic, 240 unique) ----

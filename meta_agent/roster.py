@@ -37,3 +37,21 @@ def load_roster(path) -> dict:
     for c in cfg["child"]:
         out[Role[c["role"]]] = spec_from_bot_toml(c["bot_toml"], c.get("args", []))
     return out
+
+
+def pick_for_bot(match: dict, bot_name: str):
+    """The rolled pick (opponent/teammate dict) this MetaBot instance plays: matched by display name, else the first opponent."""
+    picks = list(match.get("opponents", [])) + list(match.get("teammates", []))
+    for p in picks:
+        if p.get("name") == bot_name:
+            return p
+    return picks[0] if picks else None
+
+
+def load_archetype_roster(mapping: dict, archetype_id: str, mode: str = "1v1") -> dict:
+    """Role -> ChildSpec for only the children this archetype uses (lazy spawning): 1-3 in 1v1, 1-2 in 2v2."""
+    out = {}
+    a = mapping["archetypes"][archetype_id]
+    for c in a["children_2v2"] if mode == "2v2" else a["children"]:
+        out[Role[c["role"]]] = spec_from_bot_toml(c["bot_toml"], c.get("args", []))
+    return out

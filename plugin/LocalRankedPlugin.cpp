@@ -108,6 +108,7 @@ void LocalRankedPlugin::onLoad() {
 
     alive_ = true;
     PollCommands();
+    gameWrapper->SetTimeout([this](GameWrapper*) { AutoReady(); }, 2.0f);   // Phase 5A: auto lr_ue_init -> lr_unlock -> lr_rank_sync
     cvarManager->registerNotifier("lr_ping", [this](std::vector<std::string>) { Log("pong"); }, "Phase 2: log a line", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_hook", [this](std::vector<std::string> a) {
         for (size_t i = 1; i < a.size(); ++i) { std::string n = a[i]; for (size_t j = i + 1; j < a.size(); ++j) n += " " + a[j]; HookOne(n); Log("hooked " + n); break; }
@@ -176,6 +177,32 @@ void LocalRankedPlugin::PollCommands() {
         for (auto& l : lines) { Log("cmd> " + l); cvarManager->executeCommand(l); }
     }
     gameWrapper->SetTimeout([this](GameWrapper*) { PollCommands(); }, 0.5f);
+}
+
+// Phase 5A readiness loop (every 1 s while loaded): in the menus (not in a game/replay) run lr_ue_init -> lr_unlock ->
+// lr_rank_sync, retrying until the local UniqueNetId is captured; after a match, re-sync once 3 s back in the menus.
+void LocalRankedPlugin::AutoReady() {
+    if (!alive_) return;
+    std::string map = gameWrapper->GetCurrentMap();
+    if (map != last_map_) { Log("AUTO-READY: map '" + last_map_ + "' -> '" + map + "' IsInGame=" + std::to_string(gameWrapper->IsInGame()) + " IsInFreeplay=" + std::to_string(gameWrapper->IsInFreeplay()) + " IsInOnlineGame=" + std::to_string(gameWrapper->IsInOnlineGame())); last_map_ = map; }
+    std::string lm = map; for (auto& ch : lm) ch = (char)tolower((unsigned char)ch);
+    bool inGame = lm.find("menu") == std::string::npos;   // main menu map name contains "menu" (logged above to verify)
+    if (inGame) { was_in_game_ = true; menu_ticks_ = 0; }
+    else {
+        ++menu_ticks_;
+        if (!auto_done_ && menu_ticks_ >= 2 && menu_ticks_ % 3 == 0 && auto_tries_ < 60) {
+            ++auto_tries_;
+            if (UeInit()) {
+                if (!unlock_) Unlock(true);
+                RankSync();
+                if (have_uid_) { auto_done_ = true; Log("AUTO-READY: unlocked + rank synced (try " + std::to_string(auto_tries_) + ")"); }
+                else Log("AUTO-READY: UniqueNetId not captured yet (try " + std::to_string(auto_tries_) + "), retrying");
+            }
+            if (auto_tries_ == 60 && !auto_done_) Log("AUTO-READY: gave up after 60 tries; run lr_ue_init / lr_unlock / lr_rank_sync manually");
+        }
+        if (auto_done_ && was_in_game_ && menu_ticks_ == 3) { was_in_game_ = false; RankSync(); Log("AUTO-READY: back in menus after a match -> rank re-synced"); }
+    }
+    gameWrapper->SetTimeout([this](GameWrapper*) { AutoReady(); }, 1.0f);
 }
 
 void LocalRankedPlugin::UnhookAll() {

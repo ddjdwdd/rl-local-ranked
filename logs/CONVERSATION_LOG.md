@@ -107,3 +107,17 @@ Next: Phase 5 when the user resends the spec prompt.
 
 ## Turn — Phase 5 plan recorded (2026-12-06)
 User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5B queue UI/pause menu/offline chat, 5C toxic chat) and asked to store it in the planning file, adding: toxic chat must route to the real in-game chat if possible. Saved as CLAUDE.md "Phase 5 plan" (replaces old "Phase 5 addition"), with review notes (plugins.cfg needs OK, queue-banner fallback, forfeit rule from bytecode, archetype table shown before live, no llama.cpp download without approval). Pointers added to PROJECT_STATE + GEMINI_INSTRUCTIONS. Not started.
+
+## 2026-12-06 — Phase 5A (start)
+- User: "start 5A, plugins.cfg change is ok". Then correction: "do NOT use Party Cannon V2 for all 2v2 matches ... switch 2v2 back to rank-accurate MetaBot ... lazy spawning only 1-2 unique models per bot ... Party Cannon V2 only inside a Platinum archetype slot ... update PROJECT_STATE + GEMINI_INSTRUCTIONS".
+- Actions:
+  - scripts/gen_archetype_bots.py -> config/archetype_bots.json (50 archetypes; `children` 1v1 max 3, `children_2v2` max 2). BASE = Kilobyte `--skill <tier idx 1..22>` (ByteBotpack README: --skill=0..22; skill_N.toml labels 1=B1..22=SSL; author says rank labels provisional). Necto D1-C3, Nexto GC1+, ChronosV2/SeerV6/Rain only GC1+ (skill UNVERIFIED), no ChronosV2 in 2v2 (modes undocumented). Table: docs/ARCHETYPE_BOT_MAPPING.md (sent to user).
+  - meta_agent/meta_bot.py resolve_roster(): reads runtime/current_match.json, finds own pick by car name (rlbot Bot.name = CustomBot name from match config, verified in rlbot/managers/bot.py), spawns only that archetype's children; hysteresis + obs_delay from archetype tuning; META_ROSTER env / missing files fall back to roster_phase1.toml. Softmax-T: not applicable (no child exposes logits).
+  - meta_agent/roll_match.py: Party Cannon V2 override removed; all 1v1/2v2 bot cars = MetaBot.
+  - Plugin 0.5.0-phase5a: AutoReady() loop (1 s): in menus -> UeInit -> Unlock -> RankSync until UniqueNetId captured (max 60 tries); after a match, re-sync 3 s back in menus.
+  - plugins.cfg backed up to backups/plugins.cfg.bak-20261206 (git-ignored), `plugin load localrankedplugin` appended.
+  - Launcher: scripts/launch_local_ranked.ps1 + .bat, scripts/cold_start.py, config/warmup_match.toml (RLBot v5 has no launch-only command: flat has only StartCommand/StopCommand/ConsoleCommand, so a human-only warm-up match launches RL, then console `disconnect` -> menu; UNVERIFIED until cold-start test).
+- pytest: 58 passed.
+- User mid-turn: "i went to freeplay myself" (explains freeplay after the queued disconnect). User declined a second game restart for cold-start re-test; then "continue".
+- Results: see BUILD_AND_TEST_LOG 2026-12-06 Phase 5A (1v1 lazy spawn A17, 2v2 GC switching BASE/AERIAL, p99 < 0.3 ms, cold start + auto-load + AUTO-READY verified; warm-up exit via plugin command UNVERIFIED; menu map name UNVERIFIED).
+- Next: commit 5A, then 5B.

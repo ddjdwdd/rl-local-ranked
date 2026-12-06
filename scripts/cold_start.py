@@ -1,0 +1,54 @@
+"""One-click launcher helper: make sure RLBotServer runs and Rocket League is up in -rlbot mode, then go to the main menu.
+Usage: python -I scripts/cold_start.py   (prints one status line per step; exit 0 = RL running and in the menus)."""
+import subprocess, sys, threading, time
+from pathlib import Path
+from rlbot.managers import MatchManager
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def running(name):
+    out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {name}"], capture_output=True, text=True).stdout
+    return name.lower() in out.lower()
+
+
+def main():
+    mm = MatchManager()
+    mm.ensure_server_started()
+    print("rlbot_server: running", flush=True)
+    if running("RocketLeague.exe"):
+        print("rocket_league: already running (left as is)", flush=True)
+        return 0
+    print("rocket_league: not running -> warm-up match launches it via RLBotServer", flush=True)
+    th = threading.Thread(target=lambda: mm.start_match(ROOT / "config" / "warmup_match.toml", wait_for_start=True), daemon=True)
+    t0 = time.time(); th.start()
+    while th.is_alive() and time.time() - t0 < 300:
+        time.sleep(1)
+    if th.is_alive():
+        print("rocket_league: warm-up match did not start within 300 s", flush=True)
+        return 1
+    print(f"rocket_league: warm-up match started after {time.time() - t0:.0f} s", flush=True)
+    mm.disconnect()
+    # RLBot's ConsoleCommand "disconnect" did not leave the match (live test 2026-12-06), and BakkesMod rcon rejects
+    # "unreal_command" (illegal_command). The plugin's own command file runs it via cvarManager->executeCommand, so wait
+    # until BakkesMod has injected and the plugin is loaded, then queue it there.
+    log = ROOT / "logs" / "ue3" / "plugin.log"
+    start = log.stat().st_size if log.exists() else 0
+    t0 = time.time()
+    while time.time() - t0 < 180:
+        if log.exists() and "LocalRankedPlugin loaded" in log.read_bytes()[start:].decode("utf-8", "replace"):
+            break
+        time.sleep(1)
+    else:
+        print("rocket_league: plugin not loaded within 180 s; leave the warm-up match manually (Esc > Leave)", flush=True)
+        return 1
+    time.sleep(3)   # commands queued right after a plugin load are lost; wait for registration
+    with open(ROOT / "data" / "lr_cmd.txt", "a", encoding="utf-8") as f:
+        f.write("unreal_command disconnect
+")
+    print("rocket_league: plugin loaded -> queued 'unreal_command disconnect' (warm-up match -> main menu)", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

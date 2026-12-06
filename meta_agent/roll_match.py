@@ -7,8 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 META_BOT_TOML = "D:/ranked mode/rl-local-ranked/meta_agent/bot.toml"
 SPREAD = 25          # +-MMR spread from config/mmr_thresholds.json (math.opponent_spread_mmr); wider at GC2+ in Phase 4
-# 2v2: every bot (opponents and teammate) is Party Cannon V2 (user decision 2026-12-06; installed in botpack, tags 1v1+teamplay, RedUtils C#).
-PARTY_CANNON_TOML = "D:/ranked mode/botpack/PartyCannonV2/bot.toml"
+# 1v1 and 2v2: every bot is a MetaBot running its rolled archetype (config/archetype_bots.json). The Phase 4 global
+# Party Cannon V2 override for 2v2 was removed (user decision 2026-12-06: rank-accurate 2v2).
 DEFAULT_MMR = {10: 920, 11: 835}   # PLACEHOLDER local start MMR (Platinum-ish) until Phase 4 profile exists
 
 def _pick(arch, key, target, rng, exclude=()):
@@ -28,8 +28,6 @@ def roll_match(playlist, local_mmr, archetypes, arenas, names, rng):
         p = _pick(archetypes, key, local_mmr, rng, exclude=taken); taken.append(p["archetype"]); picks.append(p)
     pool = list(names["names"]); rng.shuffle(pool)
     for p in picks: p["name"] = pool.pop()
-    if playlist == 11:
-        for p in picks: p["bot_toml"] = PARTY_CANNON_TOML; p["archetype_name"] = "Party Cannon V2"   # MMR/tier labels stay rolled around the player
     arena = rng.choice(arenas["arenas"])
     return {"playlist": playlist, "mode": "1v1" if playlist == 10 else "2v2", "local_mmr": local_mmr,
             "map_upk": arena["id"], "map_name": arena["name"], "opponents": picks[:n_opp], "teammates": picks[n_opp:],

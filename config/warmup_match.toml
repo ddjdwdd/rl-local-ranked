@@ -1,0 +1,19 @@
+# One-click launcher warm-up: RLBotServer only launches Rocket League (-rlbot) when a match starts, so the launcher
+# starts this human-only match, then sends the "disconnect" console command to return to the main menu.
+[rlbot]
+launcher = "Epic"
+auto_start_agents = true
+wait_for_agents = false
+
+[match]
+game_mode = "Soccar"
+game_map_upk = "Stadium_P"
+skip_replays = true
+start_without_countdown = true
+existing_match_behavior = "Restart"
+enable_rendering = false
+enable_state_setting = true
+
+[[cars]]
+team = 0
+type = "human"

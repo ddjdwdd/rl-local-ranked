@@ -8,7 +8,7 @@
 #include "MMRCalculator.h"
 #include <cstdint>
 
-constexpr auto kPluginVersion = "0.1.0-phase2";
+constexpr auto kPluginVersion = "0.5.0-phase5a";
 
 // Phase 2 skeleton: UE3 UFunction discovery. No gameplay changes yet.
 class LocalRankedPlugin : public BakkesMod::Plugin::BakkesModPlugin {
@@ -84,6 +84,7 @@ private:
     uintptr_t cls_node_ = 0, pl10_ = 0, pl11_ = 0; int off_nodeid_ = -1, off_plid_ = -1, off_pl_ = -1;
     bool unlock_ = false, ids_hooked_ = false;
     std::unordered_map<int, uintptr_t> pl_by_id_;
+    void AutoReady(); int auto_tries_ = 0, menu_ticks_ = 0; bool auto_done_ = false, was_in_game_ = false; std::string last_map_ = "?";
     bool alive_ = false;
     std::mutex mtx_;
     std::ofstream plugin_log_, hook_log_;

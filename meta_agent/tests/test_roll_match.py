@@ -45,10 +45,11 @@ def test_goal_replays_enabled_for_ranked_matches():
     import tomllib
     assert tomllib.loads(render_toml(m))["match"]["skip_replays"] is False
 
-def test_2v2_bots_are_all_party_cannon_and_1v1_stays_metabot():
+def test_2v2_and_1v1_bots_are_all_metabot_with_rank_accurate_archetypes():
     arch, arenas, names = load()
     m2 = roll_match(11, 835, arch, arenas, names, random.Random(3)); t2 = render_toml(m2)
-    assert t2.count("PartyCannonV2/bot.toml") == 3 and "meta_agent/bot.toml" not in t2
-    assert Path("D:/ranked mode/botpack/PartyCannonV2/bot.toml").exists()
+    assert t2.count("meta_agent/bot.toml") == 3 and "PartyCannon" not in t2
+    assert all(p["archetype_name"] != "Party Cannon V2" for p in m2["opponents"] + m2["teammates"])
+    assert len({p["name"] for p in m2["opponents"] + m2["teammates"]}) == 3      # unique names -> each MetaBot finds its own pick
     m1 = roll_match(10, 920, arch, arenas, names, random.Random(3)); t1 = render_toml(m1)
-    assert "meta_agent/bot.toml" in t1 and "PartyCannon" not in t1
+    assert t1.count("meta_agent/bot.toml") == 1 and "PartyCannon" not in t1

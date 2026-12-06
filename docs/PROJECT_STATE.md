@@ -108,3 +108,9 @@ Status: SPEC ONLY, not started. Order: finish Phase 4 first; build this in Phase
 
 ## Phase 5 plan (2026-12-06)
 Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxic text must show in the REAL in-game chat box — MatchComms first, else the game's own chat path via the plugin, overlay last resort) is in CLAUDE.md section "Phase 5 plan". Status: not started.
+
+- 2026-12-06 (Phase 5A, in progress): **2v2 bots changed (user correction):** Party Cannon V2 is no longer the global 2v2 bot. `meta_agent/roll_match.py` now emits MetaBot for all 1v1 and 2v2 bot cars; each MetaBot resolves its own rolled archetype by car name (`meta_agent/meta_bot.py resolve_roster`, RLBot v5 sets `Bot.name` from the match config car name) and lazy-spawns only that archetype's children from `config/archetype_bots.json` (1v1 max 3, 2v2 max 2 -> 2v2 worst case 3 MetaBots + 6 children = 9 processes, Phase 4 Phase1-roster worst case was 15). Party Cannon V2 allowed only as a Platinum archetype slot (none assigned now). pytest 58 passed. Live 2v2 not yet run.
+- 2026-12-06 Phase 5A DONE (commit feat(phase5a)): MetaBot archetype wiring (config/archetype_bots.json, 1v1 max 3 / 2v2 max 2 children, verified live 1v1 A17 + 2v2 GC switching), plugin auto-load via plugins.cfg (backup backups/plugins.cfg.bak-20261206) + AutoReady (verified on cold start: AUTO-READY try 1), one-click launcher `scripts\launch_local_ranked.bat` (cold start verified up to AUTO-READY). UNVERIFIED: warm-up match exit via plugin `unreal_command disconnect`; main-menu map name (AutoReady treats map names containing "menu" as menus); post-match auto re-sync.
+- Launch: double-click `D:\ranked mode\rl-local-ranked\scripts\launch_local_ranked.bat`.
+anked mode
+l-local-ranked\scripts\launch_local_ranked.bat`.

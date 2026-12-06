@@ -10,14 +10,35 @@ from rlbot.managers import Bot
 
 from meta_agent.child_host import ChildHost
 from meta_agent.mux import Mux, MuxConfig
-from meta_agent.roster import load_roster
+from meta_agent.router import RouterConfig
+from meta_agent.roster import load_archetype_roster, load_roster, pick_for_bot
 
-DEFAULT_ROSTER = Path(__file__).resolve().parent.parent / "config" / "roster_phase1.toml"
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_ROSTER = ROOT / "config" / "roster_phase1.toml"
+ARCHETYPE_BOTS = ROOT / "config" / "archetype_bots.json"
+CURRENT_MATCH = ROOT / "runtime" / "current_match.json"
+
+
+def resolve_roster(bot_name, match_path=CURRENT_MATCH, mapping_path=ARCHETYPE_BOTS):
+    """(roster, pick) for this car: the rolled archetype's children if available, else the static Phase 1 roster.
+    META_ROSTER env var forces a static roster file."""
+    if os.environ.get("META_ROSTER"):
+        return load_roster(os.environ["META_ROSTER"]), None
+    try:
+        match = json.loads(Path(match_path).read_text(encoding="utf-8"))
+        mapping = json.loads(Path(mapping_path).read_text(encoding="utf-8"))
+        pick = pick_for_bot(match, bot_name)
+        if pick and pick["archetype"] in mapping["archetypes"]:
+            return load_archetype_roster(mapping, pick["archetype"], match.get("mode", "1v1")), pick
+    except (OSError, ValueError, KeyError):
+        pass
+    return load_roster(DEFAULT_ROSTER), None
 
 
 class MetaBot(Bot):
     def initialize(self):
-        roster = load_roster(os.environ.get("META_ROSTER", DEFAULT_ROSTER))
+        roster, pick = resolve_roster(self.name)
+        tuning = (pick or {}).get("tuning", {})
         self.hosts = {
             role: ChildHost(spec.agent_id, spec.command, spec.cwd, self.match_config, self.field_info,
                             self.team, self.index, self.player_id, spec.env)
@@ -25,10 +46,13 @@ class MetaBot(Bot):
         }
         with ThreadPoolExecutor(len(self.hosts)) as ex:  # children take 1-25 s to boot; do it in parallel
             list(ex.map(lambda h: h.start(timeout=180), self.hosts.values()))
-        self.mux = Mux(self.hosts, MuxConfig(), self.index)
+        cfg = MuxConfig(router=RouterConfig(hysteresis_ticks=int(tuning.get("switch_hysteresis_ticks", 28))),
+                        obs_delay_ticks=int(tuning.get("obs_delay_ticks", 0)))
+        self.mux = Mux(self.hosts, cfg, self.index)
+        self._archetype = pick["archetype"] if pick else "phase1"
         self._step_ms = []
         self._roles = {}
-        self.logger.info("MetaBot ready with roles: %s", [r.name for r in self.hosts])
+        self.logger.info("MetaBot ready: archetype=%s roles=%s tuning=%s", self._archetype, [r.name for r in self.hosts], tuning)
 
     def get_output(self, packet: flat.GamePacket) -> flat.ControllerState:
         t0 = time.perf_counter()
@@ -42,7 +66,8 @@ class MetaBot(Bot):
         ms = sorted(getattr(self, "_step_ms", []))
         if ms:
             q = lambda p: ms[min(len(ms) - 1, int(p * len(ms)))]
-            out = {"ticks": len(ms), "p50": q(.5), "p95": q(.95), "p99": q(.99), "max": ms[-1], "roles": self._roles}
+            out = {"ticks": len(ms), "p50": q(.5), "p95": q(.95), "p99": q(.99), "max": ms[-1], "roles": self._roles,
+                   "archetype": getattr(self, "_archetype", None), "children": [r.name for r in self.hosts]}
             Path(os.environ.get("META_STATS", DEFAULT_ROSTER.parent.parent / "runtime" / "meta_stats.json")).write_text(json.dumps(out))
         for h in getattr(self, "hosts", {}).values():
             h.stop()

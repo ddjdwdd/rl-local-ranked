@@ -17,3 +17,4 @@ logs/ue3/plugin.log
 data/player_profile.json
 data/match_history.jsonl
 plugin/build/
+backups/

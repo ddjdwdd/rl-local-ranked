@@ -56,7 +56,7 @@ Source: user's Phase 5 prompt (via Gemini, 2026-12-06) + Claude's review notes. 
 1. MetaBot (1v1) executes the rolled archetype from runtime/current_match.json: archetype's base/ground/aerial/defense models with Airborne Lock, 28-tick hysteresis, obs-delay ring buffer, boost/zone gating, throttling / Softmax-T where logits exist. **Lazy spawning:** only the 1-3 child bots that archetype uses.
    - Map all 50 archetypes in config/archetypes.json to real verified botpack bots. **Show the user the mapping table (editable data) before the live match.**
    - Verify: pytest + live 1v1 (model switches, 120 Hz pacing, CPU load).
-   - 2v2 stays Party Cannon V2 (D:/ranked mode/botpack/PartyCannonV2/bot.toml) with rolled names/MMRs.
+   - **CORRECTED (user, 2026-12-06):** 2v2 is NOT Party Cannon V2 globally. All 3 2v2 bots are rank-accurate MetaBots (same 50 archetypes, mmr_2v2), lazy-spawning max 2 children each (`children_2v2` in config/archetype_bots.json). Party Cannon V2 may only sit inside a Platinum archetype slot, never as the global 2v2 bot.
 2. Auto-load + auto-unlock: back up %APPDATA%\bakkesmod\bakkesmod\cfg\plugins.cfg, add `plugin load localrankedplugin` (**needs the user's OK — permanent BakkesMod config change**). Plugin readiness sequence: once main menu / UniqueNetId / GObjects are ready, run lr_ue_init -> lr_unlock -> lr_rank_sync automatically; re-sync when returning to the main menu after a match.
 3. One-click launcher scripts/launch_local_ranked.ps1 + .bat: start RLBotServer v5.0.1 (RL -rlbot) if not running, start D:\BakkesMod\BakkesMod.exe if not running, wait for auto-unlock. Verify a cold start with a screenshot.
 4. Commit `feat(phase5a): metabot archetype wiring, auto-unlock, one-click launcher`.

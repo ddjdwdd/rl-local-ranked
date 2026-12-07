@@ -1012,6 +1012,9 @@ void LocalRankedPlugin::QueueStart(int pl) {
     if (q_active_ || !UeInit()) return;
     static std::mt19937 rng((unsigned)GetTickCount64()); q_wait_ = std::uniform_real_distribution<float>(4.0f, 15.0f)(rng);
     q_active_ = true; q_pl_ = pl; ++q_gen_; int gen = q_gen_; q_t0_ = GetTickCount64();
+    { // ESTIMATED QUEUE TIME: GFxData_Matchmaking_TA.GetEstimatedQueueTimeSeconds returns OnlineGameMatchmaking_X.EstimatedQueueTime (local float; user: show 15 s, verified live)
+      uintptr_t mc = FindClass("OnlineGameMatchmaking_X"); int eo = mc ? PropOffset(mc, "EstimatedQueueTime") : -1; float est = 15.0f;
+      if (eo >= 0) for (uintptr_t o : Instances(mc)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue; WrRaw(o + eo, &est, 4); } }
     QueueCancelPatch(true); QueueUi(true, "Searching");
     std::wstring mode = pl == 11 ? L"Doubles" : L"Duel";
     QueueMsg(L"Searching for Competitive - " + mode + L" in: Europe");

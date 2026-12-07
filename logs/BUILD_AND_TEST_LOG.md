@@ -146,3 +146,5 @@ anked modeotpack	orch-archive`.
 
 ## 2026-12-07 - loading screen restored
 - RLBotServer.exe hard-codes '-nomovie' in its Epic launch (UTF-16 string in the binary) -> no loading screens. New scripts/start_rl.py: Epic URL launch, read RocketLeague.exe args, kill RocketLeague_EAC.exe bootstrapper (else EAC 'Startfehler 10009' dialog, seen live) + the child, restart with '-rlbot RLBot_ControllerURL=127.0.0.1:23233 RLBot_PacketSendRate=240' (no -nomovie). Match configs launcher = 'NoLaunch'. User: everything works incl. loading screen + 3-beep join countdown. Open: loading screen shows no game mode name (UNVERIFIED cause: LoadingScreen_TA.HandlePreLoadMap reads OnlineGameAccount_X.CurrentPlaylistId -> GetPlaylistByID).
+
+- 17:45 ESTIMATED QUEUE TIME: OnlineGameMatchmaking_X.EstimatedQueueTime = 15 written at queue start (live test: top bar shows 15s, user 'works'). Cancel click verified by user.

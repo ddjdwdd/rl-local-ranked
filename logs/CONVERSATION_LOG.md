@@ -129,3 +129,4 @@ User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5
 - User: 'restart match should be gone and change mode and match'. Fixed via data-store SetBoolValue(bOnline); user: 'perfect thats how it should be'.
 - User asked to save+commit the pause-menu change; will send freeplay/main-menu queue samples.
 - User sent online reference screenshots (logs/screenshots/reference/). Fake queue implemented; user confirmed SEARCHING top bar in freeplay.
+- User: remove -nomovie (approved). Done; user: 'everything is working even loading screen', only game mode label missing on loading screen (rechecking).

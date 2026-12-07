@@ -34,7 +34,7 @@ def roll_match(playlist, local_mmr, archetypes, arenas, names, rng):
             "created": time.time(), "calibrated": False}
 
 def render_toml(m, bot_toml=META_BOT_TOML):
-    L = ['[rlbot]', 'launcher = "Epic"', 'auto_start_agents = true', 'wait_for_agents = true', '',
+    L = ['[rlbot]', 'launcher = "NoLaunch"', 'auto_start_agents = true', 'wait_for_agents = true', '',
          '[match]', 'game_mode = "Soccar"', f'game_map_upk = "{m["map_upk"]}"', 'skip_replays = false',
          'start_without_countdown = false', 'existing_match_behavior = "Restart"', 'enable_rendering = false', 'enable_state_setting = true', '',
          '[[cars]]', 'team = 0', 'type = "human"', '']

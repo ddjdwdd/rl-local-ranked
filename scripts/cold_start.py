@@ -19,7 +19,12 @@ def main():
     if running("RocketLeague.exe"):
         print("rocket_league: already running (left as is)", flush=True)
         return 0
-    print("rocket_league: not running -> warm-up match launches it via RLBotServer", flush=True)
+    # RLBotServer's own Epic launcher adds -nomovie (no loading screens); start the game ourselves without it (scripts/start_rl.py),
+    # match configs use launcher = "NoLaunch". The warm-up match still connects RLBot and returns to the main menu as before.
+    rc = subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "start_rl.py")]).returncode
+    if rc != 0:
+        return 1
+    print("rocket_league: started -> warm-up match connects RLBotServer", flush=True)
     th = threading.Thread(target=lambda: mm.start_match(ROOT / "config" / "warmup_match.toml", wait_for_start=True), daemon=True)
     t0 = time.time(); th.start()
     while th.is_alive() and time.time() - t0 < 300:

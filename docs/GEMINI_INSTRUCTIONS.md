@@ -107,3 +107,4 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
 5A done (dcd9230). 5B: forfeit verified natively offline (3:30 rule, LOSS + ranked post-match), kickoff insta-win fixed, placement scoreboard fixed. Remaining 5B: online pause layout (bOnline test), queue banner (bSearching test / fallback), offline chat forwarding. See PROJECT_STATE.md last entry.
 
 - Flash UI reads GFx data-store tables; writing a GFxData_* UObject property directly does not update the UI. Use GFxDataStore_X.Set*Value(Table, Row, Column, Value).
+- RL is started by scripts/start_rl.py (not RLBotServer): RLBot's Epic launcher adds -nomovie. Match TOMLs must use launcher = "NoLaunch".

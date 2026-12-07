@@ -108,3 +108,4 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
 
 - Flash UI reads GFx data-store tables; writing a GFxData_* UObject property directly does not update the UI. Use GFxDataStore_X.Set*Value(Table, Row, Column, Value).
 - RL is started by scripts/start_rl.py (not RLBotServer): RLBot's Epic launcher adds -nomovie. Match TOMLs must use launcher = "NoLaunch".
+- 2026-12-07 (0c1086d): 5B Play Again -> fake queue (MenuTree.StartMatchmaking patch; never patch Matchmaking.StartMatchmaking = crash), post-match 60 s -> 'Match has concluded.' box + main menu, red KICKED box via AlertError, lr_ff = Team_TA.Forfeit(). Open: queue cancel cooldown, restore test profile, 5C.

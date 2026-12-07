@@ -111,7 +111,10 @@ void LocalRankedPlugin::onLoad() {
     alive_ = true;
     PollCommands();
     gameWrapper->SetTimeout([this](GameWrapper*) { AutoReady(); }, 2.0f);   // Phase 5A: auto lr_ue_init -> lr_unlock -> lr_rank_sync
-    gameWrapper->SetTimeout([this](GameWrapper*) { KickIfReloadedInRanked(); }, 1.5f);   // 5B: reload during a local ranked match -> native disconnect popup + main menu
+    gameWrapper->SetTimeout([this](GameWrapper*) { KickIfReloadedInRanked(); }, 1.5f);
+    // 5B PLAY AGAIN (registered at load: the hook registered inside the match-end callback never fired, seen live 2026-12-07)
+    for (std::string f : { std::string("Function TAGame.GFxHUD_TA.PostMatchRequeue"), std::string("Function TAGame.GFxData_MenuTree_TA.StartMatchmaking") }) {
+        hooked_.push_back(f); gameWrapper->HookEvent(f, [this, f](std::string) { if (rq_patch_addr_ && rq_pl_ && !q_active_ && !gameWrapper->IsInFreeplay()) { LogT("requeue: PLAY AGAIN (" + f.substr(f.rfind('.') + 1) + ") -> fake queue playlist " + std::to_string(rq_pl_)); QueueStart(rq_pl_); } }); }   // 5B: reload during a local ranked match -> native disconnect popup + main menu
     cvarManager->registerNotifier("lr_ping", [this](std::vector<std::string>) { Log("pong"); }, "Phase 2: log a line", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_hook", [this](std::vector<std::string> a) {
         for (size_t i = 1; i < a.size(); ++i) { std::string n = a[i]; for (size_t j = i + 1; j < a.size(); ++j) n += " " + a[j]; HookOne(n); Log("hooked " + n); break; }
@@ -185,6 +188,33 @@ void LocalRankedPlugin::onLoad() {
             memcpy(p.data(), &ti, 4); memcpy(p.data() + 8, &row, 4); memcpy(p.data() + 12, &ci, 4); n += CallProcessEvent(o, fn, p.data()); }
         Log("lr_dsdirty: " + a[1] + "[" + a[2] + "]." + a[3] + " on " + std::to_string(n));
     }, "lr_dsdirty <Table> <Row> <Column>", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_kick_modal", [this](std::vector<std::string>) { ShowKickModal(); }, "show the reload-kick error modal (test)", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_ff", [this](std::vector<std::string> a) {   // lr_ff [teamIndex=1]: that team forfeits (Team_TA.Forfeit()); test helper for post-match features
+        if (!UeInit()) return; int want = a.size() > 1 ? std::stoi(a[1]) : 1; uintptr_t gcls = FindClass("GameEvent_Soccar_TA"); uintptr_t fn = FindFunction(FindClass("Team_TA"), "Forfeit");
+        int to = gcls ? PropOffset(gcls, "Teams") : -1; int n = 0; if (!fn || to < 0) { Log("lr_ff: not found"); return; }
+        for (uintptr_t ge : Instances(gcls)) { if (FName(Rd<uint32_t>(ge + 0x48)).rfind("Default__", 0) == 0) continue;
+            uintptr_t arr = Rd<uintptr_t>(ge + to); int cnt = Rd<int>(ge + to + 8);
+            for (int i = 0; i < cnt && arr; ++i) { uintptr_t t = Rd<uintptr_t>(arr + 8 * i); if (!t || Rd<int>(t + 640) != want) continue;   // Team_TA.TeamIndex @640 (used by match_end)
+                std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 16), 0); n += CallProcessEvent(t, fn, p.data()); } }   // Team_TA.Forfeit() = what a passed forfeit vote calls
+        Log("lr_ff: team " + std::to_string(want) + " Team_TA.Forfeit calls=" + std::to_string(n));
+    }, "lr_ff [teamIndex]", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_kick_try", [this](std::vector<std::string> a) {   // lr_kick_try <ModalClass> <shell|conn> <title> : which modal class shows in the menu (test)
+        if (a.size() < 4 || !UeInit()) return; uintptr_t mc = FindClass(a[1]); uintptr_t sc = FindClass("GFxShell_TA"); if (!mc || !sc) { Log("kick_try: class not found"); return; }
+        std::string ti; for (size_t i = 3; i < a.size(); ++i) ti += (i > 3 ? " " : "") + a[i]; std::wstring title(ti.begin(), ti.end()), msg = L"hello from claude";
+        struct FS { const wchar_t* d; int n, m; }; FS t{ title.c_str(), (int)title.size() + 1, (int)title.size() + 1 }, m{ msg.c_str(), (int)msg.size() + 1, (int)msg.size() + 1 };
+        if (!kick_try_hooked_) { kick_try_hooked_ = true; std::string f = "Function TAGame.GFxData_ErrorModals_TA.AlertError"; hooked_.push_back(f);
+            gameWrapper->HookEventWithCaller<ActorWrapper>(f, [this](ActorWrapper, void* params, std::string) { if (kick_cls_override_ && params) { memcpy((uint8_t*)params + 40, &kick_cls_override_, 8); Log("kick_try: ErrorModals.AlertError InModalClass overridden"); kick_cls_override_ = 0; } }); }
+        uintptr_t fn = FindFunction(sc, a[2] == "shell" ? "AlertError" : "HandleConnectionError"); if (!fn) return; int n = 0;
+        if (a[2] != "shell") kick_cls_override_ = mc;
+        for (uintptr_t o : Instances(sc)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+            std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 64), 0);
+            if (a[2] == "shell") { memcpy(p.data(), &m, 16); memcpy(p.data() + 16, &t, 16); memcpy(p.data() + 32, &mc, 8); }
+            else { p[0] = 4; memcpy(p.data() + 8, &t, 16); memcpy(p.data() + 24, &m, 16); }
+            n += CallProcessEvent(o, fn, p.data()); }
+        Log("kick_try: " + a[1] + " via " + a[2] + " '" + ti + "' calls=" + std::to_string(n));
+    }, "lr_kick_try <ModalClass> <shell|conn> <title>", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_err", [this](std::vector<std::string> a) { if (a.size() >= 2) ShowGameError(a[1], a.size() > 2 ? a[2] : "GFxModal_X"); }, "lr_err <ErrorType name e.g. MatchHasConcluded> [ModalClass]: game's own error modal (test)", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_concluded_modal", [this](std::vector<std::string> a) { if (a.size() >= 2) concluded_modal_ = a[1]; Log("concluded modal class = " + concluded_modal_); }, "modal class for the post-match 'match has concluded' box", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_qstatus", [this](std::vector<std::string> a) { if (a.size() >= 2 && UeInit()) QueueStatus(a[1]); }, "lr_qstatus <MatchmakingMessages key>: SetStatus(Localize(...)) on the live OnlineMatchStatus row", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_unhook_all", [this](std::vector<std::string>) { UnhookAll(); }, "remove all lr hooks", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_probe_file", [this](std::vector<std::string> a) {
@@ -224,29 +254,37 @@ void LocalRankedPlugin::PollCommands() {
 // Phase 5A readiness loop (every 1 s while loaded): in the menus (not in a game/replay) run lr_ue_init -> lr_unlock ->
 // lr_rank_sync, retrying until the local UniqueNetId is captured; after a match, re-sync once 3 s back in the menus.
 // A plugin (re)load while a local ranked match is loaded leaves it without its hooks/patches (no MMR, locked tiles later).
-// Like a server kick: queue the game's own disconnect popup via GFxShell_TA.HandleConnectionError(MessageType, Title, Message)
-// (it stores PendingErrorTitle/PendingErrorMessage, shown in the main menu) and leave the match with "disconnect".
+// Like a server kick: leave the match with "disconnect" and, 3 menu ticks later, show the red AlertError box (ShowKickModal).
 void LocalRankedPlugin::KickIfReloadedInRanked() {
     std::string lm = gameWrapper->GetCurrentMap(); for (auto& ch : lm) ch = (char)tolower((unsigned char)ch);
-    if (!alive_ || lm.empty() || lm == "music_p" || lm.find("menu") != std::string::npos || gameWrapper->IsInFreeplay() || !UeInit()) return;   // RLBot matches can report IsInGame=0
+    if (!alive_ || (!gameWrapper->IsInGame() && (lm.empty() || lm == "music_p" || lm.find("menu") != std::string::npos)) || gameWrapper->IsInFreeplay() || !UeInit()) return;   // RLBot matches can report IsInGame=0
     uintptr_t gc = FindClass("GameEvent_Soccar_TA"); int mo = gc ? PropOffset(gc, "MatchType") : -1; bool ranked = false;
     if (mo >= 0) for (uintptr_t ge : Instances(gc)) { if (FName(Rd<uint32_t>(ge + 0x48)).rfind("Default__", 0) == 0) continue;
         uintptr_t mt = Rd<uintptr_t>(ge + mo); if (mt && FName(Rd<uint32_t>(Rd<uintptr_t>(mt + 0x50) + 0x48)) == "MatchType_PublicRanked_TA") ranked = true; }
     if (!ranked) return;
-    uintptr_t sc = FindClass("GFxShell_TA"); uintptr_t fn = sc ? FindFunction(sc, "HandleConnectionError") : 0;
-    std::wstring title = L"KICKED", msg = L"Plugin reloading. The local ranked match was closed.";
-    if (fn) for (uintptr_t o : Instances(sc)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
-        struct { const wchar_t* d; int n, m; } t{ title.c_str(), (int)title.size() + 1, (int)title.size() + 1 }, m{ msg.c_str(), (int)msg.size() + 1, (int)msg.size() + 1 };
-        std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 48), 0); p[0] = 4; /* EProgressMessageType PMT_ConnectionFailure (UE3 order; icon UNVERIFIED) */ memcpy(p.data() + 8, &t, 16); memcpy(p.data() + 24, &m, 16); CallProcessEvent(o, fn, p.data()); }
+    kick_modal_pending_ = true;   // shown from AutoReady once back in the menu (ShowKickModal)
     Log("reload_kick: local ranked match loaded at plugin load -> disconnect popup + main menu");
     cvarManager->executeCommand("unreal_command disconnect");
+}
+// GFxShell_TA.ShowErrorMessage only uses the red error modal (GFxModal_Error_TA) for the game's own IdleKick text (decoded 2026-12-07),
+// otherwise the plain "?" GFxModal_X. Build the error modal the same way it does: CreateModal(class) -> SetTitle -> SetBody -> AddCancelButton(OK).
+void LocalRankedPlugin::ShowKickModal() {
+    // GFxShell_TA.AlertError(Error@0, Title@16, ModalClass@32) on every live shell (verified live 2026-12-07: TEST 1 = red error box in the
+    // main menu). The earlier CreateModal_NoShow version stopped after the first shell instance, which did not draw.
+    if (!UeInit()) return; uintptr_t sc = FindClass("GFxShell_TA"), mc = FindClass("GFxModal_Error_TA"); uintptr_t fn = sc ? FindFunction(sc, "AlertError") : 0;
+    if (!fn || !mc) { Log("kick_modal: AlertError / GFxModal_Error_TA not found"); return; }
+    std::wstring title = L"KICKED", msg = L"Plugin reloading. The local ranked match was closed."; int n = 0;
+    struct FS { const wchar_t* d; int n, m; }; FS t{ title.c_str(), (int)title.size() + 1, (int)title.size() + 1 }, m{ msg.c_str(), (int)msg.size() + 1, (int)msg.size() + 1 };
+    for (uintptr_t o : Instances(sc)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 64), 0); memcpy(p.data(), &m, 16); memcpy(p.data() + 16, &t, 16); memcpy(p.data() + 32, &mc, 8); n += CallProcessEvent(o, fn, p.data()); }
+    Log("kick_modal: AlertError(GFxModal_Error_TA) on " + std::to_string(n) + " shell(s)");
 }
 void LocalRankedPlugin::AutoReady() {
     if (!alive_) return;
     std::string map = gameWrapper->GetCurrentMap();
     if (map != last_map_) { Log("AUTO-READY: map '" + last_map_ + "' -> '" + map + "' IsInGame=" + std::to_string(gameWrapper->IsInGame()) + " IsInFreeplay=" + std::to_string(gameWrapper->IsInFreeplay()) + " IsInOnlineGame=" + std::to_string(gameWrapper->IsInOnlineGame())); last_map_ = map; }
     std::string lm = map; for (auto& ch : lm) ch = (char)tolower((unsigned char)ch);
-    bool inGame = lm != "music_p" && lm.find("menu") == std::string::npos;   // main menu map verified live 2026-12-06: "music_p"
+    bool inGame = gameWrapper->IsInGame() || (lm != "music_p" && lm.find("menu") == std::string::npos);   // a match reported map "music_p" (2026-12-07)   // main menu map verified live 2026-12-06: "music_p"
     if (inGame) { was_in_game_ = true; menu_ticks_ = 0; }
     // Competitive can be opened from freeplay too (Play menu): unlock there as well, not only in the main menu (user: "ranked is locking" after reloads).
     if (inGame && !auto_done_ && gameWrapper->IsInFreeplay() && ++free_ticks_ % 3 == 0 && auto_tries_ < 60) {
@@ -264,7 +302,10 @@ void LocalRankedPlugin::AutoReady() {
             }
             if (auto_tries_ == 60 && !auto_done_) Log("AUTO-READY: gave up after 60 tries; run lr_ue_init / lr_unlock / lr_rank_sync manually");
         }
+        if (kick_modal_pending_ && menu_ticks_ == 3) { kick_modal_pending_ = false; ShowKickModal(); }
         if (was_in_game_ && menu_ticks_ == 3 && local_match_active_ && !q_active_) { local_match_active_ = false; Log("AUTO-READY: left the local match -> local_match_active_ = false (freeplay/exhibition stay offline-style)"); }
+        if (was_in_game_ && menu_ticks_ == 3 && rq_patch_addr_ && !q_active_) RequeuePatch(false);
+        if (was_in_game_ && menu_ticks_ == 3 && fin_patch_addr_) { ++fin_gen_; FinishPatch(false); }
         if (auto_done_ && was_in_game_ && menu_ticks_ == 3) { was_in_game_ = false; RankSync(); Log("AUTO-READY: back in menus after a match -> rank re-synced"); }
     }
     gameWrapper->SetTimeout([this](GameWrapper*) { AutoReady(); }, 1.0f);
@@ -280,6 +321,9 @@ void LocalRankedPlugin::onUnload() {
     if (cancel_patch_addr_) { WrRaw(cancel_patch_addr_, cancel_patch_orig_, 2); cancel_patch_addr_ = 0; }
     if (forfeit_patch_addr_) { WrRaw(forfeit_patch_addr_, forfeit_patch_orig_, 2); forfeit_patch_addr_ = 0; }
     if (qcancel_patch_addr_) { WrRaw(qcancel_patch_addr_, qcancel_patch_orig_, 2); qcancel_patch_addr_ = 0; }
+    if (rq_patch_addr_) { WrRaw(rq_patch_addr_, rq_patch_orig_, 2); rq_patch_addr_ = 0; }
+    if (rq_mm_addr_) { WrRaw(rq_mm_addr_, rq_mm_orig_, 2); rq_mm_addr_ = 0; }
+    if (fin_patch_addr_) { WrRaw(fin_patch_addr_, fin_patch_orig_, 2); fin_patch_addr_ = 0; }
     if (pause_patch_addr_) { WrRaw(pause_patch_addr_, pause_patch_orig_, 2); pause_patch_addr_ = 0; }
     if (chat_patch_addr_) { uint8_t z = 0; WrRaw(chat_patch_addr_, &z, 1); chat_patch_addr_ = 0; }
     alive_ = false;
@@ -678,8 +722,31 @@ void LocalRankedPlugin::OnMatchEnd(uintptr_t ge, const char* via) {
     if (kv.empty()) { Log("match_end: no runtime/match_summary.txt"); return; }
     uintptr_t win = Rd<uintptr_t>(ge + 2600);                        // GameEvent_Soccar_TA.MatchWinner (Team_TA*)
     if (!win) win = Rd<uintptr_t>(ge + 2592);                        // GameWinner
+    if (!win) {   // forfeit: the game sets neither MatchWinner nor GameWinner (seen live 2026-12-07); the team with Team_TA.bForfeit lost
+        uintptr_t gcls = FindClass("GameEvent_Soccar_TA"), tcls = FindClass("Team_TA"); uint32_t fm = 0; int to = gcls ? PropOffset(gcls, "Teams") : -1, fo = tcls ? PropOffset(tcls, "bForfeit", &fm) : -1;
+        if (to >= 0 && fo >= 0 && fm) { uintptr_t arr = Rd<uintptr_t>(ge + to); int cnt = Rd<int>(ge + to + 8); uintptr_t lost = 0, other = 0;
+            for (int i = 0; i < cnt && arr; ++i) { uintptr_t t = Rd<uintptr_t>(arr + 8 * i); if (!t) continue; if (Rd<uint32_t>(t + fo) & fm) lost = t; else other = t; }
+            if (lost && other) { win = other; Log("match_end: forfeit by team " + std::to_string(Rd<int>(lost + 640)) + " -> winner team " + std::to_string(Rd<int>(other + 640))); } }
+    }
     if (!win) { Log(std::string("match_end via ") + via + ": winner not set yet"); return; }
     match_end_done_ = true; local_match_active_ = false;
+    rq_pl_ = local_pl_; RequeuePatch(true);
+    {   // Offline, GameEvent_TA.Finished.OnGameStateTimeLapsed (after FinishTime = 60 s, read live) loads a NEW match. Online the server
+        // ends it and you land in the main menu with the 'match has concluded' box: block the offline restart and do that ourselves.
+        FinishPatch(true); uintptr_t gc = FindClass("GameEvent_TA"); int fo = gc ? PropOffset(gc, "FinishTime") : -1; int ft = fo >= 0 ? Rd<int>(ge + fo) : 60; if (ft <= 0 || ft > 600) ft = 60;
+        int g = ++fin_gen_; Log("post_match: FinishTime " + std::to_string(ft) + " s -> then main menu + MatchHasConcluded");
+        gameWrapper->SetTimeout([this, g](GameWrapper*) { if (g != fin_gen_ || !fin_patch_addr_ || !match_end_done_) return;
+            std::string lm = gameWrapper->GetCurrentMap(); for (auto& ch : lm) ch = (char)tolower((unsigned char)ch);
+            if (lm.find("menu") != std::string::npos || gameWrapper->IsInFreeplay() || !RankedGameLoaded()) {   // left the post-match (e.g. straight to freeplay): no kick
+                Log("post_match: FinishTime elapsed but no longer in the ranked post-match -> nothing to do"); if (!q_active_) RequeuePatch(false); FinishPatch(false); return; }
+            // GFxShell_TA.HandleConnectionError(MessageType@0, Title@8, Message@24): stores the pending error the main menu shows as the '?' box
+            // (same path as a server disconnect; empty Title -> the game's DefaultDisconnectionTitle, per its bytecode)
+            uintptr_t sc = FindClass("GFxShell_TA"); uintptr_t fn = sc ? FindFunction(sc, "HandleConnectionError") : 0; std::wstring ti = L"", msg = L"Match has concluded.";
+            if (fn) for (uintptr_t o : Instances(sc)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+                struct FS { const wchar_t* d; int n, m; }; FS t{ ti.c_str(), 0, 0 }, m{ msg.c_str(), (int)msg.size() + 1, (int)msg.size() + 1 };
+                std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 48), 0); p[0] = 4; memcpy(p.data() + 8, &t, 16); memcpy(p.data() + 24, &m, 16); CallProcessEvent(o, fn, p.data()); }
+            Log("post_match: FinishTime elapsed -> 'Match has concluded.' + main menu"); cvarManager->executeCommand("unreal_command disconnect"); }, (float)ft); }
+   // PLAY AGAIN on the ranked post-match screen -> fake queue (not the real StartMatchmaking)
     int widx = Rd<int>(win + 640), wscore = Rd<int>(win + 636);       // Team_TA.TeamIndex / Score
     int pl = std::stoi(kv["playlist"]); bool won = widx == std::stoi(kv["human_team"]);
     LoadLocalProfile(); lr::ModeProfile& m = pl == 10 ? profile_.m1 : profile_.m2;
@@ -930,6 +997,7 @@ void LocalRankedPlugin::HookRankedInit() {
             for (int i = 0; sp && i + 4 < n && i < 64; ++i) { uint8_t q[4]; RdRaw(sp + i, q, 4); if (q[0] == 0x24 && q[1] == 0x00 && q[2] == 0x16 && q[3] == 0x18) { chat_patch_addr_ = sp + i + 1; uint8_t ff = 0xFF; WrRaw(chat_patch_addr_, &ff, 1); break; } }
             LogT(chat_patch_addr_ ? "ranked_init: patched GFxHUD_TA.CanOpenChatByFilter NetMode check (chat offline)" : "ranked_init: CanOpenChatByFilter pattern NOT found");
         } else if (mt && mtc != "MatchType_PublicRanked_TA" && chat_patch_addr_) { uint8_t z = 0; WrRaw(chat_patch_addr_, &z, 1); chat_patch_addr_ = 0; LogT("ranked_init: restored CanOpenChatByFilter (" + mtc + ")"); }
+        if (mt && mtc != "MatchType_PublicRanked_TA" && (rq_patch_addr_ || fin_patch_addr_)) { ++fin_gen_; RequeuePatch(false); FinishPatch(false); rq_pl_ = 0; LogT("post_match: left the ranked post-match for " + mtc + " -> Play Again / 60 s handling disarmed"); }
         if (mt && mtc == "MatchType_PublicRanked_TA" && !forfeit_patch_addr_) {
             // Instant WIN at kickoff (user report 2026-12-06; every ranked match ended ~4 s after ForceMatchStart): Countdown.EndState,
             // WaitingForPlayers.CheckStart and ShouldTeamForfeitFromPlayerLeave call MatchType.CanCheckForForfeit() (virtual, FName 0x11bba);
@@ -1051,6 +1119,42 @@ void LocalRankedPlugin::QueueCancelPatch(bool on) {
     if (!on && qcancel_patch_addr_) { WrRaw(qcancel_patch_addr_, qcancel_patch_orig_, 2); qcancel_patch_addr_ = 0; LogT("queue: CancelSearch restored"); }
     if (!qcancel_hooked_) { qcancel_hooked_ = true; std::string f = "Function TAGame.GFxData_Matchmaking_TA.CancelSearch"; hooked_.push_back(f);
         gameWrapper->HookEvent(f, [this](std::string) { if (q_active_) { LogT("queue: CANCEL SEARCH clicked"); QueueEnd(); } }); }
+}
+// PLAY AGAIN (traced live 2026-12-07): GFxHUD_TA.PostMatchRequeue -> GFxData_GameEvent_TA.PostMatchRequeue (Flash event; Flash hides the
+// 'Tab PLAY AGAIN' banner) -> GFxData_MenuTree_TA.StartMatchmaking -> GFxData_Matchmaking_TA.StartMatchmaking -> AlertError ('feature disabled').
+// After a local ranked match: MenuTree.StartMatchmaking script -> return (no parameters, safe; Matchmaking.StartMatchmaking has optional
+// parameters and crashed when patched) and its PRE hook (registered at load) starts our fake queue. Restored back in the menus and on unload.
+void LocalRankedPlugin::RequeuePatch(bool on) {
+    if (!UeInit()) return;
+    if (on && !rq_patch_addr_) { uintptr_t fn = FindFunction(FindClass("GFxData_MenuTree_TA"), "StartMatchmaking"); /* no parameters (locals only) -> 04 0B is safe */ uintptr_t sp = fn ? Rd<uintptr_t>(fn + 0x98) : 0;
+        if (sp && Rd<int>(fn + 0xA0) >= 2) { rq_patch_addr_ = sp; memcpy(rq_patch_orig_, (void*)sp, 2); uint8_t pb[2] = { 0x04, 0x0B }; WrRaw(sp, pb, 2); LogT("requeue: MenuTree.StartMatchmaking script -> return (Play Again = fake queue, playlist " + std::to_string(rq_pl_) + ")"); }
+        else Log("requeue: MenuTree.StartMatchmaking not found"); }
+    if (!on && rq_patch_addr_) { WrRaw(rq_patch_addr_, rq_patch_orig_, 2); rq_patch_addr_ = 0; LogT("requeue: MenuTree.StartMatchmaking restored"); }
+    // NEVER patch GFxData_Matchmaking_TA.StartMatchmaking to '04 0B': it has optional parameters and the VM reads its first byte as part of
+    // the parameter defaults -> appError 'Unknown code token 04' at StartMatchmaking:0001, game CRASH (seen live 2026-12-07 18:34).
+}
+bool LocalRankedPlugin::RankedGameLoaded() {   // a live GameEvent_Soccar_TA whose MatchType is MatchType_PublicRanked_TA
+    if (!UeInit()) return false; uintptr_t gc = FindClass("GameEvent_Soccar_TA"); int mo = gc ? PropOffset(gc, "MatchType") : -1; if (mo < 0) return false;
+    for (uintptr_t ge : Instances(gc)) { if (FName(Rd<uint32_t>(ge + 0x48)).rfind("Default__", 0) == 0) continue;
+        uintptr_t mt = Rd<uintptr_t>(ge + mo); if (mt && FName(Rd<uint32_t>(Rd<uintptr_t>(mt + 0x50) + 0x48)) == "MatchType_PublicRanked_TA") return true; }
+    return false;
+}
+void LocalRankedPlugin::FinishPatch(bool on) {   // GameEvent_TA state Finished, function OnGameStateTimeLapsed (bytecode '1b <OnFinished> 16 04 0b') -> return
+    if (!UeInit()) return;
+    if (on && !fin_patch_addr_) { uintptr_t st = FindFunction(FindClass("GameEvent_TA"), "Finished"); uintptr_t fn = st ? FindFunction(st, "OnGameStateTimeLapsed") : 0; uintptr_t sp = fn ? Rd<uintptr_t>(fn + 0x98) : 0;
+        if (sp && Rd<int>(fn + 0xA0) >= 2 && Rd<uint8_t>(sp) == 0x1B) { fin_patch_addr_ = sp; memcpy(fin_patch_orig_, (void*)sp, 2); uint8_t pb[2] = { 0x04, 0x0B }; WrRaw(sp, pb, 2); LogT("post_match: Finished.OnGameStateTimeLapsed -> return (no offline auto-restart)"); }
+        else Log("post_match: Finished.OnGameStateTimeLapsed not found / unexpected bytecode"); }
+    if (!on && fin_patch_addr_) { WrRaw(fin_patch_addr_, fin_patch_orig_, 2); fin_patch_addr_ = 0; LogT("post_match: Finished.OnGameStateTimeLapsed restored"); }
+}
+// GFxData_ErrorModals_TA.AlertError(Error ErrorType@0, Callback@8, InModalClass@40): the game's own error box for an ErrorType object
+// (e.g. Default__Errors_TA.MatchHasConcluded); title/text come from the game.
+void LocalRankedPlugin::ShowGameError(const std::string& err, const std::string& modal) {
+    if (!UeInit()) return; uintptr_t ec = FindClass("ErrorType"), dc = FindClass("GFxData_ErrorModals_TA"); uintptr_t fn = dc ? FindFunction(dc, "AlertError") : 0, mc = FindClass(modal), eo = 0;
+    if (ec) for (uintptr_t o : Instances(ec)) if (FName(Rd<uint32_t>(o + 0x48)) == err) { eo = o; break; }
+    if (!fn || !eo || !mc) { Log("game_error: not found (" + err + ", " + modal + ")"); return; }
+    int n = 0; for (uintptr_t o : Instances(dc)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 72), 0); memcpy(p.data(), &eo, 8); memcpy(p.data() + 40, &mc, 8); n += CallProcessEvent(o, fn, p.data()); }
+    Log("game_error: " + err + " via " + modal + " on " + std::to_string(n));
 }
 void LocalRankedPlugin::QueueStart(int pl) {
     if (q_active_ || !UeInit()) return;

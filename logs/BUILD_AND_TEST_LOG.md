@@ -150,3 +150,8 @@ anked modeotpack	orch-archive`.
 - 17:45 ESTIMATED QUEUE TIME: OnlineGameMatchmaking_X.EstimatedQueueTime = 15 written at queue start (live test: top bar shows 15s, user 'works'). Cancel click verified by user.
 
 - 17:58 build: (a) chat gate GFxHUD_TA.CanOpenChatByFilter NetMode!=Standalone const patched 0->0xFF during local ranked (decoded bytecode); (b) Competitive unlock also in freeplay; (c) user idea: plugin load during a local ranked match -> GFxShell_TA.HandleConnectionError(title KICKED, msg Plugin reloading) + disconnect to menu. All UNTESTED live yet.
+
+## 2026-12-07 18:45 — 5B Play Again / post-match / kick
+- Builds via scripts/build_plugin.ps1, final DLL 495104 bytes, hot-reloaded (bm_rcon unload/cp/load).
+- Live: lr_ff -> WIN 565->592, 592->621 (PROMOTED P1), 621->649, 649->667; post-match 'Match has concluded.' box verified; Play Again -> SEARCHING verified ("perfect"); red KICKED AlertError verified.
+- CRASH 18:34:35: patching GFxData_Matchmaking_TA.StartMatchmaking (optional params) -> appError 'Unknown code token 04' at StartMatchmaking:0001 (RL Launch.log). Patch removed; game's own crash reporter uploaded the dump.

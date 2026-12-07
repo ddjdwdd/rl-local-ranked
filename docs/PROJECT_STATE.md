@@ -116,3 +116,10 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
 
 - 2026-12-07: 5B pause menu = online layout via GFxDataStore_X.SetBoolValue(GameEvent,row,bOnline,1) (user-verified). Remaining 5B: queue banner 4-15 s, offline chat.
 - 2026-12-07: 5B queue UI done (SEARCHING 4-15 s, JOINING, 3-beep countdown, loading screen via own launcher without -nomovie, launcher=NoLaunch). Remaining 5B: loading-screen game mode label (check), cancel-click test, estimated queue time, offline chat.
+- 2026-12-07 18:45: 5B post-match + kick (all user-verified live):
+  - Reload kick: red box = GFxShell_TA.AlertError(Error@0, Title@16, ModalClass@32=GFxModal_Error_TA) on EVERY live GFxShell_TA (CreateModal_NoShow on the first shell only did not draw).
+  - PLAY AGAIN (ranked post-match) -> fake 4-15 s queue: GFxHUD_TA.PostMatchRequeue -> GFxData_GameEvent_TA.PostMatchRequeue (Flash event hides 'Tab PLAY AGAIN') -> GFxData_MenuTree_TA.StartMatchmaking (patched 04 0B while post-match; PRE hook registered at load -> QueueStart) -> real GFxData_Matchmaking_TA.StartMatchmaking never runs.
+    - NEVER patch GFxData_Matchmaking_TA.StartMatchmaking (optional params): appError 'Unknown code token 04' -> game crash (18:34).
+  - 60 s post-match: offline GameEvent_TA.Finished.OnGameStateTimeLapsed (FinishTime=60) loads a NEW match -> patched to return; own 60 s timer -> GFxShell_TA.HandleConnectionError(4, "", "Match has concluded.") + disconnect = CONNECTION LOST '?' box in main menu (matches online). Skipped if in freeplay / no ranked GameEvent.
+  - Forfeit: lr_ff [team] = Team_TA.Forfeit() (what a passed vote calls); match_end falls back to the non-bForfeit team if MatchWinner/GameWinner are unset.
+  - Open: queue re-click cooldown after cancel (user report, details pending); freeplay after post-match: no kick verified live; Play Again disarmed on non-ranked match types (built 18:44, verify); test profile now P1 Div IV 667 MMR -> restore backups/player_profile.pre5a.json before real use.

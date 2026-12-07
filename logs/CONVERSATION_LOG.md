@@ -130,3 +130,10 @@ User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5
 - User asked to save+commit the pause-menu change; will send freeplay/main-menu queue samples.
 - User sent online reference screenshots (logs/screenshots/reference/). Fake queue implemented; user confirmed SEARCHING top bar in freeplay.
 - User: remove -nomovie (approved). Done; user: 'everything is working even loading screen', only game mode label missing on loading screen (rechecking).
+
+## 2026-12-07 18:10-18:45 — Play Again, post-match 60 s, red kick box
+- User: Play Again showed 'feature disabled'; 60 s after a match the game auto-started a new match (online: '?' "Match has concluded"); after-60 s kick also hit freeplay; MVP banner stayed; queue cooldown after cancel (details pending).
+- Traced Play Again path (318 hooks) and fixed via MenuTree.StartMatchmaking patch; one crash from patching Matchmaking.StartMatchmaking (reverted). Added lr_ff (Team_TA.Forfeit), lr_kick_try / lr_err test commands, FinishPatch + concluded box, RankedGameLoaded guard.
+- User verified: red KICKED box, Match-has-concluded box, Play Again "perfect".
+- Next: freeplay no-kick check, cancel cooldown, restore test profile, then 5C.
+- 18:42:47 unrequested fake queue in freeplay: GFxHUD_TA.PostMatchRequeue (Tab) fired in freeplay while Play Again was still armed. Fix (loaded 18:44:36, not yet verified): disarm Play Again + 60 s patch when a non-ranked MatchType is created; hook ignores freeplay. 60 s timer correctly did nothing in freeplay (user: "it doesnt kick me out").

@@ -1,0 +1,2 @@
+{"ticks_per_packet": 1.0, "touches": 60, "bot": "v4_Kamael", "level": 1, "tier": "B1", "bot_team": 0, "score": [7, 0], "mercy": true, "speed_measured": 2.0, "secs": 159, "map": "Park_P", "ts": 1796672228, "margin": 7, "result": "win"}
+{"ticks_per_packet": 1.16, "touches": 58, "bot": "v4_Kamael", "level": 5, "tier": "S2", "bot_team": 0, "score": [8, 3], "mercy": false, "speed_measured": 2.0, "secs": 257, "map": "UtopiaStadium_P", "ts": 1796672485, "margin": 5, "result": "win"}

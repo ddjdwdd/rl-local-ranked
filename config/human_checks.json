@@ -1,0 +1,9 @@
+{
+  "_doc": "What the user (human, Champion II) reports from playing the bots; shown beside the ladder ranks. Not measured by the bench.",
+  "player_rank": "C2",
+  "checks": {
+    "v5_WispV2": "user (C2): high C3, inconsistent (2026-12-07; ladder says GC1 Div IV)",
+    "kilobyte_C3": "user (C2) clearly loses, 2026-12-07",
+    "rockethost_Titan": "user saw Titan beat GalactusV2 by mercy rule (2026-12-07, one match; Titan is not in our bench) -> list above GalactusV2, user-reported"
+  }
+}

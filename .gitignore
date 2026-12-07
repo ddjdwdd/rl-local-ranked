@@ -22,3 +22,13 @@ runtime/*.jsonl
 runtime/match_summary.txt
 logs/rlbotserver.log
 data/chat_personality.flag
+logs/sim/
+logs/bench/sim/logs/
+logs/bench/sim/probe/
+logs/bench/matches/
+logs/bench/**/*.log
+logs/bench/run.err
+logs/bench_*.log
+logs/spot_check_run.log
+logs/start_server.log
+plugin/bridge_*.bin

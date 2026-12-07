@@ -130,3 +130,15 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
   - 5B polish: plugin MMR logs rounded (lround); MetaBot idles on ball-less packets (IndexError in mux after match end).
   - Open: freeplay Tab Play-Again disarm (built 18:44) UNVERIFIED live; queue cooldown after cancel (no details); profile = pre5a (restore again if test matches changed it).
   - Test aid: data/chat_personality.flag forces one personality (gitignored, removed).
+- 2026-12-07 (Phase 6 start): **User decision: no local AI model (Tier 2 LLM) — chat stays rule-based Tier 1 only; tier2.enabled=false, nothing downloaded.**
+- Queue cooldown after cancel = Phase 3 repeat-click guard (HandlePrivilegeCheck ignored clicks within 5 s of the last Play click). Changed to: ignore while a fake queue runs or within 1 s.
+- 2026-12-07 20:00-20:40: **Bot ladder bench** (user method): every bot climbs Kilobyte --skill 1..22 at 2x game speed. Rules: lead 7 = mercy (match stopped, skip 2 levels); win 1-6 = next level; loss by 1-2 = that tier Div II / Div I; loss by 3-4 = Div IV of last beaten tier; loss by 5+ = not specified yet. Files: scripts/bench_ladder.py (resumable; data/bench_stop.flag stops after the current match), config/bench_bots.json (27 v5 + 47 v4), logs/bench/ladder.jsonl + ranks.json + run.log.
+  - v4 bots: D:/ranked mode/vendor/RLBotPack via EvilRLBot bridge (scripts/v4bridge.py, scripts/gen_v4_bots.py), Python 3.11 at D:/ranked mode/python311_pkg + venv vendor/EvilRLBot/.venv-v4-311.
+  - 4x speed measured: game time 4.00x, but each bot packet covered 2 game ticks (packet.game_speed keeps reading 1.0).
+  - Final ladder jumps (user): win 1-2 +1, 3-4 +2, 5-6 +3, mercy 7 +4. Loss: 1 = that tier Div II, 2 = Div I, 3-4 = Div IV of last beaten, 5+ = Div II of last beaten. Never kill conhost.exe under RLBotServer (bots then fail with 0xC0000142).
+  - Loss by 5 = Div II, loss by 6 or 7 = Div I of the last beaten tier (user 20:27; 7 = Claude's reading, mercy can end a match there).
+  - Backtrack (user): a loss after a jump replays the skipped levels one by one (lowest first, no further jumps); the lowest lost level decides the rank. scripts/bench_ladder.py plan_level(); pytest 105.
+  - v4 bridge patch (our copy of EvilRLBot): ball prediction downsampled to v4's 60 Hz. Re-apply if vendor/EvilRLBot is re-cloned.
+- 2026-12-07 21:10: headless ladder = scripts/sim_ladder.py (RocketSim 2.2.1, lockstep, config/sim/ captured messages). Sim results are separate (logs/bench/sim/); validate against real-game before binding archetypes.
+  - Best of 3 (user 22:2x): the deciding (lowest lost) level is played 3 times, middle margin counts; 2 of 3 wins = beaten, climb on. Headless rematches use a new kickoff seed and swapped sides. pytest 108.
+- 2026-12-07 23:45: bot bench complete -> docs/BOT_HIERARCHY.md. Next: rebuild archetype bot mapping from measured ranks (show table first), arena load check, release cleanup (profile restore, cold start, commit, Gemini handoff). Remind: remove Defender exclusion D:\ranked mode; run Claude non-admin.

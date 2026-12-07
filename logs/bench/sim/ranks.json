@@ -1,0 +1,411 @@
+{
+  "v4_Kamael": {
+    "rank": "P2",
+    "division": "Div I",
+    "lost_to": "P3",
+    "lost_by": 6,
+    "beat_up_to": "P2"
+  },
+  "v5_Beast": {
+    "rank": "B2",
+    "division": "Div IV",
+    "lost_to": "B3",
+    "lost_by": 4,
+    "beat_up_to": "B2"
+  },
+  "v5_Bowie_Knife_99": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 7,
+    "beat_up_to": null
+  },
+  "v5_CaYaHeatSeekerBot": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 7,
+    "beat_up_to": null
+  },
+  "v5_ChadGPT": null,
+  "v5_ChronosV2": {
+    "rank": "SSL+",
+    "division": null,
+    "lost_to": null,
+    "lost_by": null,
+    "beat_up_to": "SSL"
+  },
+  "v5_Dice": {
+    "rank": "GC3",
+    "division": "Div IV",
+    "lost_to": "SSL",
+    "lost_by": 3,
+    "beat_up_to": "GC3"
+  },
+  "v5_Ducky": {
+    "rank": "GC1",
+    "division": "Div IV",
+    "lost_to": "GC2",
+    "lost_by": 3,
+    "beat_up_to": "GC1"
+  },
+  "v5_Element": {
+    "rank": "D1",
+    "division": "Div II",
+    "lost_to": "D1",
+    "lost_by": 1,
+    "beat_up_to": "P3"
+  },
+  "v5_Fury": {
+    "rank": "SSL+",
+    "division": null,
+    "lost_to": null,
+    "lost_by": null,
+    "beat_up_to": "SSL"
+  },
+  "v5_GalactusV2": {
+    "rank": "SSL+",
+    "division": null,
+    "lost_to": null,
+    "lost_by": null,
+    "beat_up_to": "SSL"
+  },
+  "v5_Justin_The_Ball_Destroyer_GCO": {
+    "rank": "C3",
+    "division": "Div I",
+    "lost_to": "C3",
+    "lost_by": 2,
+    "beat_up_to": "C2"
+  },
+  "v5_Kira": {
+    "rank": "SSL+",
+    "division": null,
+    "lost_to": null,
+    "lost_by": null,
+    "beat_up_to": "SSL"
+  },
+  "v5_LeBot": {
+    "rank": "GC2",
+    "division": "Div II",
+    "lost_to": "GC2",
+    "lost_by": 1,
+    "beat_up_to": "GC1"
+  },
+  "v5_Megabyte": {
+    "rank": "SSL+",
+    "division": null,
+    "lost_to": null,
+    "lost_by": null,
+    "beat_up_to": "SSL"
+  },
+  "v5_Necto": {
+    "rank": "C1",
+    "division": "Div IV",
+    "lost_to": "C2",
+    "lost_by": 3,
+    "beat_up_to": "C1"
+  },
+  "v5_Nexto": {
+    "rank": "GC1",
+    "division": "Div II",
+    "lost_to": "GC1",
+    "lost_by": 1,
+    "beat_up_to": "C3"
+  },
+  "v5_NoobBlack": {
+    "rank": "S3",
+    "division": "Div IV",
+    "lost_to": "G1",
+    "lost_by": 4,
+    "beat_up_to": "S3"
+  },
+  "v5_PartyCannonV2": {
+    "rank": "G2",
+    "division": "Div I",
+    "lost_to": "G2",
+    "lost_by": 2,
+    "beat_up_to": "G1"
+  },
+  "v5_QuestionMark": {
+    "rank": "GC2",
+    "division": "Div II",
+    "lost_to": "GC2",
+    "lost_by": 1,
+    "beat_up_to": "GC1"
+  },
+  "v5_Rain": {
+    "rank": "SSL",
+    "division": "Div I",
+    "lost_to": "SSL",
+    "lost_by": 2,
+    "beat_up_to": "GC3"
+  },
+  "v5_Ripple": {
+    "rank": "GC2",
+    "division": "Div II",
+    "lost_to": "GC2",
+    "lost_by": 1,
+    "beat_up_to": "GC1"
+  },
+  "v5_SeerV6_32400": {
+    "rank": "GC2",
+    "division": "Div I",
+    "lost_to": "GC3",
+    "lost_by": 7,
+    "beat_up_to": "GC2"
+  },
+  "v5_Swishy": null,
+  "v5_TensorBot": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 4,
+    "beat_up_to": null
+  },
+  "v5_Willo24k": {
+    "rank": "G2",
+    "division": "Div I",
+    "lost_to": "G2",
+    "lost_by": 2,
+    "beat_up_to": "G1"
+  },
+  "v5_WispV2": {
+    "rank": "GC1",
+    "division": "Div IV",
+    "lost_to": "GC2",
+    "lost_by": 3,
+    "beat_up_to": "GC1"
+  },
+  "v4_Aether": {
+    "rank": "S2",
+    "division": "Div I",
+    "lost_to": "S2",
+    "lost_by": 2,
+    "beat_up_to": "S1"
+  },
+  "v4_BitBot": {
+    "rank": "B1",
+    "division": "Div II",
+    "lost_to": "B1",
+    "lost_by": 1,
+    "beat_up_to": null
+  },
+  "v4_blind_and_deaf": null,
+  "v4_Botimus_Prime": {
+    "rank": "G2",
+    "division": "Div I",
+    "lost_to": "G2",
+    "lost_by": 2,
+    "beat_up_to": "G1"
+  },
+  "v4_Bumblebee": null,
+  "v4_Bribblebot": {
+    "rank": "G1",
+    "division": "Div I",
+    "lost_to": "G1",
+    "lost_by": 2,
+    "beat_up_to": "S3"
+  },
+  "v4_BroccoliBot": {
+    "rank": "B3",
+    "division": "Div I",
+    "lost_to": "B3",
+    "lost_by": 2,
+    "beat_up_to": "B2"
+  },
+  "v4_Codename_Cryo": {
+    "rank": "S2",
+    "division": "Div II",
+    "lost_to": "S2",
+    "lost_by": 1,
+    "beat_up_to": "S1"
+  },
+  "v4_DisasterBot": {
+    "rank": "B1",
+    "division": "Div II",
+    "lost_to": "B1",
+    "lost_by": 1,
+    "beat_up_to": null
+  },
+  "v4_NomBot_v1_0": null,
+  "v4_ElkBot": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 2,
+    "beat_up_to": null
+  },
+  "v4_Engine": null,
+  "v4_FillamentBot": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 5,
+    "beat_up_to": null
+  },
+  "v4_FormularBot_1_5": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 2,
+    "beat_up_to": null
+  },
+  "v4_Immortal": {
+    "rank": "D1",
+    "division": "Div II",
+    "lost_to": "D1",
+    "lost_by": 1,
+    "beat_up_to": "P3"
+  },
+  "v4_Isopod": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 5,
+    "beat_up_to": null
+  },
+  "v4_JoeyBot": null,
+  "v4_Aries": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 2,
+    "beat_up_to": null
+  },
+  "v4_Nebulous": {
+    "rank": "S2",
+    "division": "Div I",
+    "lost_to": "S2",
+    "lost_by": 2,
+    "beat_up_to": "S1"
+  },
+  "v4_St_Peter": {
+    "rank": "S2",
+    "division": "Div II",
+    "lost_to": "S2",
+    "lost_by": 1,
+    "beat_up_to": "S1"
+  },
+  "v4_Rapha": {
+    "rank": "S2",
+    "division": "Div I",
+    "lost_to": "S2",
+    "lost_by": 2,
+    "beat_up_to": "S1"
+  },
+  "v4_Wyrm": {
+    "rank": "G1",
+    "division": "Div II",
+    "lost_to": "G1",
+    "lost_by": 1,
+    "beat_up_to": "S3"
+  },
+  "v4_Leaf": {
+    "rank": "B1",
+    "division": "Div II",
+    "lost_to": "B1",
+    "lost_by": 1,
+    "beat_up_to": null
+  },
+  "v4_rashBot": {
+    "rank": "B1",
+    "division": "Div IV",
+    "lost_to": "B2",
+    "lost_by": 4,
+    "beat_up_to": "B1"
+  },
+  "v4_Stick": {
+    "rank": "B1",
+    "division": "Div II",
+    "lost_to": "B1",
+    "lost_by": 1,
+    "beat_up_to": null
+  },
+  "v4_Molten": {
+    "rank": "B1",
+    "division": "Div II",
+    "lost_to": "B1",
+    "lost_by": 1,
+    "beat_up_to": null
+  },
+  "v4_Monkey": null,
+  "v4_Nexto_EZ": {
+    "rank": "C2",
+    "division": "Div II",
+    "lost_to": "C2",
+    "lost_by": 1,
+    "beat_up_to": "C1"
+  },
+  "v4_Noob_Blue": {
+    "rank": "B1",
+    "division": "Div II",
+    "lost_to": "B1",
+    "lost_by": 1,
+    "beat_up_to": null
+  },
+  "v4_Omus": null,
+  "v4_Oneborg": {
+    "rank": "S3",
+    "division": "Div IV",
+    "lost_to": "G1",
+    "lost_by": 3,
+    "beat_up_to": "S3"
+  },
+  "v4_PenguinBot": {
+    "rank": "B1",
+    "division": "Div II",
+    "lost_to": "B1",
+    "lost_by": 1,
+    "beat_up_to": null
+  },
+  "v4_Puffy": null,
+  "v4_RocketNoodles": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 7,
+    "beat_up_to": null
+  },
+  "v4_Seer_v0": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 7,
+    "beat_up_to": null
+  },
+  "v4_Self_driving_car": null,
+  "v4_SkyBot": {
+    "rank": "B1",
+    "division": "Div II",
+    "lost_to": "B1",
+    "lost_by": 1,
+    "beat_up_to": null
+  },
+  "v4_Snek": null,
+  "v4_Sniper": null,
+  "v4_Snowbot": null,
+  "v4_SSL_of_GS": null,
+  "v4_Lanfear": null,
+  "v4_Vector": null,
+  "v4_VirxEB": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 7,
+    "beat_up_to": null
+  },
+  "v4_ABot": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 2,
+    "beat_up_to": null
+  },
+  "v4_Zoomelette": {
+    "rank": "B1",
+    "division": "Div I",
+    "lost_to": "B1",
+    "lost_by": 5,
+    "beat_up_to": null
+  }
+}

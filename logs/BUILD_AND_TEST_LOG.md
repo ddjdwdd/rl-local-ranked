@@ -161,3 +161,30 @@ anked modeotpack	orch-archive`.
 - pytest: 82 passed (24 in meta_agent/tests/test_chat_brain.py: weights 100k rolls within 1 %, QC IDs exist in game table, event detection goals/own goals/saves/demos/kickoff goal/replay, tilt FF threshold 90 s + 2-goal deficit + vote once, no FF in 1v1, cooldown/timing, human_chat.jsonl parsing + tail from end + partial line, 3 unique reactions per pair, no back-to-back repeat, tick < 0.1 ms, tier2 off).
 - C++: mmr_test "all passed", bridge_test "ok" (binaries from 12:44/13:04, sources unchanged).
 - Live 1v1 (Urban Central, GaleSage07 A16, forced full_toxic_text): "lucky"/"?" on human goal, "i know" on human Nice one!/Great pass!, "ez"/"cry about it" on human gg; plugin bot_chat ok=1 for every line. rlbotserver.log showed `IndexError packet.balls[0]` in mux (fixed: idle on ball-less packets).
+
+## 2026-12-07 19:50-20:40 — v4 bridge, v4 bot pack, ladder bench
+- EvilRLBot (MIT) cloned; v4->v5 bridge verified live (example v4 agent vs Kilobyte, 118 packets/s). RLBotPack cloned (286 MB).
+- Python 3.11.9 (nuget package + signed python.org tcltk.msi extract) on D:; v4 venv: rlbot 1.68, torch 2.0.1+cpu, numpy 1.26.4, scipy, numba 0.60, rlgym-compat 1.0.2, stable_baselines3 2.1.0, VirxERLU-CLib 2.x, gym 0.26.2, pygame (1.6 GB).
+- gen_v4_bots.py: 47 v4 Python bots wrapped (import check); skipped: C#/Java/Kotlin/Scratch, duplicates of v5 bots, CheeseBot (turtle), Invisibot (missing files), Levi (RLUtilities).
+- Speed probe: 1x game_s/real_s 1.00, 120 packets/s; 4x 4.00, 240 packets/s, 2 ticks/packet.
+- Old-format test: Noob Black beat Kilobyte B1 3-1 (first to 3). 4x test: 3-2. Both archived in logs/bench/archive/.
+- pytest 92 passed (9 new: ladder rules, cleanup matcher, v4 run command). Bugs fixed: TOML backslash paths, "\v"/"\b" escapes, cleanup killing shells.
+- 20:20 BUG: bench cleanup killed RLBotServer's conhost.exe -> every later bot exited 0xC0000142 at launch (match stuck on Choose Team, "Ready: 0 / 2"). Fixed (conhost excluded + test), server restarted with cold_start.start_server_detached(); 20:25:34 "Agents ready: 2 / 2". pytest 18/18 ladder tests.
+- Ladder result (Haiku watcher): Noob Black -> S2 Div II (B1 3-2 and B2 6-2 at 4x; S1 9-8 and S2 5-6 at 2x, speed_measured 2.0, 1 tick/packet, no errors).
+- BUG (EvilRLBot bridge): v4 BallPrediction = 360 slots @60 Hz, v5 = 720 slices @120 Hz (measured live); the bridge copied the first 360 -> v4 bots saw the ball only half as far ahead. Patched build/ + ports/windows/overrides (every 2nd slice, raw 13-float memmove): slices[60]-slices[0] 0.5 s -> 1.0 s, cost ~2.3 -> ~0.3 ms/tick.
+- Kamael response before fix: median p50 ~6 ms (2x budget 4.17 ms). Harness now records bridge_p50_ms per v4 match; > 85 % of the tick time at 2x -> result "slow" (not counted), bot replayed at 1x (logs/bench/slow_bots.json). v5 bots' response time is not measured. pytest 106.
+- Ladder result (Haiku watcher): Kamael (v4) -> G2 Div IV (B1 7-0 and S2 8-3 pre-fix; G2 4-0 win, P1 3-6 loss, backtrack G3 2-6 loss). bridge p50 1.67-1.75 ms, speed 2.0, no errors. First live backtrack worked.
+- 20:55 DATA PROBLEM: from ~20:41 RL sent only 120 packets/s while at 2x (2 game ticks per packet; before: 240/s, 1 tick). Cause unknown. Harness now: first 240 active packets > 1.2 ticks/packet -> match continues at 1x; any counted match must be <= 1.2. Kamael's P1 3-6 and G3 2-6 losses (2.0 ticks/packet) archived (logs/bench/archive/losses_with_missed_ticks.jsonl) and replayed; its G2 Div IV was provisional. pytest 107.
+
+## 2026-12-07 21:00 — headless RocketSim runner
+- pip rocketsim 2.2.1 (0.4 MB, PyPI) into project .venv; soccar collision meshes (16) copied from botpack/Fury to D:/ranked mode/rocketsim_meshes.
+- scripts/sim_match.py: lockstep fake RLBotServer (real FieldInfo/MatchConfig captured from the live game, config/sim/). Checks: Rotator vs RL rotation matrix error 0.0; goal callback team = scoring team; get_ball_prediction[0] = current state; pads order (y,x) as real.
+- Tests: Kilobyte SSL vs B1 7-0 mercy (93 s game in 3.2 s); Noob Black vs KB S1 5-0 in 60 s (Noob Black answers in 4.6 ms/tick); Kamael (v4 bridge) vs KB G2 0-1, no errors/timeouts.
+- scripts/sim_ladder.py: parallel ladder, results logs/bench/sim/. Live bench stopped (user: "lets just rocketsim this").
+- 21:14 SECURITY: Defender detected Trojan:Win32/Pomal!rfn in botpack/PhoenixCS/x86_64-windows/Phoenix.exe (launched by sim_probe; it connected and ran for up to ~19 s) and quarantined it at 21:14:33. Defender reports DidThreatExecute=False, which our bot log contradicts. All bots stopped. No new autoruns / scheduled tasks / AppData+ProgramData binaries since 21:14. PhoenixCS removed from config/bench_bots.json. Whether it is a false positive: UNVERIFIED.
+- 21:34 headless ladder started (63 bots, 6 parallel, unelevated). Not working in the sim: v5_Swishy, v4 NomBot/Engine/Monkey/Omus/Vector (disconnect), v4 Snek/Sniper/Snowbot/SSL_of_GS (stop answering). First 6 ranks by 21:37: ChronosV2/Kira/Fury SSL+, Rain GC3 Div II, Dice GC3 Div IV, Ducky GC1 Div IV.
+- 22:07 real-game spot check (1x, 1 tick/packet): TensorBot vs KB B1 lost 2-3 (sim 0-6); Nexto vs KB GC1 won 7-6 (sim lost 8-9). RLBotServer launcher fixed to D:/ranked mode/RLBot5_data/bin (AppData link exists only inside the Claude app).
+- 22:16 real spot check: Noob Black vs KB S2 won 6-4 at 1x (sim 8-4). The 2x live loss (5-6) was the outlier. Sim rank Noob Black = S3 Div I. 47 bots ranked headless.
+- 22:33 SSL+ round robin (sim, best of 3, 30 matches): 1 GalactusV2 (4-0 series), 2 ChronosV2 (3-1), 3 Kira (2-2), 4 Megabyte (1-3), 5 Fury (0-4). logs/bench/sim/round_robin.txt
+- 23:19 top-group round robin done (10 entries, 135 matches): Galactus 9-0, Chronos 8-1, Dice 6-3, Kira 6-3, Rain 5-4, Megabyte 4-5, Kilobyte SSL 3-6, Ripple 1.1 2-7, Fury 2-7, ? 0-9. Ripple 1.0 = GC1 Div II. docs/BOT_HIERARCHY.md (scripts/make_hierarchy.py).
+- 23:4x headless ladder COMPLETE (best of 3 pass). docs/BOT_HIERARCHY.md regenerated: 10 top group + 48 ladder-ranked, 17 broken / not running in the sim.

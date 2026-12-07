@@ -1,0 +1,76 @@
+OK   Aether
+OK   BitBot
+OK   blind and deaf
+OK   Botimus Prime
+OK   Bumblebee
+OK   Bribblebot
+OK   BroccoliBot
+OK   Codename Cryo
+OK   DisasterBot
+OK   NomBot_v1.0
+OK   ElkBot
+OK   Engine
+OK   FillamentBot
+OK   FormularBot 1.5
+OK   Immortal
+OK   Isopod
+OK   JoeyBot
+OK   Aries
+OK   Kamael
+OK   Nebulous
+OK   St. Peter
+OK   Rapha
+OK   Wyrm
+OK   Leaf
+OK   rashBot
+OK   Stick
+OK   Molten
+OK   Monkey
+OK   Nexto-EZ
+OK   Noob Blue
+OK   Omus
+OK   Oneborg
+OK   PenguinBot
+OK   Puffy
+OK   RocketNoodles
+OK   Seer v0
+OK   Self-driving car
+OK   SkyBot
+OK   Snek
+OK   Sniper
+OK   Snowbot
+OK   SSL of GS
+OK   Lanfear
+OK   Vector
+OK   VirxEB
+OK   ABot
+OK   Zoomelette
+SKIP Atlas: language c#
+SKIP Beast from the East: duplicate / not a player
+SKIP CheeseBot: import failed: ModuleNotFoundError: No module named 'turtle'
+SKIP Cheesus: language c#
+SKIP Cheezer: language c#
+SKIP Element: duplicate / not a player
+SKIP Invisibot: import failed: FileNotFoundError: Could not find file D:\ranked mode\vendor\RLBotPack\RLBotPack\Invisibot\Necto\Nexto\bot.py!
+SKIP king.: language c#
+SKIP Levi: import failed: ModuleNotFoundError: No module named 'RLUtilities'
+SKIP Mirror Bot: duplicate / not a player
+SKIP Necto: duplicate / not a player
+SKIP Nexto: duplicate / not a player
+SKIP Nexto (Toxic!): duplicate / not a player
+SKIP Noob Black: duplicate / not a player
+SKIP Om Nom: language scratch
+SKIP PacificScienceScratcher: language scratch
+SKIP Phoenix CS: language c#
+SKIP Raisin Bran: language c#
+SKIP RedBot: language c#
+SKIP AdversityBot: language kotlin
+SKIP Air Bud: language kotlin
+SKIP ReliefBot: language kotlin
+SKIP Rocket Slayer: language java
+SKIP Slime: language scratch
+SKIP Tabaxi: language scratch
+SKIP Tankar: language c#
+SKIP TensorBot: duplicate / not a player
+SKIP Typeracer: language kotlin
+SKIP Wildfire: language java

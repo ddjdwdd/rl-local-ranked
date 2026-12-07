@@ -1,0 +1,2 @@
+{"ticks_per_packet": 1.99, "touches": 85, "bot": "v4_Kamael", "level": 10, "tier": "P1", "bot_team": 1, "score": [6, 3], "mercy": false, "speed_measured": 2.0, "secs": 237, "map": "NeoTokyo_Standard_P", "ts": 1796673050, "speed_set": 2.0, "bridge_p50_ms": 1.67, "margin": -3, "result": "loss"}
+{"ticks_per_packet": 1.99, "touches": 78, "bot": "v4_Kamael", "level": 9, "tier": "G3", "bot_team": 0, "score": [2, 6], "mercy": false, "speed_measured": 2.0, "secs": 227, "map": "Underwater_P", "ts": 1796673277, "speed_set": 2.0, "bridge_p50_ms": 1.75, "margin": -4, "result": "loss"}

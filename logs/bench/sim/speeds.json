@@ -1,0 +1,420 @@
+{
+ "v4_Kamael": {
+  "ok": true,
+  "ms": 4.439,
+  "touches": 6,
+  "timeouts": 0
+ },
+ "v5_Beast": {
+  "ok": true,
+  "ms": 1.062,
+  "touches": 73,
+  "timeouts": 0
+ },
+ "v5_Bowie_Knife_99": {
+  "ok": true,
+  "ms": 0.395,
+  "touches": 0,
+  "timeouts": 0
+ },
+ "v5_CaYaHeatSeekerBot": {
+  "ok": true,
+  "ms": 0.115,
+  "touches": 0,
+  "timeouts": 0
+ },
+ "v5_ChadGPT": {
+  "ok": true,
+  "ms": 4.499,
+  "touches": 0,
+  "timeouts": 0
+ },
+ "v5_ChronosV2": {
+  "ok": true,
+  "ms": 0.131,
+  "touches": 6,
+  "timeouts": 0
+ },
+ "v5_Dice": {
+  "ok": true,
+  "ms": 0.14,
+  "touches": 14,
+  "timeouts": 0
+ },
+ "v5_Ducky": {
+  "ok": true,
+  "ms": 0.09,
+  "touches": 8,
+  "timeouts": 0
+ },
+ "v5_Element": {
+  "ok": true,
+  "ms": 0.303,
+  "touches": 8,
+  "timeouts": 0
+ },
+ "v5_Fury": {
+  "ok": true,
+  "ms": 0.164,
+  "touches": 10,
+  "timeouts": 0
+ },
+ "v5_GalactusV2": {
+  "ok": true,
+  "ms": 0.237,
+  "touches": 21,
+  "timeouts": 0
+ },
+ "v5_Justin_The_Ball_Destroyer_GCO": {
+  "ok": true,
+  "ms": 0.529,
+  "touches": 8,
+  "timeouts": 0
+ },
+ "v5_Kira": {
+  "ok": true,
+  "ms": 0.207,
+  "touches": 8,
+  "timeouts": 0
+ },
+ "v5_LeBot": {
+  "ok": true,
+  "ms": 0.996,
+  "touches": 31,
+  "timeouts": 0
+ },
+ "v5_Megabyte": {
+  "ok": true,
+  "ms": 0.207,
+  "touches": 10,
+  "timeouts": 0
+ },
+ "v5_Necto": {
+  "ok": true,
+  "ms": 0.432,
+  "touches": 6,
+  "timeouts": 0
+ },
+ "v5_Nexto": {
+  "ok": true,
+  "ms": 0.514,
+  "touches": 4,
+  "timeouts": 0
+ },
+ "v5_NoobBlack": {
+  "ok": true,
+  "ms": 5.147,
+  "touches": 4,
+  "timeouts": 0
+ },
+ "v5_PartyCannonV2": {
+  "ok": true,
+  "ms": 0.759,
+  "touches": 6,
+  "timeouts": 1
+ },
+ "v5_QuestionMark": {
+  "ok": true,
+  "ms": 0.481,
+  "touches": 8,
+  "timeouts": 0
+ },
+ "v5_Rain": {
+  "ok": true,
+  "ms": 0.143,
+  "touches": 10,
+  "timeouts": 0
+ },
+ "v5_Ripple": {
+  "ok": true,
+  "ms": 0.518,
+  "touches": 8,
+  "timeouts": 0
+ },
+ "v5_SeerV6_32400": {
+  "ok": true,
+  "ms": 1.117,
+  "touches": 4,
+  "timeouts": 0
+ },
+ "v5_TensorBot": {
+  "ok": true,
+  "ms": 1.185,
+  "touches": 47,
+  "timeouts": 0
+ },
+ "v5_Willo24k": {
+  "ok": true,
+  "ms": 1.054,
+  "touches": 5,
+  "timeouts": 0
+ },
+ "v5_WispV2": {
+  "ok": true,
+  "ms": 1.373,
+  "touches": 238,
+  "timeouts": 0
+ },
+ "v4_Aether": {
+  "ok": true,
+  "ms": 5.467,
+  "touches": 2,
+  "timeouts": 0
+ },
+ "v4_BitBot": {
+  "ok": true,
+  "ms": 4.315,
+  "touches": 6,
+  "timeouts": 0
+ },
+ "v4_blind_and_deaf": {
+  "ok": true,
+  "ms": 1.799,
+  "touches": 0,
+  "timeouts": 0
+ },
+ "v4_Botimus_Prime": {
+  "ok": true,
+  "ms": 1.405,
+  "touches": 5,
+  "timeouts": 0
+ },
+ "v4_Bumblebee": {
+  "ok": true,
+  "ms": 0.907,
+  "touches": 0,
+  "timeouts": 0
+ },
+ "v4_Bribblebot": {
+  "ok": true,
+  "ms": 1.042,
+  "touches": 4,
+  "timeouts": 0
+ },
+ "v4_BroccoliBot": {
+  "ok": true,
+  "ms": 1.337,
+  "touches": 95,
+  "timeouts": 0
+ },
+ "v4_Codename_Cryo": {
+  "ok": true,
+  "ms": 1.199,
+  "touches": 4,
+  "timeouts": 0
+ },
+ "v4_DisasterBot": {
+  "ok": true,
+  "ms": 2.132,
+  "touches": 31,
+  "timeouts": 0
+ },
+ "v4_ElkBot": {
+  "ok": true,
+  "ms": 3.527,
+  "touches": 30,
+  "timeouts": 0
+ },
+ "v4_FillamentBot": {
+  "ok": true,
+  "ms": 1.788,
+  "touches": 6,
+  "timeouts": 0
+ },
+ "v4_FormularBot_1_5": {
+  "ok": true,
+  "ms": 3.18,
+  "touches": 8,
+  "timeouts": 0
+ },
+ "v4_Immortal": {
+  "ok": true,
+  "ms": 1.081,
+  "touches": 9,
+  "timeouts": 0
+ },
+ "v4_Isopod": {
+  "ok": true,
+  "ms": 1.521,
+  "touches": 10,
+  "timeouts": 0
+ },
+ "v4_JoeyBot": {
+  "ok": true,
+  "ms": 0.744,
+  "touches": 0,
+  "timeouts": 0
+ },
+ "v4_Aries": {
+  "ok": true,
+  "ms": 4.236,
+  "touches": 8,
+  "timeouts": 0
+ },
+ "v4_Nebulous": {
+  "ok": true,
+  "ms": 3.138,
+  "touches": 4,
+  "timeouts": 0
+ },
+ "v4_St_Peter": {
+  "ok": true,
+  "ms": 3.421,
+  "touches": 15,
+  "timeouts": 0
+ },
+ "v4_Rapha": {
+  "ok": true,
+  "ms": 3.144,
+  "touches": 6,
+  "timeouts": 0
+ },
+ "v4_Wyrm": {
+  "ok": true,
+  "ms": 2.97,
+  "touches": 16,
+  "timeouts": 0
+ },
+ "v4_Leaf": {
+  "ok": true,
+  "ms": 1.44,
+  "touches": 35,
+  "timeouts": 0
+ },
+ "v4_rashBot": {
+  "ok": true,
+  "ms": 1.363,
+  "touches": 13,
+  "timeouts": 0
+ },
+ "v4_Stick": {
+  "ok": true,
+  "ms": 2.322,
+  "touches": 12,
+  "timeouts": 0
+ },
+ "v4_Molten": {
+  "ok": true,
+  "ms": 2.175,
+  "touches": 77,
+  "timeouts": 0
+ },
+ "v4_Nexto_EZ": {
+  "ok": true,
+  "ms": 1.079,
+  "touches": 7,
+  "timeouts": 0
+ },
+ "v4_Noob_Blue": {
+  "ok": true,
+  "ms": 3.526,
+  "touches": 24,
+  "timeouts": 0
+ },
+ "v4_Oneborg": {
+  "ok": true,
+  "ms": 2.506,
+  "touches": 6,
+  "timeouts": 0
+ },
+ "v4_PenguinBot": {
+  "ok": true,
+  "ms": 2.608,
+  "touches": 6,
+  "timeouts": 0
+ },
+ "v4_Puffy": {
+  "ok": true,
+  "ms": 0.757,
+  "touches": 0,
+  "timeouts": 0
+ },
+ "v4_RocketNoodles": {
+  "ok": true,
+  "ms": 0.715,
+  "touches": 0,
+  "timeouts": 0
+ },
+ "v4_Seer_v0": {
+  "ok": true,
+  "ms": 2.681,
+  "touches": 0,
+  "timeouts": 0
+ },
+ "v4_Self_driving_car": {
+  "ok": true,
+  "ms": 0.761,
+  "touches": 0,
+  "timeouts": 0
+ },
+ "v4_SkyBot": {
+  "ok": true,
+  "ms": 2.113,
+  "touches": 4,
+  "timeouts": 0
+ },
+ "v4_Lanfear": {
+  "ok": true,
+  "ms": 0.675,
+  "touches": 0,
+  "timeouts": 0
+ },
+ "v4_VirxEB": {
+  "ok": true,
+  "ms": 1.476,
+  "touches": 6,
+  "timeouts": 0
+ },
+ "v4_ABot": {
+  "ok": true,
+  "ms": 1.38,
+  "touches": 14,
+  "timeouts": 0
+ },
+ "v4_Zoomelette": {
+  "ok": true,
+  "ms": 0.798,
+  "touches": 4,
+  "timeouts": 0
+ },
+ "v5_Swishy": {
+  "ok": false,
+  "error": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
+ },
+ "v4_NomBot_v1_0": {
+  "ok": false,
+  "error": "ConnectionError: bot NomBot_v1.0 disconnected"
+ },
+ "v4_Engine": {
+  "ok": false,
+  "error": "ConnectionError: bot Engine disconnected"
+ },
+ "v4_Monkey": {
+  "ok": false,
+  "error": "ConnectionError: bot Monkey disconnected"
+ },
+ "v4_Omus": {
+  "ok": false,
+  "error": "ConnectionError: bot Omus disconnected"
+ },
+ "v4_Snek": {
+  "ok": false,
+  "error": "TimeoutError: bot Snek stopped answering (15 ticks in a row)"
+ },
+ "v4_Sniper": {
+  "ok": false,
+  "error": "TimeoutError: bot Sniper stopped answering (15 ticks in a row)"
+ },
+ "v4_Snowbot": {
+  "ok": false,
+  "error": "TimeoutError: bot Snowbot stopped answering (15 ticks in a row)"
+ },
+ "v4_SSL_of_GS": {
+  "ok": false,
+  "error": "TimeoutError: bot SSL of GS stopped answering (15 ticks in a row)"
+ },
+ "v4_Vector": {
+  "ok": false,
+  "error": "ConnectionError: bot Vector disconnected"
+ }
+}

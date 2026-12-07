@@ -1,0 +1,452 @@
+{
+ "_doc": "bots ranked by scripts/bench_ladder.py",
+ "bots": [
+  {
+   "id": "v4_Kamael",
+   "name": "Kamael",
+   "toml": "D:/ranked mode/v4bots/v4_Kamael/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v5_Beast",
+   "name": "Beast from the East",
+   "toml": "D:/ranked mode/botpack/Beast/beast.bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Bowie_Knife_99",
+   "name": "Bowie Knife 99",
+   "toml": "D:/ranked mode/botpack/Bowie Knife 99/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_CaYaHeatSeekerBot",
+   "name": "CaYaHeatSeekerBot",
+   "toml": "D:/ranked mode/botpack/CaYaHeatSeekerBot/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_ChadGPT",
+   "name": "ChadGPT 3v3",
+   "toml": "D:/ranked mode/botpack/ChadGPT/ChadGPT.bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_ChronosV2",
+   "name": "ChronosV2.1",
+   "toml": "D:/ranked mode/botpack/ChronosV2/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Dice",
+   "name": "Dice",
+   "toml": "D:/ranked mode/botpack/Dice/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Ducky",
+   "name": "Ducky",
+   "toml": "D:/ranked mode/botpack/Ducky/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Element",
+   "name": "Element",
+   "toml": "D:/ranked mode/botpack/Element/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Fury",
+   "name": "Fury",
+   "toml": "D:/ranked mode/botpack/Fury/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_GalactusV2",
+   "name": "GalactusV2",
+   "toml": "D:/ranked mode/botpack/GalactusV2/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Justin_The_Ball_Destroyer_GCO",
+   "name": "Justin The Ball Destroyer GCO",
+   "toml": "D:/ranked mode/botpack/Justin The Ball Destroyer GCO/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Kira",
+   "name": "Kira",
+   "toml": "D:/ranked mode/botpack/Kira/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_LeBot",
+   "name": "LeBot+",
+   "toml": "D:/ranked mode/botpack/LeBot/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Megabyte",
+   "name": "Megabyte",
+   "toml": "D:/ranked mode/botpack/Megabyte/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Necto",
+   "name": "Necto",
+   "toml": "D:/ranked mode/botpack/Necto/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Nexto",
+   "name": "Nexto",
+   "toml": "D:/ranked mode/botpack/Nexto/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_NoobBlack",
+   "name": "Noob Black",
+   "toml": "D:/ranked mode/botpack/NoobBlack/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_PartyCannonV2",
+   "name": "PARTY CANNON V@",
+   "toml": "D:/ranked mode/botpack/PartyCannonV2/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_QuestionMark",
+   "name": "?",
+   "toml": "D:/ranked mode/botpack/QuestionMark/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Rain",
+   "name": "Rain",
+   "toml": "D:/ranked mode/botpack/Rain/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Ripple",
+   "name": "Ripple v1.1",
+   "toml": "D:/ranked mode/botpack/Ripple/ripple-v1.1.bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_SeerV6_32400",
+   "name": "SeerV6 32400",
+   "toml": "D:/ranked mode/botpack/SeerV6 32400/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Swishy",
+   "name": "Swishy",
+   "toml": "D:/ranked mode/botpack/Swishy/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_TensorBot",
+   "name": "TensorBot",
+   "toml": "D:/ranked mode/botpack/TensorBot/bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_Willo24k",
+   "name": "Willo 24k",
+   "toml": "D:/ranked mode/botpack/Willo24k/willo.bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v5_WispV2",
+   "name": "Wisp v2-75B",
+   "toml": "D:/ranked mode/botpack/WispV2/wisp.bot.toml",
+   "source": "v5 botpack"
+  },
+  {
+   "id": "v4_Aether",
+   "name": "Aether",
+   "toml": "D:/ranked mode/v4bots/v4_Aether/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_BitBot",
+   "name": "BitBot",
+   "toml": "D:/ranked mode/v4bots/v4_BitBot/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_blind_and_deaf",
+   "name": "blind and deaf",
+   "toml": "D:/ranked mode/v4bots/v4_blind_and_deaf/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Botimus_Prime",
+   "name": "Botimus Prime",
+   "toml": "D:/ranked mode/v4bots/v4_Botimus_Prime/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Bumblebee",
+   "name": "Bumblebee",
+   "toml": "D:/ranked mode/v4bots/v4_Bumblebee/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Bribblebot",
+   "name": "Bribblebot",
+   "toml": "D:/ranked mode/v4bots/v4_Bribblebot/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_BroccoliBot",
+   "name": "BroccoliBot",
+   "toml": "D:/ranked mode/v4bots/v4_BroccoliBot/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Codename_Cryo",
+   "name": "Codename Cryo",
+   "toml": "D:/ranked mode/v4bots/v4_Codename_Cryo/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_DisasterBot",
+   "name": "DisasterBot",
+   "toml": "D:/ranked mode/v4bots/v4_DisasterBot/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_NomBot_v1_0",
+   "name": "NomBot_v1.0",
+   "toml": "D:/ranked mode/v4bots/v4_NomBot_v1_0/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_ElkBot",
+   "name": "ElkBot",
+   "toml": "D:/ranked mode/v4bots/v4_ElkBot/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Engine",
+   "name": "Engine",
+   "toml": "D:/ranked mode/v4bots/v4_Engine/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_FillamentBot",
+   "name": "FillamentBot",
+   "toml": "D:/ranked mode/v4bots/v4_FillamentBot/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_FormularBot_1_5",
+   "name": "FormularBot 1.5",
+   "toml": "D:/ranked mode/v4bots/v4_FormularBot_1_5/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Immortal",
+   "name": "Immortal",
+   "toml": "D:/ranked mode/v4bots/v4_Immortal/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Isopod",
+   "name": "Isopod",
+   "toml": "D:/ranked mode/v4bots/v4_Isopod/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_JoeyBot",
+   "name": "JoeyBot",
+   "toml": "D:/ranked mode/v4bots/v4_JoeyBot/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Aries",
+   "name": "Aries",
+   "toml": "D:/ranked mode/v4bots/v4_Aries/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Nebulous",
+   "name": "Nebulous",
+   "toml": "D:/ranked mode/v4bots/v4_Nebulous/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_St_Peter",
+   "name": "St. Peter",
+   "toml": "D:/ranked mode/v4bots/v4_St_Peter/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Rapha",
+   "name": "Rapha",
+   "toml": "D:/ranked mode/v4bots/v4_Rapha/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Wyrm",
+   "name": "Wyrm",
+   "toml": "D:/ranked mode/v4bots/v4_Wyrm/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Leaf",
+   "name": "Leaf",
+   "toml": "D:/ranked mode/v4bots/v4_Leaf/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_rashBot",
+   "name": "rashBot",
+   "toml": "D:/ranked mode/v4bots/v4_rashBot/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Stick",
+   "name": "Stick",
+   "toml": "D:/ranked mode/v4bots/v4_Stick/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Molten",
+   "name": "Molten",
+   "toml": "D:/ranked mode/v4bots/v4_Molten/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Monkey",
+   "name": "Monkey",
+   "toml": "D:/ranked mode/v4bots/v4_Monkey/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Nexto_EZ",
+   "name": "Nexto-EZ",
+   "toml": "D:/ranked mode/v4bots/v4_Nexto_EZ/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Noob_Blue",
+   "name": "Noob Blue",
+   "toml": "D:/ranked mode/v4bots/v4_Noob_Blue/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Omus",
+   "name": "Omus",
+   "toml": "D:/ranked mode/v4bots/v4_Omus/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Oneborg",
+   "name": "Oneborg",
+   "toml": "D:/ranked mode/v4bots/v4_Oneborg/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_PenguinBot",
+   "name": "PenguinBot",
+   "toml": "D:/ranked mode/v4bots/v4_PenguinBot/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Puffy",
+   "name": "Puffy",
+   "toml": "D:/ranked mode/v4bots/v4_Puffy/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_RocketNoodles",
+   "name": "RocketNoodles",
+   "toml": "D:/ranked mode/v4bots/v4_RocketNoodles/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Seer_v0",
+   "name": "Seer v0",
+   "toml": "D:/ranked mode/v4bots/v4_Seer_v0/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Self_driving_car",
+   "name": "Self-driving car",
+   "toml": "D:/ranked mode/v4bots/v4_Self_driving_car/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_SkyBot",
+   "name": "SkyBot",
+   "toml": "D:/ranked mode/v4bots/v4_SkyBot/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Snek",
+   "name": "Snek",
+   "toml": "D:/ranked mode/v4bots/v4_Snek/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Sniper",
+   "name": "Sniper",
+   "toml": "D:/ranked mode/v4bots/v4_Sniper/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Snowbot",
+   "name": "Snowbot",
+   "toml": "D:/ranked mode/v4bots/v4_Snowbot/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_SSL_of_GS",
+   "name": "SSL of GS",
+   "toml": "D:/ranked mode/v4bots/v4_SSL_of_GS/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Lanfear",
+   "name": "Lanfear",
+   "toml": "D:/ranked mode/v4bots/v4_Lanfear/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Vector",
+   "name": "Vector",
+   "toml": "D:/ranked mode/v4bots/v4_Vector/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_VirxEB",
+   "name": "VirxEB",
+   "toml": "D:/ranked mode/v4bots/v4_VirxEB/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_ABot",
+   "name": "ABot",
+   "toml": "D:/ranked mode/v4bots/v4_ABot/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v4_Zoomelette",
+   "name": "Zoomelette",
+   "toml": "D:/ranked mode/v4bots/v4_Zoomelette/bot.toml",
+   "source": "v4 RLBotPack"
+  },
+  {
+   "id": "v5_Ripple_1_0",
+   "name": "Ripple v1.0",
+   "toml": "D:/ranked mode/botpack/Ripple/ripple-v1.0.bot.toml",
+   "source": "v5 botpack"
+  }
+ ],
+ "excluded": {
+  "v5_PhoenixCS": "Windows Defender quarantined Phoenix.exe 2026-12-07 21:14 (Trojan:Win32/Pomal!rfn)"
+ }
+}

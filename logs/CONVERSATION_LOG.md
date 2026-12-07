@@ -143,3 +143,29 @@ User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5
 - User: "it should have 4 unique reactions to each interaction ... or lets make it three" -> RESPONSES rewritten: every event x personality has exactly 3 unique reactions, never the same twice in a row.
 - User asked how many personalities: 6 (weights per spec).
 - User: "ok lets continue" -> removed test flag, docs, logs, commit 5C, Gemini handoff.
+
+## 2026-12-07 19:45-20:40 — Phase 6 bench
+- User: use a v4->v5 bridge (EvilRLBot), download all v4 bots, "install all dependencies to d"; ladder from lowest Kilobyte upward until a loss; mercy rule (+2 levels skip on 7+ win), margin-based divisions; speed 4x -> off ("noob black struggled") -> 2x.
+- Open questions for the user: division for a 1 vs 2 goal loss (Claude used Div II / Div I); rank for a loss by 5+.
+- 20:21 user: "let noob black play against silver 1"; then final jump rules: win 1-2 +1, 3-4 +2, 5-6 +3, 7 (mercy) +4; loss by 5+ = Div II of the last beaten tier. Implemented + tested.
+- 20:23 user: "no match happening" (screenshot: Choose Team, no cars) -> conhost cleanup bug, fixed; Noob Black vs Kilobyte S1 live at 20:25.
+- 20:27 user: "loss by 6 div 1" -> implemented (applies to 6+).
+- 20:28 user: "let a haiku subagent report maybe" -> Haiku watcher; reported Noob Black = S2 Div II. Run continues with the other bots.
+- 20:40 user: "mercy rule is too extreme" -> chose "backtrack", apply after the current match. Implemented (plan_level), restart queued with data/bench_stop.flag.
+- 20:42 user: "check the percentages on the bots once in a while, kamael is extremely low" -> found slow bridge + wrong prediction; fixed. User: wins with the broken prediction still count -> Kamael's B1 7-0 and S2 8-3 kept, resumes vs G2.
+- 20:46 Kamael after fix: median p50 1.71 ms (was ~6), p95 5.34 ms. User: "its at 100" (on-screen percentage; asked for Kilobyte's) -> keep 2x, run continues.
+- 20:50 user: "let haiku report kamael's rank" -> Kamael = G2 Div IV. Run continues.
+- 20:55 user: "aight next bit" -> next bot (Beast). Found missed-tick matches; added the rate guard; Haiku watcher on Kamael redo + Beast.
+- 21:00 user: "as interesting as its to watch lets just rocketsim this" -> built headless lockstep runner; live run stopped.
+- 21:15 user sent a Windows Security screenshot (Trojan:Win32/Pomal!rfn) and asked "can i run some games now with proper th" -> stopped all bot processes, identified Phoenix.exe, checked persistence, started Defender scans.
+- 21:19 user (after being told the risk) confirmed: wants D:\ranked mode excluded from Defender. Claude's shell is not administrator -> user adds it themselves; no setting changed by Claude. Folder scan still running, no further detections so far.
+- 21:24 user ran Claude as admin; Defender exclusion D:\ranked mode added (folder + quick scans had finished clean). Bots NOT started from the elevated session; user to start scripts\sim_run_all.bat (non-admin) or restart Claude normally. Phoenix still quarantined/excluded from the bench.
+- 21:28 user: "ok just run the sim" -> started scripts/sim_run_all_background.bat via explorer.exe (processes verified NOT elevated). Output logs/bench/sim/run.log; stop with data/bench_stop.flag.
+- 22:08 user: "run another one parallel as im lowkey bored" -> real Noob Black vs S2 (1x): win 6-4.
+- 22:18 user: "noob black does precise speedflips which is why its rng"; approved best-of-3 for the deciding match. Implemented, run restarting after current matches.
+- 22:30 user (C2): beats Wisp v2 easily although ladder = GC1 Div IV; loses clearly to Kilobyte C3. Recorded in config/human_checks.json; bot-vs-bot ranks are not human ranks.
+- 22:32 user: "switch me in rn against wisp" -> scripts/play_vs.py (human vs Wisp, unranked); sim processes set to Idle priority.
+- 22:41 user revised Wisp: "so inconsistent in rl, id put it at c2-3".
+- 22:5x user: Ripple can skip to GC; Ripple 1.1 (and "?") should beat Kilobyte; SSL bots were not benched against Kilobyte in the hierarchy. Added Ripple 1.0 (C3 assumed, starts GC1) and a hierarchy incl. Kilobyte SSL, Ripple 1.1, "?" (54 new sim matches).
+- 23:xx user: RocketHost bot "Titan" beat GalactusV2 by mercy -> recorded in config/human_checks.json (above Galactus, user-reported).
+- user: "Yes, write it" -> commit + docs/GEMINI_HANDOFF_6_BENCH.md. pytest 109, mmr_test, bridge_test pass; secrets scan clean.

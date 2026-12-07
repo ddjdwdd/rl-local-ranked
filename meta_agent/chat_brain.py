@@ -40,6 +40,7 @@ PERSONALITIES = {
 REACT_MIN, REACT_MAX = 0.4, 1.8
 SPAM_SPACING = 0.25
 BURST_MAX, BURST_WINDOW, COOLDOWN = 3, 2.0, 3.0
+MATCH_SECONDS = 300.0
 FF_AFTER_ELAPSED = 90.0          # 5:00 match, "3:30 remaining" = 90 s elapsed (user-stated rule, see 5B forfeit)
 
 # Quick chat IDs (game's own table; text in config/quickchat_table.json)
@@ -377,6 +378,8 @@ class ChatBrain:
         mi = packet.match_info
         return {
             "phase": int(mi.match_phase), "elapsed": float(mi.seconds_elapsed),
+            # game-clock time played (5:00 match): seconds_elapsed also counts replays/countdowns (live 19:41: 'ff' at 4:11 left)
+            "played": 1e9 if mi.is_overtime else MATCH_SECONDS - float(mi.game_time_remaining),
             "score": tuple(t.score for t in packet.teams),
             "players": [(p.team, p.is_bot, p.score_info.goals, p.score_info.own_goals, p.score_info.saves,
                          p.score_info.demolitions, p.demolished_timeout) for p in packet.players],
@@ -478,7 +481,7 @@ class ChatBrain:
         if self.personality != "tilted_2v2_teammate" or self.mode != "2v2" or self._ff_sent:
             return
         my_team = s["players"][self.index][0]
-        if s["elapsed"] >= FF_AFTER_ELAPSED and s["score"][1 - my_team] - s["score"][my_team] >= 2:
+        if s["played"] >= FF_AFTER_ELAPSED and s["score"][1 - my_team] - s["score"][my_team] >= 2:
             self._ff_sent = True
             self._emit_lines([("text", "ff")], now, 1)
             self._cmd("ff_vote", now + self.rng.uniform(REACT_MIN, REACT_MAX))

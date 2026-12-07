@@ -19,7 +19,11 @@ def start_server_detached():
     if running("RLBotServer.exe"):
         return
     import os
-    exe = Path(os.environ["LOCALAPPDATA"]) / "RLBot5" / "bin" / "RLBotServer.exe"   # arg = agent port (rlbot.interface.RLBOT_SERVER_PORT = 23234); RL itself stays on 23233
+    # the real file lives on D:. %LOCALAPPDATA%\RLBot5 is a link to it only as seen from inside the Claude desktop app; a normal
+    # session (e.g. the user double-clicking the launcher) sees an empty folder there (found 2026-12-07 21:55).
+    exe = Path("D:/ranked mode/RLBot5_data/bin/RLBotServer.exe")      # arg = agent port 23234; RL itself stays on 23233
+    if not exe.exists():
+        exe = Path(os.environ["LOCALAPPDATA"]) / "RLBot5" / "bin" / "RLBotServer.exe"
     log = open(ROOT / "logs" / "rlbotserver.log", "ab")
     subprocess.Popen([str(exe), "23234"], cwd=str(exe.parent), stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                      creationflags=subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP, close_fds=True)   # hidden console: bot processes

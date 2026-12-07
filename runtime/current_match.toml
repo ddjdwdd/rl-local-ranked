@@ -5,7 +5,7 @@ wait_for_agents = true
 
 [match]
 game_mode = "Soccar"
-game_map_upk = "TrainStation_P"
+game_map_upk = "Underwater_P"
 skip_replays = false
 start_without_countdown = false
 existing_match_behavior = "Restart"
@@ -17,6 +17,16 @@ team = 0
 type = "human"
 
 [[cars]]
+team = 0
+name = "BlazeSave77"
+config_file = "D:/ranked mode/rl-local-ranked/meta_agent/bot.toml"
+
+[[cars]]
 team = 1
-name = "GaleSage07"
+name = "HexSage"
+config_file = "D:/ranked mode/rl-local-ranked/meta_agent/bot.toml"
+
+[[cars]]
+team = 1
+name = "Cobalt_FoxJr"
 config_file = "D:/ranked mode/rl-local-ranked/meta_agent/bot.toml"

@@ -14,12 +14,12 @@ QC_TABLE = json.loads((cb.ROOT / "config" / "quickchat_table.json").read_text(en
 
 
 def pkt(score=(0, 0), phase=flat.MatchPhase.Active, elapsed=30.0, goals=(0, 0), own=(0, 0), saves=(0, 0), demos=(0, 0),
-        dead=(0.0, 0.0), teams=(0, 1), bots=(False, True)):
+        dead=(0.0, 0.0), teams=(0, 1), bots=(False, True), wall=None):
     players = [flat.PlayerInfo(team=teams[i], is_bot=bots[i], name=f"p{i}",
                                score_info=flat.ScoreInfo(goals=goals[i], own_goals=own[i], saves=saves[i], demolitions=demos[i]),
                                demolished_timeout=dead[i]) for i in range(len(teams))]
     return flat.GamePacket(players=players, teams=[flat.TeamInfo(team_index=0, score=score[0]), flat.TeamInfo(team_index=1, score=score[1])],
-                           match_info=flat.MatchInfo(match_phase=phase, seconds_elapsed=elapsed), balls=[])
+                           match_info=flat.MatchInfo(match_phase=phase, seconds_elapsed=elapsed if wall is None else wall, game_time_remaining=300.0 - elapsed), balls=[])
 
 
 def brain(tmp_path, personality, mode="1v1", index=1, team=1, seed=1):
@@ -220,3 +220,14 @@ def test_reaction_never_repeats_back_to_back(tmp_path):
         b.react("human_toxic", float(i) * 10)
         picks.append(b._last_opt["human_toxic"])
     assert all(a != c for a, c in zip(picks, picks[1:])) and set(picks) == {0, 1, 2}
+
+
+def test_ff_uses_game_clock_not_wall_time(tmp_path):
+    """live 19:41: seconds_elapsed (replays + countdowns) passed 90 s while the clock showed 4:11 -> no ff yet."""
+    kw = dict(teams=(0, 0, 1, 1), bots=(False, True, True, True), own=(0,) * 4, saves=(0,) * 4, demos=(0,) * 4, dead=(0.0,) * 4)
+    b = ChatBrain("p1", 1, 0, "tilted_2v2_teammate", "2v2", out_path=tmp_path / "bot_chat.jsonl",
+                  human_chat_path=tmp_path / "h.jsonl", rng=Always(), qc_table=QC_TABLE, cfg={})
+    b.tick(pkt(elapsed=40.0, wall=100.0, goals=(0, 0, 3, 0), score=(0, 3), **kw), now=0.0)
+    b.tick(pkt(elapsed=49.0, wall=140.0, goals=(0, 0, 4, 0), score=(0, 4), **kw), now=1.0)
+    b.tick(pkt(elapsed=49.0, wall=140.0, goals=(0, 0, 4, 0), score=(0, 4), **kw), now=9.0)
+    assert not any(l.get("cmd") for l in lines(tmp_path))

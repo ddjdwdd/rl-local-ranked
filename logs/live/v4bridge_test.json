@@ -1,0 +1,46 @@
+{
+  "match_started": true,
+  "start_s": 3.0,
+  "seconds": 45.0,
+  "packets_per_s": 118.3,
+  "cpu_pct_sum_over_cores": {
+    "bots": {
+      "mean": 15.5,
+      "max": 29.7
+    },
+    "server": {
+      "mean": 8.6,
+      "max": 29.7
+    },
+    "game": {
+      "mean": 220.5,
+      "max": 1285.9
+    }
+  },
+  "cores": 16,
+  "players": [
+    {
+      "name": "V4BridgeTest",
+      "ticks_onground": 5314,
+      "ticks_air": 12,
+      "max_z": 524,
+      "touches": 3,
+      "dodges": 0,
+      "double_jumps": 0
+    },
+    {
+      "name": "Kilobyte P1",
+      "ticks_onground": 3715,
+      "ticks_air": 1611,
+      "max_z": 1090,
+      "touches": 10,
+      "dodges": 4,
+      "double_jumps": 0
+    }
+  ],
+  "flip_reset_candidates": [],
+  "score": [
+    0,
+    1
+  ]
+}

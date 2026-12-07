@@ -462,7 +462,7 @@ void LocalRankedPlugin::Unlock(bool on) {
             int pl = id == "OnesCompetitive" ? 10 : id == "TwosCompetitive" ? 11 : 0;
             if (!pl) return;
             DWORD now = GetTickCount();
-            if (now - last_play_ < 5000) { Log("PLAY: ignored repeat click on " + id); return; }
+            if (q_active_ || now - last_play_ < 1000) { Log("PLAY: ignored repeat click on " + id); return; }   /* was 5 s: blocked re-queue right after CANCEL (user "queue cooldown"); one click fires this ~2x within 200 ms */
             last_play_ = now;
             Log("PLAY: " + id + " clicked -> local match playlist " + std::to_string(pl) + " (real StartMatchmaking not called)");
             QueueStart(pl);

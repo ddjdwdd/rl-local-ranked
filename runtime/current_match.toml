@@ -1,11 +1,11 @@
 [rlbot]
-launcher = "Epic"
+launcher = "NoLaunch"
 auto_start_agents = true
 wait_for_agents = true
 
 [match]
 game_mode = "Soccar"
-game_map_upk = "Outlaw_P"
+game_map_upk = "TrainStation_P"
 skip_replays = false
 start_without_countdown = false
 existing_match_behavior = "Restart"
@@ -17,16 +17,6 @@ team = 0
 type = "human"
 
 [[cars]]
-team = 0
-name = "DuskResetJr"
-config_file = "D:/ranked mode/rl-local-ranked/meta_agent/bot.toml"
-
-[[cars]]
 team = 1
-name = "CinderSage07"
-config_file = "D:/ranked mode/rl-local-ranked/meta_agent/bot.toml"
-
-[[cars]]
-team = 1
-name = "Gale.Shot42"
+name = "GaleSage07"
 config_file = "D:/ranked mode/rl-local-ranked/meta_agent/bot.toml"

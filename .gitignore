@@ -18,3 +18,7 @@ data/player_profile.json
 data/match_history.jsonl
 plugin/build/
 backups/
+runtime/*.jsonl
+runtime/match_summary.txt
+logs/rlbotserver.log
+data/chat_personality.flag

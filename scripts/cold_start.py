@@ -12,7 +12,24 @@ def running(name):
     return name.lower() in out.lower()
 
 
+def start_server_detached():
+    """Start RLBotServer ourselves, detached, output -> logs/rlbotserver.log. rlbot's own launcher uses shell=True and inherits the
+    caller's stdout; when that caller (a terminal / background shell) dies, the server keeps running but stopped launching bots
+    (seen live 2026-12-07 18:54; cause = dead output pipe is the likely explanation, UNVERIFIED)."""
+    if running("RLBotServer.exe"):
+        return
+    import os
+    exe = Path(os.environ["LOCALAPPDATA"]) / "RLBot5" / "bin" / "RLBotServer.exe"   # arg = agent port (rlbot.interface.RLBOT_SERVER_PORT = 23234); RL itself stays on 23233
+    log = open(ROOT / "logs" / "rlbotserver.log", "ab")
+    subprocess.Popen([str(exe), "23234"], cwd=str(exe.parent), stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                     creationflags=subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP, close_fds=True)   # hidden console: bot processes
+    for _ in range(50):                                                                    # inherit it -> no cmd windows (DETACHED gave each bot a visible cmd)
+        if running("RLBotServer.exe"): break
+        time.sleep(0.2)
+
+
 def main():
+    start_server_detached()
     mm = MatchManager()
     mm.ensure_server_started()
     print("rlbot_server: running", flush=True)

@@ -1,4 +1,5 @@
 #include <random>
+#include <cmath>
 #include "LocalRankedPlugin.h"
 #include "RLBotBridge.h"
 #include <thread>
@@ -112,6 +113,7 @@ void LocalRankedPlugin::onLoad() {
     PollCommands();
     gameWrapper->SetTimeout([this](GameWrapper*) { AutoReady(); }, 2.0f);   // Phase 5A: auto lr_ue_init -> lr_unlock -> lr_rank_sync
     gameWrapper->SetTimeout([this](GameWrapper*) { KickIfReloadedInRanked(); }, 1.5f);
+    ChatSkipOld(); gameWrapper->SetTimeout([this](GameWrapper*) { ChatPoll(); }, 0.5f);   // 5C bot chat: runtime/bot_chat.jsonl -> real chat box
     // 5B PLAY AGAIN (registered at load: the hook registered inside the match-end callback never fired, seen live 2026-12-07)
     for (std::string f : { std::string("Function TAGame.GFxHUD_TA.PostMatchRequeue"), std::string("Function TAGame.GFxData_MenuTree_TA.StartMatchmaking") }) {
         hooked_.push_back(f); gameWrapper->HookEvent(f, [this, f](std::string) { if (rq_patch_addr_ && rq_pl_ && !q_active_ && !gameWrapper->IsInFreeplay()) { LogT("requeue: PLAY AGAIN (" + f.substr(f.rfind('.') + 1) + ") -> fake queue playlist " + std::to_string(rq_pl_)); QueueStart(rq_pl_); } }); }   // 5B: reload during a local ranked match -> native disconnect popup + main menu
@@ -215,6 +217,15 @@ void LocalRankedPlugin::onLoad() {
     }, "lr_kick_try <ModalClass> <shell|conn> <title>", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_err", [this](std::vector<std::string> a) { if (a.size() >= 2) ShowGameError(a[1], a.size() > 2 ? a[2] : "GFxModal_X"); }, "lr_err <ErrorType name e.g. MatchHasConcluded> [ModalClass]: game's own error modal (test)", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_concluded_modal", [this](std::vector<std::string> a) { if (a.size() >= 2) concluded_modal_ = a[1]; Log("concluded modal class = " + concluded_modal_); }, "modal class for the post-match 'match has concluded' box", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_chat", [this](std::vector<std::string> a) {   // lr_chat <botName|*> <channel 0=all 1=team> <preset 0|1> <text...>: bot message in the real chat box (5C)
+        if (a.size() < 5) return; std::string t; for (size_t i = 4; i < a.size(); ++i) t += (i > 4 ? " " : "") + a[i]; std::wstring w(t.begin(), t.end());
+        BotSay(a[1], std::stoi(a[2]), a[3] == "1", w); }, "lr_chat <bot|*> <channel> <preset> <text>", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_qc_dump", [this](std::vector<std::string>) {   // quick chat IDs -> game's own text: Localize("ChatPresets", "Group<g>Message<m>") (GFxData_Chat_TA.UpdateChatGroups)
+        if (!UeInit()) return; uintptr_t ctx = FindClass("Object"); std::ofstream f(fs::path(root_) / "runtime" / "quickchat_table.json", std::ios::binary); f << "{"; int n = 0;
+        for (int g = 1; g <= 8; ++g) for (int m = 1; m <= 40; ++m) { std::wstring id = L"Group" + std::to_wstring(g) + L"Message" + std::to_wstring(m), t = Loc(L"ChatPresets", id, ctx);
+            if (t.empty() || t[0] == L'?') continue; std::string u; for (wchar_t c : t) { if (c == L'"' || c == L'\\') { u += '\\'; u += (char)c; } else if (c < 128) u += (char)c; else { char e[8]; snprintf(e, sizeof e, "\\u%04x", (unsigned)c); u += e; } }
+            f << (n++ ? ",\n" : "\n") << "\"" << std::string(id.begin(), id.end()) << "\": \"" << u << "\""; }
+        f << "\n}\n"; Log("lr_qc_dump: " + std::to_string(n) + " quick chats -> runtime/quickchat_table.json"); }, "dump quick chat id -> text", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_qstatus", [this](std::vector<std::string> a) { if (a.size() >= 2 && UeInit()) QueueStatus(a[1]); }, "lr_qstatus <MatchmakingMessages key>: SetStatus(Localize(...)) on the live OnlineMatchStatus row", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_unhook_all", [this](std::vector<std::string>) { UnhookAll(); }, "remove all lr hooks", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_probe_file", [this](std::vector<std::string> a) {
@@ -760,7 +771,7 @@ void LocalRankedPlugin::OnMatchEnd(uintptr_t ge, const char* via) {
         (long long)time(nullptr), pl, won ? "true" : "false", widx, wscore, u.prev, u.next, u.delta, lr::RankString(before).c_str(), lr::RankString(after).c_str(), teamAvg, oppAvg,
         u.promoted ? "true" : "false", u.demoted ? "true" : "false", u.divisionUp ? "true" : "false", u.divisionDown ? "true" : "false", kv.count("opp0") ? kv["opp0"].c_str() : "");
     lr::AppendHistory(root_ + "/data/match_history.jsonl", hb);
-    Log(std::string("MATCH END via ") + via + ": " + (won ? "WIN" : "LOSS") + " mmr " + std::to_string((int)u.prev) + " -> " + std::to_string((int)u.next) + " (" + std::to_string(u.delta) + ") " + lr::RankString(before) + " -> " + lr::RankString(after) + (u.promoted ? " PROMOTED" : "") + (u.demoted ? " DEMOTED" : "") + (u.divisionUp ? " DIVISION-UP" : "") + (u.divisionDown ? " DIVISION-DOWN" : ""));
+    Log(std::string("MATCH END via ") + via + ": " + (won ? "WIN" : "LOSS") + " mmr " + std::to_string((int)std::lround(u.prev)) + " -> " + std::to_string((int)std::lround(u.next)) + " (" + std::to_string(u.delta) + ") " + lr::RankString(before) + " -> " + lr::RankString(after) + (u.promoted ? " PROMOTED" : "") + (u.demoted ? " DEMOTED" : "") + (u.divisionUp ? " DIVISION-UP" : "") + (u.divisionDown ? " DIVISION-DOWN" : ""));
     // put the new rating into the game's own skill cache, then let the game's own post-match handler fire (EventPlayerSkillUpdated -> promotion UI)
     CacheLocalSkill(); UpdateRowSkill();
     if (have_uid_) {
@@ -863,7 +874,7 @@ void LocalRankedPlugin::RankedPostMatch(int playlist, double humanPrev, double h
         WrRaw(b + 0, &mu, 4); WrRaw(b + 4, &sg, 4); WrRaw(b + 8, &tier, 4); WrRaw(b + 12, &div, 4); WrRaw(b + 16, &played, 4); WrRaw(b + 20, &place, 4); WrRaw(b + 28, &fm, 4); WrRaw(b + 32, &pl, 4);
         WrRaw(b + 112, &pmu, 4); WrRaw(b + 116, &sg, 4); WrRaw(b + 120, &ptier, 4); WrRaw(b + 124, &pdiv, 4); WrRaw(b + 128, &fp, 4);
         bool ok = CallProcessEvent(o, fn, parms.data()); ++n;
-        Log("ranked_post: PRI '" + nm + (bot ? "' (bot)" : "' (human)") + " tier=" + std::to_string(tier) + " div=" + std::to_string(div) + " mmr=" + std::to_string((int)mmr) + " prev=" + std::to_string((int)prev) + " ok=" + std::to_string(ok));
+        Log("ranked_post: PRI '" + nm + (bot ? "' (bot)" : "' (human)") + " tier=" + std::to_string(tier) + " div=" + std::to_string(div) + " mmr=" + std::to_string((int)std::lround(mmr)) + " prev=" + std::to_string((int)std::lround(prev)) + " ok=" + std::to_string(ok));
     }
     Log("ranked_post: ReplicateSkillTier on " + std::to_string(n) + " PRIs");
 }
@@ -997,6 +1008,8 @@ void LocalRankedPlugin::HookRankedInit() {
             for (int i = 0; sp && i + 4 < n && i < 64; ++i) { uint8_t q[4]; RdRaw(sp + i, q, 4); if (q[0] == 0x24 && q[1] == 0x00 && q[2] == 0x16 && q[3] == 0x18) { chat_patch_addr_ = sp + i + 1; uint8_t ff = 0xFF; WrRaw(chat_patch_addr_, &ff, 1); break; } }
             LogT(chat_patch_addr_ ? "ranked_init: patched GFxHUD_TA.CanOpenChatByFilter NetMode check (chat offline)" : "ranked_init: CanOpenChatByFilter pattern NOT found");
         } else if (mt && mtc != "MatchType_PublicRanked_TA" && chat_patch_addr_) { uint8_t z = 0; WrRaw(chat_patch_addr_, &z, 1); chat_patch_addr_ = 0; LogT("ranked_init: restored CanOpenChatByFilter (" + mtc + ")"); }
+        if (mt && mtc == "MatchType_PublicRanked_TA") ChatSkipOld();   // a new ranked match never replays old bot chat lines
+        if (mt && mtc == "MatchType_Freeplay_TA" && local_match_active_ && !q_active_) { local_match_active_ = false; LogT("online_ui: freeplay loaded -> local_match_active_ = false"); }
         if (mt && mtc != "MatchType_PublicRanked_TA" && (rq_patch_addr_ || fin_patch_addr_)) { ++fin_gen_; RequeuePatch(false); FinishPatch(false); rq_pl_ = 0; LogT("post_match: left the ranked post-match for " + mtc + " -> Play Again / 60 s handling disarmed"); }
         if (mt && mtc == "MatchType_PublicRanked_TA" && !forfeit_patch_addr_) {
             // Instant WIN at kickoff (user report 2026-12-06; every ranked match ended ~4 s after ForceMatchStart): Countdown.EndState,
@@ -1014,11 +1027,11 @@ void LocalRankedPlugin::HookRankedInit() {
     // 5B online pause-menu layout: GFxHUD_TA.InitGFx sets GameEventData.bOnline = (NetMode != Standalone) once per map; the midgame menu
     // (Restart Match / Change Mode / PAUSED vs online layout) reads it. Force it true for local ranked matches right after InitGFx.
     gameWrapper->HookEventWithCallerPost<ActorWrapper>("Function TAGame.GFxHUD_TA.InitGFx", [this](ActorWrapper, void*, std::string) {
-        auto cv = cvarManager->getCvar("lr_ranked_playlist"); if (!local_match_active_ || !cv || !cv.getBoolValue() || !UeInit()) return;
+        auto cv = cvarManager->getCvar("lr_ranked_playlist"); if (!local_match_active_ || !cv || !cv.getBoolValue() || !UeInit() || gameWrapper->IsInFreeplay() || !RankedGameLoaded()) return;   // never in freeplay (user report 2026-12-07 18:58)
         PushOnlineMenu("InitGFx POST");
     });
     gameWrapper->HookEvent("Function TAGame.GFxHUD_TA.OpenMidgameMenu", [this](std::string) {
-        auto cv = cvarManager->getCvar("lr_ranked_playlist"); if (!local_match_active_ || !cv || !cv.getBoolValue() || !UeInit()) return;
+        auto cv = cvarManager->getCvar("lr_ranked_playlist"); if (!local_match_active_ || !cv || !cv.getBoolValue() || !UeInit() || gameWrapper->IsInFreeplay() || !RankedGameLoaded()) return;   // never in freeplay (user report 2026-12-07 18:58)
         PushOnlineMenu("OpenMidgameMenu PRE");
     });
     hooked_.push_back("Function TAGame.GFxHUD_TA.InitGFx");
@@ -1132,6 +1145,79 @@ void LocalRankedPlugin::RequeuePatch(bool on) {
     if (!on && rq_patch_addr_) { WrRaw(rq_patch_addr_, rq_patch_orig_, 2); rq_patch_addr_ = 0; LogT("requeue: MenuTree.StartMatchmaking restored"); }
     // NEVER patch GFxData_Matchmaking_TA.StartMatchmaking to '04 0B': it has optional parameters and the VM reads its first byte as part of
     // the parameter defaults -> appError 'Unknown code token 04' at StartMatchmaking:0001, game CRASH (seen live 2026-12-07 18:34).
+}
+// ---- 5C bot chat (verified path: HUDBase_TA.Message_TA(PRI@0, Message@8, ChatChannel@24, bPreset@28, TimeStamp@32, Recipient@40 optional)
+// builds the HUD ChatMessage from the PRI (team colour, sanitized name) and calls OnChatMessage = the normal chat box line.
+// RLBot v5 MatchComm 'display' did NOT reach the chat box (live 2026-12-07 18:59, screenshot phase5c_matchcomms_not_in_chat).
+static std::wstring JStrField(const std::string& line, const std::string& key, bool* found = nullptr) {
+    std::wstring out; size_t p = line.find("\"" + key + "\""); if (found) *found = false; if (p == std::string::npos) return out;
+    p = line.find(':', p); if (p == std::string::npos) return out; p = line.find('"', p); if (p == std::string::npos) return out;
+    for (size_t i = p + 1; i < line.size(); ++i) { char c = line[i]; if (c == '"') { if (found) *found = true; return out; }
+        if (c == '\\' && i + 1 < line.size()) { char e = line[++i];
+            if (e == 'u' && i + 4 < line.size()) { out += (wchar_t)std::stoi(line.substr(i + 1, 4), nullptr, 16); i += 4; }
+            else out += (wchar_t)(e == 'n' ? ' ' : e == 't' ? ' ' : e); }
+        else out += (wchar_t)(unsigned char)c; }
+    return out;
+}
+static long long JNumField(const std::string& line, const std::string& key, long long def) {
+    size_t p = line.find("\"" + key + "\""); if (p == std::string::npos) return def; p = line.find(':', p); if (p == std::string::npos) return def;
+    ++p; while (p < line.size() && line[p] == ' ') ++p;
+    if (line.compare(p, 4, "true") == 0) return 1; if (line.compare(p, 5, "false") == 0) return 0;
+    try { return std::stoll(line.substr(p)); } catch (...) { return def; }
+}
+void LocalRankedPlugin::ChatSkipOld() {
+    std::error_code ec; auto f = fs::path(root_) / "runtime" / "bot_chat.jsonl"; chat_off_ = fs::exists(f, ec) ? (unsigned long long)fs::file_size(f, ec) : 0;
+}
+void LocalRankedPlugin::ChatPoll() {
+    if (!alive_) return;
+    std::error_code ec; auto f = fs::path(root_) / "runtime" / "bot_chat.jsonl";
+    if (fs::exists(f, ec)) { unsigned long long sz = (unsigned long long)fs::file_size(f, ec);
+        if (sz < chat_off_) chat_off_ = 0;
+        if (sz > chat_off_) { std::ifstream in(f, std::ios::binary); in.seekg((std::streamoff)chat_off_); std::string chunk((size_t)(sz - chat_off_), '\0'); in.read(&chunk[0], chunk.size());
+            size_t last = chunk.rfind('\n'); if (last != std::string::npos) { chat_off_ += last + 1; size_t s = 0;
+                while (s <= last) { size_t e = chunk.find('\n', s); std::string line = chunk.substr(s, e - s); s = e + 1; if (line.size() < 5) continue;
+                    std::wstring bw = JStrField(line, "bot"); std::string bot(bw.begin(), bw.end());
+                    if (JStrField(line, "cmd") == L"ff_vote") { BotFfVote(bot); continue; }
+                    BotSay(bot, (int)JNumField(line, "channel", 0), JNumField(line, "preset", 0) != 0, JStrField(line, "msg")); } } } }
+    gameWrapper->SetTimeout([this](GameWrapper*) { ChatPoll(); }, 0.1f);
+}
+bool LocalRankedPlugin::BotSay(const std::string& bot, int ch, bool preset, const std::wstring& msg) {
+    if (!UeInit() || msg.empty()) return false;
+    uintptr_t pcls = FindClass("PRI_TA"), pcc = FindClass("PlayerController_TA"), hc = FindClass("HUDBase_TA"), gc = FindClass("GameEvent_Soccar_TA");
+    uintptr_t fn = hc ? FindFunction(hc, "Message_TA") : 0; int nameOff = PropOffset(pcls, "PlayerName"), teamOff = PropOffset(pcls, "Team");
+    int hudOff = pcc ? PropOffset(pcc, "myHUD") : -1, ppriOff = pcc ? PropOffset(pcc, "PlayerReplicationInfo") : -1, secOff = gc ? PropOffset(gc, "SecondsRemaining") : -1;
+    uint32_t botMask = 0; int botOff = PropOffset(pcls, "bBot", &botMask);
+    if (!fn || nameOff < 0 || hudOff < 0) { Log("bot_chat: Message_TA / offsets not found"); return false; }
+    uintptr_t pri = 0;
+    for (uintptr_t o : Instances(pcls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        if (bot == "*" ? (botOff >= 0 && (Rd<uint32_t>(o + botOff) & botMask)) : PriName(o, nameOff) == bot) { pri = o; break; } }
+    if (!pri) { Log("bot_chat: PRI '" + bot + "' not found"); return false; }
+    uintptr_t hud = 0, mypri = 0;
+    for (uintptr_t o : Instances(pcc)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue; uintptr_t h = Rd<uintptr_t>(o + hudOff); if (h) { hud = h; mypri = ppriOff >= 0 ? Rd<uintptr_t>(o + ppriOff) : 0; break; } }
+    if (!hud) { Log("bot_chat: no local HUD"); return false; }
+    auto teamIdx = [&](uintptr_t p) { uintptr_t t = (p && teamOff >= 0) ? Rd<uintptr_t>(p + teamOff) : 0; return t ? Rd<int>(t + 640) : -1; };   // Team_TA.TeamIndex @640
+    if (ch == 1 && teamIdx(pri) != teamIdx(mypri)) { LogT("bot_chat: team-only line of the other team hidden (" + bot + ")"); return true; }
+    int ts = 0; if (secOff >= 0) for (uintptr_t ge : Instances(gc)) { if (FName(Rd<uint32_t>(ge + 0x48)).rfind("Default__", 0) == 0) continue; ts = Rd<int>(ge + secOff); if (ts > 0) break; }
+    std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 256), 0); struct { const wchar_t* d; int n, m; } s{ msg.c_str(), (int)msg.size() + 1, (int)msg.size() + 1 };
+    memcpy(p.data(), &pri, 8); memcpy(p.data() + 8, &s, 16); p[24] = (uint8_t)ch; uint32_t b = preset ? 1 : 0; memcpy(p.data() + 28, &b, 4); memcpy(p.data() + 32, &ts, 4);
+    bool ok = CallProcessEvent(hud, fn, p.data());
+    LogT("bot_chat: " + bot + " ch" + std::to_string(ch) + (preset ? " preset" : "") + " ok=" + std::to_string(ok));
+    return ok;
+}
+// 5C: a tilted bot votes to forfeit (chat_brain 'cmd':'ff_vote', only when its team is down 2+ after 90 s elapsed).
+// A team without a human forfeits at once (its bot partner is treated as accepting - simplification); on the human's team the
+// bot only types 'ff' (the native vote stays the human's choice; native vote with a bot teammate UNVERIFIED).
+void LocalRankedPlugin::BotFfVote(const std::string& bot) {
+    if (!UeInit() || !local_match_active_ || !RankedGameLoaded()) { Log("bot_ff: ignored (no local ranked match)"); return; }
+    uintptr_t pcls = FindClass("PRI_TA"), tcls = FindClass("Team_TA"); uintptr_t fn = tcls ? FindFunction(tcls, "Forfeit") : 0;
+    int nameOff = PropOffset(pcls, "PlayerName"), teamOff = PropOffset(pcls, "Team"); uint32_t bm = 0; int botOff = PropOffset(pcls, "bBot", &bm);
+    if (!fn || nameOff < 0 || teamOff < 0 || botOff < 0) { Log("bot_ff: offsets not found"); return; }
+    uintptr_t team = 0; for (uintptr_t o : Instances(pcls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue; if (PriName(o, nameOff) == bot) { team = Rd<uintptr_t>(o + teamOff); break; } }
+    if (!team) { Log("bot_ff: PRI '" + bot + "' not found"); return; }
+    for (uintptr_t o : Instances(pcls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        if (Rd<uintptr_t>(o + teamOff) == team && !(Rd<uint32_t>(o + botOff) & bm)) { LogT("bot_ff: " + bot + " voted ff on the human's team (no auto-forfeit)"); return; } }
+    std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 16), 0); bool ok = CallProcessEvent(team, fn, p.data());
+    LogT("bot_ff: " + bot + "'s team " + std::to_string(Rd<int>(team + 640)) + " Team_TA.Forfeit ok=" + std::to_string(ok));
 }
 bool LocalRankedPlugin::RankedGameLoaded() {   // a live GameEvent_Soccar_TA whose MatchType is MatchType_PublicRanked_TA
     if (!UeInit()) return false; uintptr_t gc = FindClass("GameEvent_Soccar_TA"); int mo = gc ? PropOffset(gc, "MatchType") : -1; if (mo < 0) return false;

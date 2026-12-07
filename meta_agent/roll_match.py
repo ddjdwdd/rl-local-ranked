@@ -4,6 +4,11 @@ Writes runtime/current_match.json and runtime/current_match.toml (the match file
 import json, random, sys, time
 from pathlib import Path
 
+try:
+    from meta_agent.chat_brain import roll_personality
+except ImportError:   # run as a script from meta_agent/
+    from chat_brain import roll_personality
+
 ROOT = Path(__file__).resolve().parent.parent
 META_BOT_TOML = "D:/ranked mode/rl-local-ranked/meta_agent/bot.toml"
 SPREAD = 25          # +-MMR spread from config/mmr_thresholds.json (math.opponent_spread_mmr); wider at GC2+ in Phase 4
@@ -27,7 +32,11 @@ def roll_match(playlist, local_mmr, archetypes, arenas, names, rng):
     for _ in range(n_opp + n_mate):
         p = _pick(archetypes, key, local_mmr, rng, exclude=taken); taken.append(p["archetype"]); picks.append(p)
     pool = list(names["names"]); rng.shuffle(pool)
-    for p in picks: p["name"] = pool.pop()
+    for p in picks: p["name"] = pool.pop(); p["personality"] = roll_personality(rng)   # 5C hidden chat personality
+    force = ROOT / "data" / "chat_personality.flag"     # test aid (like fast_match.flag): force one personality for all bots
+    if force.exists():
+        fp = force.read_text(encoding="utf-8").strip()
+        for p in picks: p["personality"] = fp
     arena = rng.choice(arenas["arenas"])
     return {"playlist": playlist, "mode": "1v1" if playlist == 10 else "2v2", "local_mmr": local_mmr,
             "map_upk": arena["id"], "map_name": arena["name"], "opponents": picks[:n_opp], "teammates": picks[n_opp:],

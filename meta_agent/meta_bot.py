@@ -8,6 +8,7 @@ from pathlib import Path
 from rlbot import flat
 from rlbot.managers import Bot
 
+from meta_agent.chat_brain import ChatBrain
 from meta_agent.child_host import ChildHost
 from meta_agent.mux import Mux, MuxConfig
 from meta_agent.router import RouterConfig
@@ -52,10 +53,23 @@ class MetaBot(Bot):
         self._archetype = pick["archetype"] if pick else "phase1"
         self._step_ms = []
         self._roles = {}
-        self.logger.info("MetaBot ready: archetype=%s roles=%s tuning=%s", self._archetype, [r.name for r in self.hosts], tuning)
+        # 5C chat: personality rolled with the archetype; lines go to runtime/bot_chat.jsonl -> plugin -> real chat box
+        mode = "1v1"
+        try:
+            mode = json.loads(CURRENT_MATCH.read_text(encoding="utf-8")).get("mode", "1v1")
+        except (OSError, ValueError):
+            pass
+        self.chat = ChatBrain(self.name, self.index, self.team, (pick or {}).get("personality", "silent_grinder"), mode)
+        self.logger.info("MetaBot ready: archetype=%s roles=%s tuning=%s chat=%s", self._archetype, [r.name for r in self.hosts], tuning, self.chat.personality)
 
     def get_output(self, packet: flat.GamePacket) -> flat.ControllerState:
         t0 = time.perf_counter()
+        try:
+            self.chat.tick(packet)   # before the mux: also runs on ball-less packets (match end), where 'gg' is sent
+        except Exception as e:   # chat must never break driving
+            self.logger.warning("chat_brain: %r", e)
+        if not packet.balls:     # no ball in the packet (seen after match end: IndexError in mux.views_from_packet) -> idle
+            return flat.ControllerState()
         out = self.mux.step(packet)
         self._step_ms.append((time.perf_counter() - t0) * 1000)
         r = self.mux.active_role.name

@@ -1,0 +1,4 @@
+{
+  "_doc": "5C bot chat. Tier 1 (rule-based, always on) needs no config. Tier 2 = optional async local LLM (llama.cpp HTTP server /completion on 127.0.0.1), only for replays/demos/replies to human chat. Default OFF; nothing is installed or downloaded.",
+  "tier2": {"enabled": false, "url": "http://127.0.0.1:8080/completion", "timeout_s": 2.0, "max_chars": 60}
+}

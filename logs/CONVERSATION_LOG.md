@@ -137,3 +137,9 @@ User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5
 - User verified: red KICKED box, Match-has-concluded box, Play Again "perfect".
 - Next: freeplay no-kick check, cancel cooldown, restore test profile, then 5C.
 - 18:42:47 unrequested fake queue in freeplay: GFxHUD_TA.PostMatchRequeue (Tab) fired in freeplay while Play Again was still armed. Fix (loaded 18:44:36, not yet verified): disarm Play Again + 60 s patch when a non-ranked MatchType is created; hook ignores freeplay. 60 s timer correctly did nothing in freeplay (user: "it doesnt kick me out").
+
+## 2026-12-07 19:10-19:35 — Phase 5C
+- Built meta_agent/chat_brain.py, wired into MetaBot + roll_match (personality). Plugin: BotFfVote ('cmd':'ff_vote'), MMR log rounding. Live test: bot text reactions/replies verified (screenshots phase5c_bot_reacts_to_human_goal, phase5c_bot_replies_to_human_chat).
+- User: "it should have 4 unique reactions to each interaction ... or lets make it three" -> RESPONSES rewritten: every event x personality has exactly 3 unique reactions, never the same twice in a row.
+- User asked how many personalities: 6 (weights per spec).
+- User: "ok lets continue" -> removed test flag, docs, logs, commit 5C, Gemini handoff.

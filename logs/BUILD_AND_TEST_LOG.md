@@ -155,3 +155,9 @@ anked modeotpack	orch-archive`.
 - Builds via scripts/build_plugin.ps1, final DLL 495104 bytes, hot-reloaded (bm_rcon unload/cp/load).
 - Live: lr_ff -> WIN 565->592, 592->621 (PROMOTED P1), 621->649, 649->667; post-match 'Match has concluded.' box verified; Play Again -> SEARCHING verified ("perfect"); red KICKED AlertError verified.
 - CRASH 18:34:35: patching GFxData_Matchmaking_TA.StartMatchmaking (optional params) -> appError 'Unknown code token 04' at StartMatchmaking:0001 (RL Launch.log). Patch removed; game's own crash reporter uploaded the dump.
+
+## 2026-12-07 19:14-19:35 — Phase 5C
+- Plugin build (scripts/build_plugin.ps1): OK, LocalRankedPlugin.dll 529408 bytes; deploy copy failed while loaded -> rcon `plugin unload` / copy / `plugin load` OK (19:15 AUTO-READY in freeplay).
+- pytest: 82 passed (24 in meta_agent/tests/test_chat_brain.py: weights 100k rolls within 1 %, QC IDs exist in game table, event detection goals/own goals/saves/demos/kickoff goal/replay, tilt FF threshold 90 s + 2-goal deficit + vote once, no FF in 1v1, cooldown/timing, human_chat.jsonl parsing + tail from end + partial line, 3 unique reactions per pair, no back-to-back repeat, tick < 0.1 ms, tier2 off).
+- C++: mmr_test "all passed", bridge_test "ok" (binaries from 12:44/13:04, sources unchanged).
+- Live 1v1 (Urban Central, GaleSage07 A16, forced full_toxic_text): "lucky"/"?" on human goal, "i know" on human Nice one!/Great pass!, "ez"/"cry about it" on human gg; plugin bot_chat ok=1 for every line. rlbotserver.log showed `IndexError packet.balls[0]` in mux (fixed: idle on ball-less packets).

@@ -1,3 +1,4 @@
+#include <random>
 #include "LocalRankedPlugin.h"
 #include "RLBotBridge.h"
 #include <thread>
@@ -254,6 +255,7 @@ void LocalRankedPlugin::UnhookAll() {
 void LocalRankedPlugin::onUnload() {
     if (cancel_patch_addr_) { WrRaw(cancel_patch_addr_, cancel_patch_orig_, 2); cancel_patch_addr_ = 0; }
     if (forfeit_patch_addr_) { WrRaw(forfeit_patch_addr_, forfeit_patch_orig_, 2); forfeit_patch_addr_ = 0; }
+    if (qcancel_patch_addr_) { WrRaw(qcancel_patch_addr_, qcancel_patch_orig_, 2); qcancel_patch_addr_ = 0; }
     if (pause_patch_addr_) { WrRaw(pause_patch_addr_, pause_patch_orig_, 2); pause_patch_addr_ = 0; }
     alive_ = false;
     UnhookAll();
@@ -383,7 +385,7 @@ void LocalRankedPlugin::Unlock(bool on) {
             if (now - last_play_ < 5000) { Log("PLAY: ignored repeat click on " + id); return; }
             last_play_ = now;
             Log("PLAY: " + id + " clicked -> local match playlist " + std::to_string(pl) + " (real StartMatchmaking not called)");
-            LaunchLocalMatch(pl);
+            QueueStart(pl);
         });
         hooked_.push_back(f1); hooked_.push_back(f2); hooked_.push_back(f3); hooked_.push_back(f4); hooked_.push_back(f5);
     }
@@ -513,7 +515,7 @@ void LocalRankedPlugin::HookPlay() {
         int forced = params ? Rd<int>((uintptr_t)params) : -1; int sel = SelectedCompetitive();
         int pl = (forced == 10 || forced == 11) ? forced : sel;
         Log("PLAY: StartMatchmaking forced=" + std::to_string(forced) + " selectedRow=" + std::to_string(sel) + " -> playlist " + std::to_string(pl));
-        if (unlock_ && (pl == 10 || pl == 11)) LaunchLocalMatch(pl);
+        if (unlock_ && (pl == 10 || pl == 11)) QueueStart(pl);
     });
     hooked_.push_back(full);
 }
@@ -969,6 +971,63 @@ void LocalRankedPlugin::QueueStatus(const std::string& key) {
         std::wstring txt = Loc(L"MatchmakingMessages", std::wstring(key.begin(), key.end()), o); if (txt.empty()) txt = std::wstring(key.begin(), key.end());
         struct { const wchar_t* d; int n, m; } fs{ txt.c_str(), (int)txt.size() + 1, (int)txt.size() + 1 }; std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 32), 0); memcpy(p.data(), &fs, 16);
         bool ok = CallProcessEvent(o, fn, p.data()); Log("qstatus: SetStatus('" + std::string(txt.begin(), txt.end()) + "') ok=" + std::to_string(ok)); }
+}
+// ===================== 5B fake queue (official UI, no network) =====================
+// Tile click -> SEARCHING (top bar + Play tile banner + Competitive panel) for a rolled 4-15 s -> JOINING (~2.5 s) -> local match.
+// The game's own UI functions are called on GFxData_OnlineMatchStatus_TA with its OnlineParty temporarily nulled, so the
+// party/PsyNet branch (OnlineGameParty_X.SetMatchmakingSearching / SetSearchState) is skipped. GFxData_Matchmaking_TA.CancelSearch
+// (which would reach the real OnlineGameMatchmaking) has its script patched to 'return' while our queue runs; its PRE hook cancels ours.
+void LocalRankedPlugin::QueueUi(bool searching, const char* state) {
+    uintptr_t cls = FindClass("GFxData_OnlineMatchStatus_TA"); if (!cls) return;
+    uintptr_t fSearch = FindFunction(cls, "SetSearching"), fState = FindFunction(cls, "SetSearchState"); int po = PropOffset(cls, "OnlineParty");
+    auto st = name2idx_.find(state);
+    for (uintptr_t o : Instances(cls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        uintptr_t party = po >= 0 ? Rd<uintptr_t>(o + po) : 0; uintptr_t z = 0; if (po >= 0) WrRaw(o + po, &z, 8);
+        if (fSearch) { std::vector<uint8_t> p((std::max)(Rd<int>(fSearch + 0x90), 16), 0); uint32_t bv = searching ? 1 : 0; uint8_t owner = searching ? 1 : 0; memcpy(p.data(), &bv, 4); p[4] = owner; CallProcessEvent(o, fSearch, p.data()); }
+        if (fState && st != name2idx_.end()) { std::vector<uint8_t> p((std::max)(Rd<int>(fState + 0x90), 16), 0); uint64_t nv = st->second; memcpy(p.data(), &nv, 8); CallProcessEvent(o, fState, p.data()); }
+        if (po >= 0) WrRaw(o + po, &party, 8);
+        int ro = PropOffset(cls, "RowIndex"); int row = ro >= 0 ? Rd<int>(o + ro) : 0; DsBool("OnlineMatchStatus", row, "bSearching", searching); }
+    uintptr_t mm = FindClass("GFxData_Matchmaking_TA"); uint32_t mask = 0; int mo = mm ? PropOffset(mm, "bSearching", &mask) : -1;
+    if (mo >= 0 && mask) for (uintptr_t o : Instances(mm)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue; uint32_t v = Rd<uint32_t>(o + mo); v = searching ? (v | mask) : (v & ~mask); WrRaw(o + mo, &v, 4); }
+    DsBool("Matchmaking", 0, "bSearching", searching);
+    uintptr_t fc = FindClass("MenuTreeNode_PlaylistFolder_TA"); uintptr_t fh = fc ? FindFunction(fc, "HandleOnlineMatchStatusChanged") : 0;
+    if (fh) for (uintptr_t o : Instances(fc)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue; std::vector<uint8_t> p((std::max)(Rd<int>(fh + 0x90), 64), 0); CallProcessEvent(o, fh, p.data()); }
+    LogT(std::string("queue: ui searching=") + (searching ? "1" : "0") + " state=" + state);
+}
+void LocalRankedPlugin::QueueMsg(const std::wstring& txt) {
+    uintptr_t cls = FindClass("GFxData_OnlineMatchStatus_TA"); uintptr_t fn = cls ? FindFunction(cls, "SetStatus") : 0; if (!fn) return;
+    for (uintptr_t o : Instances(cls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        struct { const wchar_t* d; int n, m; } fs{ txt.c_str(), (int)txt.size() + 1, (int)txt.size() + 1 }; std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 32), 0); memcpy(p.data(), &fs, 16); CallProcessEvent(o, fn, p.data()); }
+    LogT("queue: msg '" + std::string(txt.begin(), txt.end()) + "'");
+}
+void LocalRankedPlugin::QueueCancelPatch(bool on) {
+    if (on && !qcancel_patch_addr_) { uintptr_t fn = FindFunction(FindClass("GFxData_Matchmaking_TA"), "CancelSearch"); uintptr_t sp = fn ? Rd<uintptr_t>(fn + 0x98) : 0;
+        if (sp && Rd<int>(fn + 0xA0) >= 2) { qcancel_patch_addr_ = sp; memcpy(qcancel_patch_orig_, (void*)sp, 2); uint8_t pb[2] = { 0x04, 0x0B }; WrRaw(sp, pb, 2); LogT("queue: CancelSearch script -> return (fake queue)"); } }
+    if (!on && qcancel_patch_addr_) { WrRaw(qcancel_patch_addr_, qcancel_patch_orig_, 2); qcancel_patch_addr_ = 0; LogT("queue: CancelSearch restored"); }
+    if (!qcancel_hooked_) { qcancel_hooked_ = true; std::string f = "Function TAGame.GFxData_Matchmaking_TA.CancelSearch"; hooked_.push_back(f);
+        gameWrapper->HookEvent(f, [this](std::string) { if (q_active_) { LogT("queue: CANCEL SEARCH clicked"); QueueEnd(); } }); }
+}
+void LocalRankedPlugin::QueueStart(int pl) {
+    if (q_active_ || !UeInit()) return;
+    static std::mt19937 rng((unsigned)GetTickCount64()); q_wait_ = std::uniform_real_distribution<float>(4.0f, 15.0f)(rng);
+    q_active_ = true; q_pl_ = pl; ++q_gen_; int gen = q_gen_; q_t0_ = GetTickCount64();
+    QueueCancelPatch(true); QueueUi(true, "Searching");
+    std::wstring mode = pl == 11 ? L"Doubles" : L"Duel";
+    QueueMsg(L"Searching for Competitive - " + mode + L" in: Europe");
+    LogT("queue: start playlist " + std::to_string(pl) + ", rolled search time " + std::to_string(q_wait_) + " s");
+    gameWrapper->SetTimeout([this, gen](GameWrapper*) { if (q_active_ && gen == q_gen_) { std::wstring t = Loc(L"MatchmakingMessages", L"FindingBestMatch", FindClass("Object")); QueueMsg(t.empty() ? L"Trying to find best match..." : t); } }, 1.0f);
+    gameWrapper->SetTimeout([this, gen](GameWrapper*) { if (q_active_ && gen == q_gen_) QueueJoin(); }, q_wait_);
+}
+void LocalRankedPlugin::QueueJoin() {
+    int gen = q_gen_; std::wstring mode = q_pl_ == 11 ? L"Doubles" : L"Duel";
+    QueueUi(true, "Joining");
+    QueueMsg(L"Found game server! Connecting to Europe for " + mode + L"...");
+    gameWrapper->SetTimeout([this, gen](GameWrapper*) { if (q_active_ && gen == q_gen_) QueueMsg(L"Sending reservation to game server"); }, 1.0f);
+    gameWrapper->SetTimeout([this, gen](GameWrapper*) { if (!q_active_ || gen != q_gen_) return; int pl = q_pl_; QueueEnd(); LogT("queue: joined -> launching local match"); LaunchLocalMatch(pl); }, 2.5f);
+}
+void LocalRankedPlugin::QueueEnd() {
+    if (!q_active_) return; q_active_ = false; ++q_gen_;
+    QueueUi(false, "None"); QueueCancelPatch(false);
 }
 void LocalRankedPlugin::PushOnlineMenu(const char* why) {
     uintptr_t c = FindClass("GFxData_GameEvent_TA"); uint32_t mask = 0; int off = PropOffset(c, "bOnline", &mask), ro = PropOffset(c, "RowIndex");

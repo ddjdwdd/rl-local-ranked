@@ -71,6 +71,8 @@ private:
     void LogT(const std::string& line);
     void DsBool(const std::string& table, int row, const std::string& col, bool v);
     void PushOnlineMenu(const char* why);
+    void QueueUi(bool searching, const char* state); void QueueMsg(const std::wstring& txt); void QueueCancelPatch(bool on); void QueueStart(int pl); void QueueJoin(); void QueueEnd();
+    bool q_active_ = false, qcancel_hooked_ = false; int q_pl_ = 0, q_gen_ = 0; float q_wait_ = 0; unsigned long long q_t0_ = 0; uintptr_t qcancel_patch_addr_ = 0; uint8_t qcancel_patch_orig_[2] = {};
     std::wstring Loc(const std::wstring& sec, const std::wstring& key, uintptr_t ctx);
     void QueueStatus(const std::string& key);
     void DsInt(const std::string& table, int row, const std::string& col, int v);

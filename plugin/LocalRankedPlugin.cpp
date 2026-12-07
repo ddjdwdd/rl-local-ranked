@@ -237,7 +237,7 @@ void LocalRankedPlugin::KickIfReloadedInRanked() {
     std::wstring title = L"KICKED", msg = L"Plugin reloading. The local ranked match was closed.";
     if (fn) for (uintptr_t o : Instances(sc)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
         struct { const wchar_t* d; int n, m; } t{ title.c_str(), (int)title.size() + 1, (int)title.size() + 1 }, m{ msg.c_str(), (int)msg.size() + 1, (int)msg.size() + 1 };
-        std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 48), 0); memcpy(p.data() + 8, &t, 16); memcpy(p.data() + 24, &m, 16); CallProcessEvent(o, fn, p.data()); }
+        std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 48), 0); p[0] = 4; /* EProgressMessageType PMT_ConnectionFailure (UE3 order; icon UNVERIFIED) */ memcpy(p.data() + 8, &t, 16); memcpy(p.data() + 24, &m, 16); CallProcessEvent(o, fn, p.data()); }
     Log("reload_kick: local ranked match loaded at plugin load -> disconnect popup + main menu");
     cvarManager->executeCommand("unreal_command disconnect");
 }
@@ -955,6 +955,19 @@ void LocalRankedPlugin::HookRankedInit() {
     });
     hooked_.push_back("Function TAGame.GFxHUD_TA.InitGFx");
     hooked_.push_back("Function TAGame.GFxHUD_TA.OpenMidgameMenu");
+    // 5B: forward every human chat (quick chat + text) during a local ranked match to the bots: runtime/human_chat.jsonl
+    // PlayerController_TA.Say_TA(Message FString@0, ChatChannel byte@16, Recipient@24, bPreset bool@96) - fires for both (traced live 2026-12-07).
+    gameWrapper->HookEventWithCaller<ActorWrapper>("Function TAGame.PlayerController_TA.Say_TA", [this](ActorWrapper, void* params, std::string) {
+        if (!local_match_active_ || !params) return; uintptr_t pp = (uintptr_t)params;
+        uintptr_t sp = Rd<uintptr_t>(pp); int n = Rd<int>(pp + 8); std::string msg;
+        if (sp && n > 0 && n < 300) { std::vector<wchar_t> w(n + 1, 0); RdRaw(sp, w.data(), n * 2); for (int i = 0; i < n && w[i]; ++i) { wchar_t c = w[i];
+            if (c == L'"' || c == L'\\') { msg += '\\'; msg += (char)c; } else if (c < 32) msg += ' '; else if (c < 128) msg += (char)c; else { char u[8]; snprintf(u, sizeof u, "\\u%04x", (unsigned)c); msg += u; } } }
+        int ch = Rd<uint8_t>(pp + 16); bool preset = (Rd<uint32_t>(pp + 96) & 1) != 0;
+        std::ofstream f(fs::path(root_) / "runtime" / "human_chat.jsonl", std::ios::app);
+        f << "{\"ts\":" << (long long)time(nullptr) << ",\"channel\":" << ch << ",\"preset\":" << (preset ? "true" : "false") << ",\"msg\":\"" << msg << "\"}\n";
+        LogT("chat: human -> bots (channel " + std::to_string(ch) + (preset ? ", preset" : "") + ")");
+    });
+    hooked_.push_back("Function TAGame.PlayerController_TA.Say_TA");
     hooked_.push_back("Function TAGame.GameEvent_TA.CreateMatchType");
     Log("ranked-init hooks registered");
 }

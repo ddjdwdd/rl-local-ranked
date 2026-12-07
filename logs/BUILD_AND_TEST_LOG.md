@@ -129,3 +129,7 @@ anked modeotpack	orch-archive`.
 - Main-menu map verified live: 'music_p' (AutoReady now treats music_p or *menu* as menu).
 - Pause menu (offline variant, live): PAUSED / Resume / Restart Match / Report (grey) / Change Mode/Match / Settings / Leave Match (Forfeit Match replaces Leave after 90 s). GFxData_GameEvent_TA live: bOnline=0, bRankedMatch=1, MatchType='Online', bForfeitVoteAllowed=1. TODO: online layout (no pause, no Restart/Change Mode) — candidate bOnline=1 via new `lr_set <Class> <Prop> <v>` command (UNTESTED).
 - Queue UI discovery: GFxData_Matchmaking_TA has bSearching, CountdownSeconds, CurrentMessageUpdateIndex, AddMessageUpdate/DisplayNextMessage/CancelSearch (UNTESTED whether a memory write redraws the banner).
+
+## 2026-12-07 17:02 - 5B online pause menu
+- Raw write of GFxData_GameEvent_TA.bOnline (UObject) is NOT seen by the Flash midgame menu. GFxDataStore_X.SetBoolValue('GameEvent', RowIndex, 'bOnline', 1) on the live stores IS: menu title 'Duel', items Resume / Report-Block / Settings / Report Server / Forfeit Match; no PAUSED, Restart Match, Change Mode/Match (user confirmed 'perfect', logs/screenshots/phase5b_pause_menu_online.webp).
+- Plugin: DsBool() + PushOnlineMenu() run on GFxHUD_TA.InitGFx POST and GFxHUD_TA.OpenMidgameMenu PRE for local ranked matches; notifier lr_dsbool. DLL 389632 bytes, hot-reloaded. Auto path not yet verified in a fresh match.

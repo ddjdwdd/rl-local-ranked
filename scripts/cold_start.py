@@ -44,8 +44,7 @@ def main():
         return 1
     time.sleep(3)   # commands queued right after a plugin load are lost; wait for registration
     with open(ROOT / "data" / "lr_cmd.txt", "a", encoding="utf-8") as f:
-        f.write("unreal_command disconnect
-")
+        f.write("unreal_command disconnect" + chr(10))
     print("rocket_league: plugin loaded -> queued 'unreal_command disconnect' (warm-up match -> main menu)", flush=True)
     return 0
 

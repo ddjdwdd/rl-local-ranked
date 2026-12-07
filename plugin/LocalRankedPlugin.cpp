@@ -99,6 +99,7 @@ void LocalRankedPlugin::DumpNames(const std::vector<std::string>& needles, int m
     Log("lr_dump_names: scanned to index " + std::to_string(last) + ", matched " + std::to_string(found) + " -> " + out.string());
 }
 
+static bool CallProcessEvent(uintptr_t obj, uintptr_t fn, void* parms);
 void LocalRankedPlugin::onLoad() {
     root_ = "D:/ranked mode/rl-local-ranked";
     fs::create_directories(fs::path(root_) / "logs" / "ue3");
@@ -158,6 +159,10 @@ void LocalRankedPlugin::onLoad() {
             ++n; }
         Log("lr_set: " + a[1] + "." + a[2] + " (" + ty + "@" + std::to_string(off) + ") = " + a[3] + " on " + std::to_string(n) + " instance(s)");
     }, "lr_set <Class> <Prop> <value>", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_dsbool", [this](std::vector<std::string> a) {   // lr_dsbool <Table> <Row> <Column> <0|1>: GFxDataStore_X.SetBoolValue on every live store (pushes the value to Flash)
+        if (a.size() < 5 || !UeInit()) return;
+        DsBool(a[1], std::stoi(a[2]), a[3], std::stoi(a[4]) != 0);
+    }, "lr_dsbool <Table> <Row> <Column> <0|1>", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_unhook_all", [this](std::vector<std::string>) { UnhookAll(); }, "remove all lr hooks", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_probe_file", [this](std::vector<std::string> a) {
         // registers PRE hooks only; BakkesMod logs 'ERROR: <name> not found' for non-existent functions
@@ -228,6 +233,7 @@ void LocalRankedPlugin::UnhookAll() {
 void LocalRankedPlugin::onUnload() {
     if (cancel_patch_addr_) { WrRaw(cancel_patch_addr_, cancel_patch_orig_, 2); cancel_patch_addr_ = 0; }
     if (forfeit_patch_addr_) { WrRaw(forfeit_patch_addr_, forfeit_patch_orig_, 2); forfeit_patch_addr_ = 0; }
+    if (pause_patch_addr_) { WrRaw(pause_patch_addr_, pause_patch_orig_, 2); pause_patch_addr_ = 0; }
     alive_ = false;
     UnhookAll();
     Log("LocalRankedPlugin unloaded");
@@ -860,6 +866,15 @@ void LocalRankedPlugin::HookRankedInit() {
                 LogT("ranked_init: patched PublicRanked.ShouldCancelMatch -> return false"); }
             else LogT("ranked_init: ShouldCancelMatch script not found");
         }
+        // 5B online-style pause: GameInfo.AllowPausing = `bPauseable || NetMode == Standalone` (script, decoded 2026-12-07) lets an
+        // offline match freeze when the menu opens. Online ranked never pauses -> patch it to `return false` while a local ranked match
+        // is loaded; restore on any other match type (freeplay/exhibition keep pausing) and in onUnload.
+        if (mt && mtc == "MatchType_PublicRanked_TA" && local_match_active_ && !pause_patch_addr_) {
+            uintptr_t fn = FindFunction(FindClass("GameInfo"), "AllowPausing"); uintptr_t sp = fn ? Rd<uintptr_t>(fn + 0x98) : 0;
+            if (sp && Rd<int>(fn + 0xA0) >= 2) { pause_patch_addr_ = sp; memcpy(pause_patch_orig_, (void*)sp, 2); uint8_t pb[2] = { 0x04, 0x28 }; WrRaw(sp, pb, 2); LogT("ranked_init: patched GameInfo.AllowPausing -> return false (no pause in ranked)"); }
+        } else if (mt && mtc != "MatchType_PublicRanked_TA" && pause_patch_addr_) {
+            WrRaw(pause_patch_addr_, pause_patch_orig_, 2); pause_patch_addr_ = 0; LogT("ranked_init: restored GameInfo.AllowPausing (" + mtc + ")");
+        }
         if (mt && mtc == "MatchType_PublicRanked_TA" && !forfeit_patch_addr_) {
             // Instant WIN at kickoff (user report 2026-12-06; every ranked match ended ~4 s after ForceMatchStart): Countdown.EndState,
             // WaitingForPlayers.CheckStart and ShouldTeamForfeitFromPlayerLeave call MatchType.CanCheckForForfeit() (virtual, FName 0x11bba);
@@ -873,8 +888,38 @@ void LocalRankedPlugin::HookRankedInit() {
         }
         if (mt && mtc == "MatchType_PublicRanked_TA") { ranked_ge_ = ge; found_polls_ = 0; gameWrapper->SetTimeout([this](GameWrapper*) { RankedFoundPoll(); }, 1.0f); }
     });
+    // 5B online pause-menu layout: GFxHUD_TA.InitGFx sets GameEventData.bOnline = (NetMode != Standalone) once per map; the midgame menu
+    // (Restart Match / Change Mode / PAUSED vs online layout) reads it. Force it true for local ranked matches right after InitGFx.
+    gameWrapper->HookEventWithCallerPost<ActorWrapper>("Function TAGame.GFxHUD_TA.InitGFx", [this](ActorWrapper, void*, std::string) {
+        auto cv = cvarManager->getCvar("lr_ranked_playlist"); if (!local_match_active_ || !cv || !cv.getBoolValue() || !UeInit()) return;
+        PushOnlineMenu("InitGFx POST");
+    });
+    gameWrapper->HookEvent("Function TAGame.GFxHUD_TA.OpenMidgameMenu", [this](std::string) {
+        auto cv = cvarManager->getCvar("lr_ranked_playlist"); if (!local_match_active_ || !cv || !cv.getBoolValue() || !UeInit()) return;
+        PushOnlineMenu("OpenMidgameMenu PRE");
+    });
+    hooked_.push_back("Function TAGame.GFxHUD_TA.InitGFx");
+    hooked_.push_back("Function TAGame.GFxHUD_TA.OpenMidgameMenu");
     hooked_.push_back("Function TAGame.GameEvent_TA.CreateMatchType");
     Log("ranked-init hooks registered");
+}
+// 5B: the midgame menu reads the GameEvent data-store table, not the UObject: a raw write of bOnline is not seen by Flash.
+// GFxDataStore_X.SetBoolValue(Table, Row, Column, Value) pushes it (verified live 2026-12-07: online layout, no Restart / Change Mode).
+void LocalRankedPlugin::DsBool(const std::string& table, int row, const std::string& col, bool v) {
+    uintptr_t cls = FindClass("GFxDataStore_X"); uintptr_t fn = cls ? FindFunction(cls, "SetBoolValue") : 0;
+    auto t = name2idx_.find(table), c = name2idx_.find(col); if (!fn || t == name2idx_.end() || c == name2idx_.end()) { Log("dsbool: class/fn/name not found"); return; }
+    int n = 0; for (uintptr_t o : Instances(cls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 24), 0); uint32_t ti = t->second, ci = c->second, bv = v ? 1 : 0;
+        memcpy(p.data(), &ti, 4); memcpy(p.data() + 8, &row, 4); memcpy(p.data() + 12, &ci, 4); memcpy(p.data() + 20, &bv, 4);
+        n += CallProcessEvent(o, fn, p.data()); }
+    Log("dsbool: " + table + "[" + std::to_string(row) + "]." + col + " = " + std::to_string(v) + " on " + std::to_string(n) + " store(s)");
+}
+void LocalRankedPlugin::PushOnlineMenu(const char* why) {
+    uintptr_t c = FindClass("GFxData_GameEvent_TA"); uint32_t mask = 0; int off = PropOffset(c, "bOnline", &mask), ro = PropOffset(c, "RowIndex");
+    if (off < 0 || !mask || ro < 0) { LogT("online_ui: bOnline/RowIndex not found"); return; }
+    for (uintptr_t o : Instances(c)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        uint32_t v = Rd<uint32_t>(o + off) | mask; WrRaw(o + off, &v, 4); int row = Rd<int>(o + ro); if (row >= 0) DsBool("GameEvent", row, "bOnline", true); }
+    LogT(std::string("online_ui: ") + why + " -> GameEvent.bOnline = 1");
 }
 
 // Concatenate `sfx` onto the FString at `fstrAddr` using the engine's Object.Concat_StrStr, so the new buffer is engine-allocated (old buffer leaked: a few bytes).

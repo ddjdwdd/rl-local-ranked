@@ -58,7 +58,7 @@ private:
     void MmrProbe();
     void HookRankedInit();
     bool ranked_init_hooked_ = false; int local_pl_ = 10;
-    bool AppendFStr(uintptr_t fstrAddr, const wchar_t* sfx, uintptr_t ctxObj); void RankedFoundPoll(); uintptr_t ranked_ge_ = 0; int found_polls_ = 0; uintptr_t cancel_patch_addr_ = 0; uint8_t cancel_patch_orig_[2] = {}; uintptr_t forfeit_patch_addr_ = 0; uint8_t forfeit_patch_orig_[2] = {};
+    bool AppendFStr(uintptr_t fstrAddr, const wchar_t* sfx, uintptr_t ctxObj); void RankedFoundPoll(); uintptr_t ranked_ge_ = 0; int found_polls_ = 0; uintptr_t cancel_patch_addr_ = 0; uint8_t cancel_patch_orig_[2] = {}; uintptr_t forfeit_patch_addr_ = 0; uint8_t forfeit_patch_orig_[2] = {}; uintptr_t pause_patch_addr_ = 0; uint8_t pause_patch_orig_[2] = {};
     void ApplyRankedPlaylist(int playlist, int attempt);
     void RankedPostMatch(int playlist, double humanPrev, double humanNew, double delta, bool won, const std::map<std::string, std::string>& kv);
     void SetSeasonReward(int level, int wins);
@@ -69,6 +69,8 @@ private:
     void UpdateRowSkill();
     bool skill_traced_ = false;
     void LogT(const std::string& line);
+    void DsBool(const std::string& table, int row, const std::string& col, bool v);
+    void PushOnlineMenu(const char* why);
     int SelectedCompetitive();
     void LaunchLocalMatch(int playlist);
     void HookPlay();

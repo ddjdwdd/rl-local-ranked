@@ -71,6 +71,10 @@ private:
     void LogT(const std::string& line);
     void DsBool(const std::string& table, int row, const std::string& col, bool v);
     void PushOnlineMenu(const char* why);
+    std::wstring Loc(const std::wstring& sec, const std::wstring& key, uintptr_t ctx);
+    void QueueStatus(const std::string& key);
+    void DsInt(const std::string& table, int row, const std::string& col, int v);
+    void DsStr(const std::string& table, int row, const std::string& col, const std::string& v);
     int SelectedCompetitive();
     void LaunchLocalMatch(int playlist);
     void HookPlay();

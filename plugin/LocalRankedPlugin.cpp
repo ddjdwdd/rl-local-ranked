@@ -155,6 +155,7 @@ void LocalRankedPlugin::onLoad() {
             if (ty == "BoolProperty") { uint32_t m = Rd<uint32_t>(prop + 0xC8), v = Rd<uint32_t>(o + off); v = std::stoi(a[3]) ? (v | m) : (v & ~m); WrRaw(o + off, &v, 4); }
             else if (ty == "FloatProperty") { float f = std::stof(a[3]); WrRaw(o + off, &f, 4); }
             else if (ty == "ByteProperty") { uint8_t v = (uint8_t)std::stoi(a[3]); WrRaw(o + off, &v, 1); }
+            else if (ty == "NameProperty") { auto nn = name2idx_.find(a[3]); if (nn == name2idx_.end()) { Log("lr_set: name not found"); return; } uint64_t v = nn->second; WrRaw(o + off, &v, 8); }
             else { int v = std::stoi(a[3]); WrRaw(o + off, &v, 4); }
             ++n; }
         Log("lr_set: " + a[1] + "." + a[2] + " (" + ty + "@" + std::to_string(off) + ") = " + a[3] + " on " + std::to_string(n) + " instance(s)");
@@ -163,6 +164,26 @@ void LocalRankedPlugin::onLoad() {
         if (a.size() < 5 || !UeInit()) return;
         DsBool(a[1], std::stoi(a[2]), a[3], std::stoi(a[4]) != 0);
     }, "lr_dsbool <Table> <Row> <Column> <0|1>", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_dsint", [this](std::vector<std::string> a) { if (a.size() >= 5 && UeInit()) DsInt(a[1], std::stoi(a[2]), a[3], std::stoi(a[4])); }, "lr_dsint <Table> <Row> <Column> <int>", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_dsstr", [this](std::vector<std::string> a) { if (a.size() < 5 || !UeInit()) return; std::string s; for (size_t i = 4; i < a.size(); ++i) s += (i > 4 ? " " : "") + a[i]; DsStr(a[1], std::stoi(a[2]), a[3], s); }, "lr_dsstr <Table> <Row> <Column> <text...>", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_fcall", [this](std::vector<std::string> a) {   // lr_fcall <Class> <Function> [int|str:text]: call on every live instance, first param = int (or FString)
+        if (a.size() < 3 || !UeInit()) return; uintptr_t cls = FindClass(a[1]); uintptr_t fn = cls ? FindFunction(cls, a[2]) : 0; if (!fn) { Log("lr_fcall: not found"); return; }
+        std::wstring ws; int n = 0; for (uintptr_t o : Instances(cls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+            std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 32), 0);
+            if (a.size() > 3 && a[3].rfind("str:", 0) == 0) { std::string s; for (size_t i = 3; i < a.size(); ++i) s += (i > 3 ? " " : "") + a[i]; s = s.substr(4); ws.assign(s.begin(), s.end()); struct { const wchar_t* d; int n, m; } fs{ ws.c_str(), (int)ws.size() + 1, (int)ws.size() + 1 }; memcpy(p.data(), &fs, 16); }
+            else if (a.size() > 3) { int v = std::stoi(a[3]); memcpy(p.data(), &v, 4); }
+            n += CallProcessEvent(o, fn, p.data()); }
+        Log("lr_fcall: " + a[1] + "." + a[2] + " on " + std::to_string(n));
+    }, "lr_fcall <Class> <Function> [int|str:text]", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_dsdirty", [this](std::vector<std::string> a) {   // lr_dsdirty <Table> <Row> <Column>: GFxDataStore_X.SetDirty -> Flash re-reads the proxy property
+        if (a.size() < 4 || !UeInit()) return; uintptr_t cls = FindClass("GFxDataStore_X"); uintptr_t fn = cls ? FindFunction(cls, "SetDirty") : 0;
+        auto t = name2idx_.find(a[1]), c = name2idx_.find(a[3]); if (!fn || t == name2idx_.end() || c == name2idx_.end()) { Log("lr_dsdirty: not found"); return; }
+        int n = 0; for (uintptr_t o : Instances(cls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+            std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 24), 0); uint32_t ti = t->second, ci = c->second; int row = std::stoi(a[2]);
+            memcpy(p.data(), &ti, 4); memcpy(p.data() + 8, &row, 4); memcpy(p.data() + 12, &ci, 4); n += CallProcessEvent(o, fn, p.data()); }
+        Log("lr_dsdirty: " + a[1] + "[" + a[2] + "]." + a[3] + " on " + std::to_string(n));
+    }, "lr_dsdirty <Table> <Row> <Column>", PERMISSION_ALL);
+    cvarManager->registerNotifier("lr_qstatus", [this](std::vector<std::string> a) { if (a.size() >= 2 && UeInit()) QueueStatus(a[1]); }, "lr_qstatus <MatchmakingMessages key>: SetStatus(Localize(...)) on the live OnlineMatchStatus row", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_unhook_all", [this](std::vector<std::string>) { UnhookAll(); }, "remove all lr hooks", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_probe_file", [this](std::vector<std::string> a) {
         // registers PRE hooks only; BakkesMod logs 'ERROR: <name> not found' for non-existent functions
@@ -913,6 +934,41 @@ void LocalRankedPlugin::DsBool(const std::string& table, int row, const std::str
         memcpy(p.data(), &ti, 4); memcpy(p.data() + 8, &row, 4); memcpy(p.data() + 12, &ci, 4); memcpy(p.data() + 20, &bv, 4);
         n += CallProcessEvent(o, fn, p.data()); }
     Log("dsbool: " + table + "[" + std::to_string(row) + "]." + col + " = " + std::to_string(v) + " on " + std::to_string(n) + " store(s)");
+}
+void LocalRankedPlugin::DsInt(const std::string& table, int row, const std::string& col, int v) {
+    uintptr_t cls = FindClass("GFxDataStore_X"); uintptr_t fn = cls ? FindFunction(cls, "SetIntValue") : 0;
+    auto t = name2idx_.find(table), c = name2idx_.find(col); if (!fn || t == name2idx_.end() || c == name2idx_.end()) { Log("dsint: class/fn/name not found"); return; }
+    for (uintptr_t o : Instances(cls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 24), 0); uint32_t ti = t->second, ci = c->second;
+        memcpy(p.data(), &ti, 4); memcpy(p.data() + 8, &row, 4); memcpy(p.data() + 12, &ci, 4); memcpy(p.data() + 20, &v, 4); CallProcessEvent(o, fn, p.data()); }
+    Log("dsint: " + table + "[" + std::to_string(row) + "]." + col + " = " + std::to_string(v));
+}
+void LocalRankedPlugin::DsStr(const std::string& table, int row, const std::string& col, const std::string& v) {
+    uintptr_t cls = FindClass("GFxDataStore_X"); uintptr_t fn = cls ? FindFunction(cls, "SetStringValue") : 0;
+    auto t = name2idx_.find(table), c = name2idx_.find(col); if (!fn || t == name2idx_.end() || c == name2idx_.end()) { Log("dsstr: class/fn/name not found"); return; }
+    std::wstring ws(v.begin(), v.end());
+    for (uintptr_t o : Instances(cls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 40), 0); uint32_t ti = t->second, ci = c->second; struct { const wchar_t* d; int n, m; } fs{ ws.c_str(), (int)ws.size() + 1, (int)ws.size() + 1 };
+        memcpy(p.data(), &ti, 4); memcpy(p.data() + 8, &row, 4); memcpy(p.data() + 12, &ci, 4); memcpy(p.data() + 24, &fs, 16); CallProcessEvent(o, fn, p.data()); }
+    Log("dsstr: " + table + "[" + std::to_string(row) + "]." + col + " = " + v);
+}
+// Object.Localize(Section, Key, Package) -> the game's own localized text (TAGame.INT is packed, so ask the engine).
+std::wstring LocalRankedPlugin::Loc(const std::wstring& sec, const std::wstring& key, uintptr_t ctx) {
+    uintptr_t fn = FindFunction(FindClass("Object"), "Localize"); if (!fn || !ctx) return L"";
+    struct FS { const wchar_t* d; int n, m; }; std::wstring pk = L"TAGame"; std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 72), 0);
+    FS a{ sec.c_str(), (int)sec.size() + 1, (int)sec.size() + 1 }, k{ key.c_str(), (int)key.size() + 1, (int)key.size() + 1 }, g{ pk.c_str(), 7, 7 };
+    memcpy(p.data(), &a, 16); memcpy(p.data() + 16, &k, 16); memcpy(p.data() + 32, &g, 16);
+    if (!CallProcessEvent(ctx, fn, p.data())) return L""; FS r; memcpy(&r, p.data() + 56, 16);
+    return (r.d && r.n > 0 && r.n < 512) ? std::wstring(r.d, r.n - 1) : L"";
+}
+// 5B queue: the game's own status path. SetStatus -> AddMessage appends SavedSearchStrings (+ change notify) and fires OnSearchMessage;
+// the play-menu folder tile builds its "Searching" banner from bSearching + SavedSearchStrings. No OnlineParty / matchmaking calls.
+void LocalRankedPlugin::QueueStatus(const std::string& key) {
+    uintptr_t cls = FindClass("GFxData_OnlineMatchStatus_TA"); uintptr_t fn = cls ? FindFunction(cls, "SetStatus") : 0; if (!fn) { Log("qstatus: SetStatus not found"); return; }
+    for (uintptr_t o : Instances(cls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        std::wstring txt = Loc(L"MatchmakingMessages", std::wstring(key.begin(), key.end()), o); if (txt.empty()) txt = std::wstring(key.begin(), key.end());
+        struct { const wchar_t* d; int n, m; } fs{ txt.c_str(), (int)txt.size() + 1, (int)txt.size() + 1 }; std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 32), 0); memcpy(p.data(), &fs, 16);
+        bool ok = CallProcessEvent(o, fn, p.data()); Log("qstatus: SetStatus('" + std::string(txt.begin(), txt.end()) + "') ok=" + std::to_string(ok)); }
 }
 void LocalRankedPlugin::PushOnlineMenu(const char* why) {
     uintptr_t c = FindClass("GFxData_GameEvent_TA"); uint32_t mask = 0; int off = PropOffset(c, "bOnline", &mask), ro = PropOffset(c, "RowIndex");

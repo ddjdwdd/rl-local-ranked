@@ -127,3 +127,4 @@ User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5
 
 ## 2026-12-07
 - User: 'restart match should be gone and change mode and match'. Fixed via data-store SetBoolValue(bOnline); user: 'perfect thats how it should be'.
+- User asked to save+commit the pause-menu change; will send freeplay/main-menu queue samples.

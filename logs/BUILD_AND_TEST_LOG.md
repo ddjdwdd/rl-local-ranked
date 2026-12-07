@@ -133,3 +133,7 @@ anked modeotpack	orch-archive`.
 ## 2026-12-07 17:02 - 5B online pause menu
 - Raw write of GFxData_GameEvent_TA.bOnline (UObject) is NOT seen by the Flash midgame menu. GFxDataStore_X.SetBoolValue('GameEvent', RowIndex, 'bOnline', 1) on the live stores IS: menu title 'Duel', items Resume / Report-Block / Settings / Report Server / Forfeit Match; no PAUSED, Restart Match, Change Mode/Match (user confirmed 'perfect', logs/screenshots/phase5b_pause_menu_online.webp).
 - Plugin: DsBool() + PushOnlineMenu() run on GFxHUD_TA.InitGFx POST and GFxHUD_TA.OpenMidgameMenu PRE for local ranked matches; notifier lr_dsbool. DLL 389632 bytes, hot-reloaded. Auto path not yet verified in a fresh match.
+
+## 2026-12-07 17:15 - pause menu auto path + queue experiments
+- Fresh 1v1 match 17:14: InitGFx POST and OpenMidgameMenu PRE pushed GameEvent.bOnline=1 automatically (log). Match then cut by a mid-match hot reload by Claude (patches removed); profile unchanged. Rule: never hot-reload during a match.
+- Queue (WIP): data-store bSearching shows the real top bar CANCEL SEARCH + icon and 'SEARCH IN PROGRESS' (tiles UNAVAILABLE); the centered SEARCHING/JOINING panel (reference: gearsrealm.com estimated-queue-time article, r/RocketLeague '4 second queue times') not shown yet. Debug notifiers added: lr_dsint, lr_dsstr, lr_dsdirty, lr_fcall, lr_qstatus (Localize MatchmakingMessages), lr_set NameProperty. Do NOT click the real CANCEL SEARCH (calls real matchmaking cancel) until hooked.

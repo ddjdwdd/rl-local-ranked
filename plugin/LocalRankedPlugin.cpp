@@ -241,6 +241,7 @@ void LocalRankedPlugin::AutoReady() {
             }
             if (auto_tries_ == 60 && !auto_done_) Log("AUTO-READY: gave up after 60 tries; run lr_ue_init / lr_unlock / lr_rank_sync manually");
         }
+        if (was_in_game_ && menu_ticks_ == 3 && local_match_active_ && !q_active_) { local_match_active_ = false; Log("AUTO-READY: left the local match -> local_match_active_ = false (freeplay/exhibition stay offline-style)"); }
         if (auto_done_ && was_in_game_ && menu_ticks_ == 3) { was_in_game_ = false; RankSync(); Log("AUTO-READY: back in menus after a match -> rank re-synced"); }
     }
     gameWrapper->SetTimeout([this](GameWrapper*) { AutoReady(); }, 1.0f);
@@ -1023,7 +1024,17 @@ void LocalRankedPlugin::QueueJoin() {
     QueueUi(true, "Joining");
     QueueMsg(L"Found game server! Connecting to Europe for " + mode + L"...");
     gameWrapper->SetTimeout([this, gen](GameWrapper*) { if (q_active_ && gen == q_gen_) QueueMsg(L"Sending reservation to game server"); }, 1.0f);
-    gameWrapper->SetTimeout([this, gen](GameWrapper*) { if (!q_active_ || gen != q_gen_) return; int pl = q_pl_; QueueEnd(); LogT("queue: joined -> launching local match"); LaunchLocalMatch(pl); }, 2.5f);
+    // join countdown (online: 3 beeps after JOINING): the game's own Flash event OnCountdownStarted(SecondsRemaining) + Matchmaking.CountdownSeconds
+    gameWrapper->SetTimeout([this, gen](GameWrapper*) { if (!q_active_ || gen != q_gen_) return; QueueCountdown(true, 3); }, 1.5f);
+    gameWrapper->SetTimeout([this, gen](GameWrapper*) { if (!q_active_ || gen != q_gen_) return; QueueCountdown(false, 0); int pl = q_pl_; QueueEnd(); LogT("queue: joined -> launching local match"); LaunchLocalMatch(pl); }, 4.5f);
+}
+void LocalRankedPlugin::QueueCountdown(bool start, int secs) {
+    uintptr_t cls = FindClass("GFxData_OnlineMatchStatus_TA"); uintptr_t fn = cls ? FindFunction(cls, start ? "OnCountdownStarted" : "HandleCountdownEnded") : 0;
+    if (fn) for (uintptr_t o : Instances(cls)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue; std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 16), 0); memcpy(p.data(), &secs, 4); CallProcessEvent(o, fn, p.data()); }
+    uintptr_t mm = FindClass("GFxData_Matchmaking_TA"); int co = mm ? PropOffset(mm, "CountdownSeconds") : -1;
+    if (co >= 0) for (uintptr_t o : Instances(mm)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue; WrRaw(o + co, &secs, 4); }
+    DsInt("Matchmaking", 0, "CountdownSeconds", secs);
+    LogT(std::string("queue: countdown ") + (start ? "started " : "ended ") + std::to_string(secs));
 }
 void LocalRankedPlugin::QueueEnd() {
     if (!q_active_) return; q_active_ = false; ++q_gen_;

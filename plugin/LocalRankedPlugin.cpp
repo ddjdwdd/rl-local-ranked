@@ -111,6 +111,7 @@ void LocalRankedPlugin::onLoad() {
     alive_ = true;
     PollCommands();
     gameWrapper->SetTimeout([this](GameWrapper*) { AutoReady(); }, 2.0f);   // Phase 5A: auto lr_ue_init -> lr_unlock -> lr_rank_sync
+    gameWrapper->SetTimeout([this](GameWrapper*) { KickIfReloadedInRanked(); }, 1.5f);   // 5B: reload during a local ranked match -> native disconnect popup + main menu
     cvarManager->registerNotifier("lr_ping", [this](std::vector<std::string>) { Log("pong"); }, "Phase 2: log a line", PERMISSION_ALL);
     cvarManager->registerNotifier("lr_hook", [this](std::vector<std::string> a) {
         for (size_t i = 1; i < a.size(); ++i) { std::string n = a[i]; for (size_t j = i + 1; j < a.size(); ++j) n += " " + a[j]; HookOne(n); Log("hooked " + n); break; }
@@ -222,6 +223,24 @@ void LocalRankedPlugin::PollCommands() {
 
 // Phase 5A readiness loop (every 1 s while loaded): in the menus (not in a game/replay) run lr_ue_init -> lr_unlock ->
 // lr_rank_sync, retrying until the local UniqueNetId is captured; after a match, re-sync once 3 s back in the menus.
+// A plugin (re)load while a local ranked match is loaded leaves it without its hooks/patches (no MMR, locked tiles later).
+// Like a server kick: queue the game's own disconnect popup via GFxShell_TA.HandleConnectionError(MessageType, Title, Message)
+// (it stores PendingErrorTitle/PendingErrorMessage, shown in the main menu) and leave the match with "disconnect".
+void LocalRankedPlugin::KickIfReloadedInRanked() {
+    std::string lm = gameWrapper->GetCurrentMap(); for (auto& ch : lm) ch = (char)tolower((unsigned char)ch);
+    if (!alive_ || lm.empty() || lm == "music_p" || lm.find("menu") != std::string::npos || gameWrapper->IsInFreeplay() || !UeInit()) return;   // RLBot matches can report IsInGame=0
+    uintptr_t gc = FindClass("GameEvent_Soccar_TA"); int mo = gc ? PropOffset(gc, "MatchType") : -1; bool ranked = false;
+    if (mo >= 0) for (uintptr_t ge : Instances(gc)) { if (FName(Rd<uint32_t>(ge + 0x48)).rfind("Default__", 0) == 0) continue;
+        uintptr_t mt = Rd<uintptr_t>(ge + mo); if (mt && FName(Rd<uint32_t>(Rd<uintptr_t>(mt + 0x50) + 0x48)) == "MatchType_PublicRanked_TA") ranked = true; }
+    if (!ranked) return;
+    uintptr_t sc = FindClass("GFxShell_TA"); uintptr_t fn = sc ? FindFunction(sc, "HandleConnectionError") : 0;
+    std::wstring title = L"KICKED", msg = L"Plugin reloading. The local ranked match was closed.";
+    if (fn) for (uintptr_t o : Instances(sc)) { if (FName(Rd<uint32_t>(o + 0x48)).rfind("Default__", 0) == 0) continue;
+        struct { const wchar_t* d; int n, m; } t{ title.c_str(), (int)title.size() + 1, (int)title.size() + 1 }, m{ msg.c_str(), (int)msg.size() + 1, (int)msg.size() + 1 };
+        std::vector<uint8_t> p((std::max)(Rd<int>(fn + 0x90), 48), 0); memcpy(p.data() + 8, &t, 16); memcpy(p.data() + 24, &m, 16); CallProcessEvent(o, fn, p.data()); }
+    Log("reload_kick: local ranked match loaded at plugin load -> disconnect popup + main menu");
+    cvarManager->executeCommand("unreal_command disconnect");
+}
 void LocalRankedPlugin::AutoReady() {
     if (!alive_) return;
     std::string map = gameWrapper->GetCurrentMap();
@@ -229,6 +248,10 @@ void LocalRankedPlugin::AutoReady() {
     std::string lm = map; for (auto& ch : lm) ch = (char)tolower((unsigned char)ch);
     bool inGame = lm != "music_p" && lm.find("menu") == std::string::npos;   // main menu map verified live 2026-12-06: "music_p"
     if (inGame) { was_in_game_ = true; menu_ticks_ = 0; }
+    // Competitive can be opened from freeplay too (Play menu): unlock there as well, not only in the main menu (user: "ranked is locking" after reloads).
+    if (inGame && !auto_done_ && gameWrapper->IsInFreeplay() && ++free_ticks_ % 3 == 0 && auto_tries_ < 60) {
+        ++auto_tries_; if (UeInit()) { if (!unlock_) Unlock(true); RankSync(); if (have_uid_) { auto_done_ = true; Log("AUTO-READY: unlocked + rank synced in freeplay (try " + std::to_string(auto_tries_) + ")"); } }
+    }
     else {
         ++menu_ticks_;
         if (!auto_done_ && menu_ticks_ >= 2 && menu_ticks_ % 3 == 0 && auto_tries_ < 60) {
@@ -258,6 +281,7 @@ void LocalRankedPlugin::onUnload() {
     if (forfeit_patch_addr_) { WrRaw(forfeit_patch_addr_, forfeit_patch_orig_, 2); forfeit_patch_addr_ = 0; }
     if (qcancel_patch_addr_) { WrRaw(qcancel_patch_addr_, qcancel_patch_orig_, 2); qcancel_patch_addr_ = 0; }
     if (pause_patch_addr_) { WrRaw(pause_patch_addr_, pause_patch_orig_, 2); pause_patch_addr_ = 0; }
+    if (chat_patch_addr_) { uint8_t z = 0; WrRaw(chat_patch_addr_, &z, 1); chat_patch_addr_ = 0; }
     alive_ = false;
     UnhookAll();
     Log("LocalRankedPlugin unloaded");
@@ -899,6 +923,13 @@ void LocalRankedPlugin::HookRankedInit() {
         } else if (mt && mtc != "MatchType_PublicRanked_TA" && pause_patch_addr_) {
             WrRaw(pause_patch_addr_, pause_patch_orig_, 2); pause_patch_addr_ = 0; LogT("ranked_init: restored GameInfo.AllowPausing (" + mtc + ")");
         }
+        // 5B chat: GFxHUD_TA.CanOpenChatByFilter starts with `NetMode != NM_Standalone(0) && !AnyPlayerChatRestricted() && ...` (decoded 2026-12-07:
+        // 9b 38 3a <NetMode> 38 3a 24 00 16). Offline = Standalone -> chat never opens. Patch only that ByteConst 0 -> 0xFF while a local ranked match runs.
+        if (mt && mtc == "MatchType_PublicRanked_TA" && local_match_active_ && !chat_patch_addr_) {
+            uintptr_t fn = FindFunction(FindClass("GFxHUD_TA"), "CanOpenChatByFilter"); uintptr_t sp = fn ? Rd<uintptr_t>(fn + 0x98) : 0; int n = fn ? Rd<int>(fn + 0xA0) : 0;
+            for (int i = 0; sp && i + 4 < n && i < 64; ++i) { uint8_t q[4]; RdRaw(sp + i, q, 4); if (q[0] == 0x24 && q[1] == 0x00 && q[2] == 0x16 && q[3] == 0x18) { chat_patch_addr_ = sp + i + 1; uint8_t ff = 0xFF; WrRaw(chat_patch_addr_, &ff, 1); break; } }
+            LogT(chat_patch_addr_ ? "ranked_init: patched GFxHUD_TA.CanOpenChatByFilter NetMode check (chat offline)" : "ranked_init: CanOpenChatByFilter pattern NOT found");
+        } else if (mt && mtc != "MatchType_PublicRanked_TA" && chat_patch_addr_) { uint8_t z = 0; WrRaw(chat_patch_addr_, &z, 1); chat_patch_addr_ = 0; LogT("ranked_init: restored CanOpenChatByFilter (" + mtc + ")"); }
         if (mt && mtc == "MatchType_PublicRanked_TA" && !forfeit_patch_addr_) {
             // Instant WIN at kickoff (user report 2026-12-06; every ranked match ended ~4 s after ForceMatchStart): Countdown.EndState,
             // WaitingForPlayers.CheckStart and ShouldTeamForfeitFromPlayerLeave call MatchType.CanCheckForForfeit() (virtual, FName 0x11bba);

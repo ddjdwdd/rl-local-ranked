@@ -58,7 +58,7 @@ private:
     void MmrProbe();
     void HookRankedInit();
     bool ranked_init_hooked_ = false; int local_pl_ = 10;
-    bool AppendFStr(uintptr_t fstrAddr, const wchar_t* sfx, uintptr_t ctxObj); void RankedFoundPoll(); uintptr_t ranked_ge_ = 0; int found_polls_ = 0; uintptr_t cancel_patch_addr_ = 0; uint8_t cancel_patch_orig_[2] = {}; uintptr_t forfeit_patch_addr_ = 0; uint8_t forfeit_patch_orig_[2] = {}; uintptr_t pause_patch_addr_ = 0; uint8_t pause_patch_orig_[2] = {};
+    bool AppendFStr(uintptr_t fstrAddr, const wchar_t* sfx, uintptr_t ctxObj); void RankedFoundPoll(); uintptr_t ranked_ge_ = 0; int found_polls_ = 0; uintptr_t cancel_patch_addr_ = 0; uint8_t cancel_patch_orig_[2] = {}; uintptr_t forfeit_patch_addr_ = 0; uint8_t forfeit_patch_orig_[2] = {}; uintptr_t chat_patch_addr_ = 0; uintptr_t pause_patch_addr_ = 0; uint8_t pause_patch_orig_[2] = {};
     void ApplyRankedPlaylist(int playlist, int attempt);
     void RankedPostMatch(int playlist, double humanPrev, double humanNew, double delta, bool won, const std::map<std::string, std::string>& kv);
     void SetSeasonReward(int level, int wins);
@@ -72,7 +72,7 @@ private:
     void DsBool(const std::string& table, int row, const std::string& col, bool v);
     void PushOnlineMenu(const char* why);
     void QueueUi(bool searching, const char* state); void QueueMsg(const std::wstring& txt); void QueueCancelPatch(bool on); void QueueStart(int pl); void QueueJoin(); void QueueEnd(); void QueueCountdown(bool start, int secs);
-    bool q_active_ = false, qcancel_hooked_ = false; int q_pl_ = 0, q_gen_ = 0; float q_wait_ = 0; unsigned long long q_t0_ = 0; uintptr_t qcancel_patch_addr_ = 0; uint8_t qcancel_patch_orig_[2] = {};
+    int free_ticks_ = 0; void KickIfReloadedInRanked(); bool q_active_ = false, qcancel_hooked_ = false; int q_pl_ = 0, q_gen_ = 0; float q_wait_ = 0; unsigned long long q_t0_ = 0; uintptr_t qcancel_patch_addr_ = 0; uint8_t qcancel_patch_orig_[2] = {};
     std::wstring Loc(const std::wstring& sec, const std::wstring& key, uintptr_t ctx);
     void QueueStatus(const std::string& key);
     void DsInt(const std::string& table, int row, const std::string& col, int v);

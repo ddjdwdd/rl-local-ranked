@@ -178,3 +178,8 @@ User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5
 - Found: game screenshot shifted when the window moved during capture -> capture_game() discards such shots. This Claude session is elevated -> bridge restarted non-elevated via explorer.exe.
 - Hello NOT sent: Claude in Chrome not connected (list_connected_browsers = []).
 - Next: user signs the CLI in, loads the extension, tries one real round trip. Phase 6 not started.
+
+## 2026-12-08 ~01:06 — Live Gemini check
+- Claude in Chrome connected. Sent "hello from claude" in the existing Gemini bridge chat (user: "do it again"). Gemini replied that posting works and asked: round-trip test first, or Phase 6.
+- Verified on the real page: editor selector, "Send message", "Stop response", model-response/message-content.
+- Not done: CLI still loggedIn=false (credentials file unchanged since 12-06); bridge extension not injected (no status pill). No round trip.

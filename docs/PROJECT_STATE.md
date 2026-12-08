@@ -149,4 +149,4 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
 - Spawned Claude: `--permission-mode dontAsk`, prompt via stdin.
 - CLI: %LOCALAPPDATA%\Claude-Data\*\claude-code\<ver>\*\claude.exe (2.1.335 verified), auto-detected.
 - BLOCKERS: CLI not signed in; extension not yet loaded.
-- UNVERIFIED: real Gemini DOM selectors / image paste; real SendInput into Rocket League (never sent); a signed-in `claude -p` round trip.
+- VERIFIED 2026-12-08 on real Gemini: editor, send, stop and reply selectors. UNVERIFIED: image paste; real SendInput into Rocket League (never sent); a signed-in `claude -p` round trip.

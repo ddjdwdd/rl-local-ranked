@@ -1,0 +1,8 @@
+# Bench / reverse-engineering tools (not needed to play). Versions as on the dev PC 2026-12-08.
+-r requirements.txt
+rocketsim==2.2.1
+numpy==2.5.5
+onnxruntime==1.32.0
+capstone==5.0.9
+pefile==2024.8.26
+requests==2.34.2

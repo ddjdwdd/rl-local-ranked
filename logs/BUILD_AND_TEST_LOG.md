@@ -231,3 +231,7 @@ anked modeotpack	orch-archive`.
 ## 2026-12-08 division-aware 1v1 bot range
 - pytest 203 passed (new test_bot_range_1v1.py). No C++ change, no deploy needed (roll_match.py runs per Play).
 - 2026-12-08 1v1 ladder moved to GC2..SSL (1224..1432): pytest 208 passed.
+
+## 2026-12-08 installer + launcher
+- pip: pywebview 6.2.1, pythonnet 3.2.1, clr_loader 0.3.1, bottle 0.13.5, proxy_tools 0.1.0 into .venv (PIP_CACHE_DIR D:\ranked mode\cache\pip). WebView2 runtime 158.0.4370.61.
+- pytest 250 passed; plugin\build\Release\mmr_test.exe: all passed. UI JS: node --check ok + fake-DOM run ok.

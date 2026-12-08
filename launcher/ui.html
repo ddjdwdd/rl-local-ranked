@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RL Local Ranked</title>
+<style>
+  :root { --bg:#0e1014; --card:#171a21; --line:#262b35; --text:#e6e8ec; --dim:#8a93a3; --accent:#3b82f6;
+          --ok:#22c55e; --idle:#eab308; --bad:#ef4444; --warn:#f97316; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 "Segoe UI", system-ui, sans-serif; }
+  header { display:flex; align-items:center; gap:16px; padding:14px 22px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; font-weight:600; letter-spacing:.3px; }
+  nav { margin-left:auto; display:flex; gap:4px; }
+  nav button { background:none; border:1px solid transparent; color:var(--dim); padding:6px 14px; border-radius:6px; cursor:pointer; font:inherit; }
+  nav button.on { color:var(--text); border-color:var(--line); background:var(--card); }
+  main { padding:18px 22px; }
+  .view { display:none; } .view.on { display:block; }
+  .ranks { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .mode { color:var(--dim); font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+  .rank { font-size:22px; font-weight:600; margin-top:6px; }
+  .div { color:var(--dim); }
+  .mmr { font-size:30px; font-weight:700; margin-top:8px; font-variant-numeric:tabular-nums; }
+  .sub { color:var(--dim); font-size:12px; margin-top:4px; }
+  .status { display:flex; flex-wrap:wrap; gap:8px 18px; margin:16px 0; }
+  .dot { display:inline-flex; align-items:center; gap:7px; color:var(--dim); font-size:13px; cursor:default; }
+  .dot i { width:9px; height:9px; border-radius:50%; background:var(--dim); display:inline-block; }
+  .dot i.ok { background:var(--ok); } .dot i.idle { background:var(--idle); } .dot i.bad { background:var(--bad); } .dot i.warn { background:var(--warn); }
+  #play { width:100%; padding:16px; font-size:18px; font-weight:700; letter-spacing:2px; color:#fff; background:var(--accent);
+          border:none; border-radius:10px; cursor:pointer; }
+  #play:disabled { background:#334155; cursor:default; }
+  pre#log { background:#0a0c10; border:1px solid var(--line); border-radius:8px; padding:10px; height:150px; overflow:auto;
+            color:var(--dim); font:12px/1.4 Consolas, monospace; margin:14px 0 0; white-space:pre-wrap; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:1px; color:var(--dim); margin:18px 0 8px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0; }
+  button.b { background:#232836; color:var(--text); border:1px solid var(--line); padding:7px 12px; border-radius:6px; cursor:pointer; font:inherit; }
+  button.b:hover { border-color:#3a4252; }
+  button.danger { border-color:#5b2323; }
+  input, select { background:#0a0c10; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; }
+  input[type=number] { width:110px; }
+  label.t { display:flex; gap:8px; align-items:center; margin:6px 0; }
+  table { border-collapse:collapse; width:100%; margin-top:8px; }
+  td, th { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); font-size:13px; }
+  th { color:var(--dim); font-weight:500; }
+  .msg { color:var(--dim); font-size:12px; margin-top:6px; white-space:pre-wrap; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RL LOCAL RANKED</h1>
+  <nav><button id="tab-main" class="on" onclick="tab('main')">Play</button><button id="tab-set" onclick="tab('set')">Settings</button></nav>
+</header>
+<main>
+  <section id="view-main" class="view on">
+    <div class="ranks">
+      <div class="card"><div class="mode">Ranked Duel 1v1</div><div class="rank" id="r1">-</div><div class="div" id="d1"></div>
+        <div class="mmr" id="m1">-</div><div class="sub" id="p1"></div></div>
+      <div class="card"><div class="mode">Ranked Doubles 2v2</div><div class="rank" id="r2">-</div><div class="div" id="d2"></div>
+        <div class="mmr" id="m2">-</div><div class="sub" id="p2"></div></div>
+    </div>
+    <div class="status" id="status"></div>
+    <button id="play" onclick="play()">PLAY</button>
+    <pre id="log"></pre>
+  </section>
+
+  <section id="view-set" class="view">
+    <h2>Import real rank</h2>
+    <div class="row"><button class="b" onclick="impLocal()">1. Scan local Rocket League logs</button></div>
+    <div class="row">
+      <span>2. Tracker Network:</span>
+      <select id="plat"><option>epic</option><option>steam</option><option>psn</option><option>xbl</option></select>
+      <input id="user" placeholder="username / id">
+      <button class="b" onclick="impTrn()">Open and read</button>
+    </div>
+    <div class="row">
+      <span>3. Manual:</span> 1v1 <input id="man1" type="number" min="0" max="3500"> 2v2 <input id="man2" type="number" min="0" max="3500">
+      <button class="b" onclick="impManual()">Use these</button>
+    </div>
+    <div class="msg" id="impmsg"></div>
+    <div id="confirm" class="card hidden" style="margin-top:10px">
+      <div class="row"><label class="t"><input type="checkbox" id="c10" checked onchange="prev()"> 1v1</label>
+        <label class="t"><input type="checkbox" id="c11" checked onchange="prev()"> 2v2</label>
+        <span style="margin-left:18px"></span>
+        <label class="t"><input type="radio" name="pl" value="keep" checked onchange="prev()"> keep current placements</label>
+        <label class="t"><input type="radio" name="pl" value="complete" onchange="prev()"> mark placements 10/10</label></div>
+      <table id="ptab"></table>
+      <div class="row" style="margin-top:10px"><button class="b" onclick="applyImp()">Apply (backup is saved first)</button>
+        <button class="b" onclick="hide('confirm')">Cancel</button></div>
+    </div>
+
+    <h2>Options</h2>
+    <label class="t"><input type="checkbox" id="o-bot_range" onchange="tog('bot_range')"> 1v1 division-aware bot range (off: nearest-MMR bots, SSL ladder from 1342)</label>
+    <label class="t"><input type="checkbox" id="o-bot_chat" onchange="tog('bot_chat')"> Bot chat</label>
+    <label class="t"><input type="checkbox" id="o-auto_ff" onchange="tog('auto_ff')"> Bot auto-forfeit (mercy / comeback rule)</label>
+    <div class="msg">Options apply from the next match.</div>
+
+    <h2>Maintenance</h2>
+    <div class="row">
+      <button class="b" onclick="act('reload_plugin')">Hot-reload / repair plugin DLL</button>
+      <button class="b" onclick="act('verify_bots')">Verify bots</button>
+      <button class="b" onclick="act('repair')">Repair (run installer)</button>
+      <button class="b danger" onclick="resetSeason()">Reset season to 600 MMR</button>
+    </div>
+    <div class="msg" id="mmsg"></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const api = () => window.pywebview.api;
+function tab(t) { for (const v of ['main','set']) { $('view-'+v).classList.toggle('on', v===t); $('tab-'+v).classList.toggle('on', v===t); } }
+function hide(id) { $(id).classList.add('hidden'); }
+let lastLog = '';
+async function refresh() {
+  let s; try { s = await api().get_state(); } catch (e) { return; }
+  for (const [k, n] of [['1v1','1'],['2v2','2']]) {
+    const m = s.modes[k];
+    $('r'+n).textContent = m.rank; $('d'+n).textContent = m.division; $('m'+n).textContent = m.mmr + ' MMR';
+    $('p'+n).textContent = (m.placement < 10 ? 'Placements ' : 'Placed ') + m.placement + '/10 · ' + m.wins + 'W ' + m.losses + 'L';
+  }
+  $('status').innerHTML = Object.entries(s.status).map(([k,[c,t]]) => `<span class="dot" title="${t}"><i class="${c}"></i>${k}</span>`).join('');
+  const p = $('play'); p.disabled = s.busy; p.textContent = s.busy ? (s.phase === 'in_game' ? 'IN GAME' : 'STARTING...') : 'PLAY';
+  const log = s.log.join('\n'); if (log !== lastLog) { lastLog = log; $('log').textContent = log; $('log').scrollTop = 1e9; }
+  for (const k of ['bot_range','bot_chat','auto_ff']) { const el = $('o-'+k); if (document.activeElement !== el) el.checked = s.settings[k]; }
+}
+async function play() { await api().play(); refresh(); }
+async function tog(k) { await api().set_toggle(k, $('o-'+k).checked); }
+function showFound(r, note) {
+  if (r.error) { $('impmsg').textContent = r.error; hide('confirm'); return; }
+  const f = r.found || {}; const keys = Object.keys(f);
+  let t = note || '';
+  if (!keys.length) { $('impmsg').textContent = t + 'No rating found.'; hide('confirm'); return; }
+  t += keys.map(k => (k==='10'?'1v1':'2v2') + ': ' + f[k].mmr + (f[k].rank ? ' ('+f[k].rank+')' : '') + (f[k].when ? ' at '+f[k].when : '') + '\n   from ' + f[k].source).join('\n');
+  $('impmsg').textContent = t;
+  $('c10').checked = '10' in f; $('c11').checked = '11' in f;
+  $('confirm').classList.remove('hidden'); prev();
+}
+async function impLocal() {
+  $('impmsg').textContent = 'scanning...';
+  const r = await api().import_local();
+  let note = `Scanned ${r.files} log file(s).` + (r.verified_format ? '' : ' Log line format UNVERIFIED (no rating line seen on the dev PC).') + '\n';
+  if (r.errors.length) note += 'Errors: ' + r.errors.join('; ') + '\n';
+  showFound(r, note);
+}
+async function impTrn() { $('impmsg').textContent = 'opening Tracker Network (up to 60 s)...'; showFound(await api().import_trn($('plat').value, $('user').value)); }
+async function impManual() { showFound(await api().import_manual($('man1').value, $('man2').value)); }
+function modes() { return [['c10',10],['c11',11]].filter(([id]) => $(id).checked).map(([,m]) => m); }
+function placements() { return document.querySelector('input[name=pl]:checked').value; }
+async function prev() {
+  const r = await api().import_preview(modes(), placements());
+  if (r.error) { $('ptab').innerHTML = ''; return; }
+  $('ptab').innerHTML = '<tr><th>Mode</th><th>Now</th><th>After</th><th>Placements</th></tr>' +
+    r.rows.map(x => `<tr><td>${x.mode}</td><td>${x.old_mmr} · ${x.old_rank}</td><td>${x.new_mmr} · ${x.new_rank}</td><td>${x.placements}</td></tr>`).join('');
+}
+async function applyImp() {
+  const r = await api().import_apply(modes(), placements());
+  $('impmsg').textContent = r.error ? r.error : 'Saved. Backup: ' + (r.backup || '(no previous profile)');
+  if (!r.error) hide('confirm'); refresh();
+}
+async function act(name) {
+  $('mmsg').textContent = 'working...';
+  const r = await api()[name]();
+  $('mmsg').textContent = name === 'verify_bots' ? (r.ok ? 'All bots present.' : 'Missing: ' + r.missing.concat(r.runtimes_missing).join(', ')) : (r.msg || (r.ok ? 'done' : 'failed'));
+  refresh();
+}
+async function resetSeason() {
+  if (!confirm('Reset 1v1 and 2v2 to 600 MMR with 0/10 placements? A backup is saved first.')) return;
+  const r = await api().reset_season(); $('mmsg').textContent = 'Season reset. Backup: ' + (r.backup || '-'); refresh();
+}
+window.addEventListener('pywebviewready', () => { refresh(); setInterval(refresh, 2000); });
+</script>
+</body>
+</html>

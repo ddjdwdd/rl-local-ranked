@@ -1,0 +1,11 @@
+{
+  "_doc": "Rank import sources for the launcher (launcher/rank_import.py). LOCAL LOG PATTERNS ARE UNVERIFIED: on the dev PC (2026-12-08) 34 Launch*.log files (95,660 lines) contain no Mu / MMR / skill value at all; the only playlist line is 'Online: TryToPlayOnlineWithAntiCheat ControllerID=(-1) PlaylistId=(10)'. All of those logs come from the offline -rlbot game. Each pattern is a Python regex with named groups 'playlist' and either 'mu' (MMR = mu * 20 + 100) or 'mmr'. Add a real pattern here once a log line with a rating has been seen. data/online_mmr_cache.json (optional, same keys as the output: {\"10\": {\"mmr\": 1234, \"ts\": 1765000000, \"source\": \"...\"}, \"11\": {\"mu\": 40.5, ...}}) is read too; the newest value per playlist wins. TRN layout VERIFIED 2026-12-08 on a public profile page (innerText): 'RANKED DUEL 1V1' / 'Current' / '1,732' and the playlist table 'Ranked Duel 1v1' / '<Rank> Division I' / '1,732'.",
+  "log_dir": "%USERPROFILE%/Documents/My Games/Rocket League/TAGame/Logs",
+  "log_glob": "Launch*.log",
+  "log_patterns": [
+    {"regex": "PlaylistI[dD]=\\(?(?P<playlist>\\d+)\\)?.*?\\bMu=\\(?(?P<mu>-?\\d+(?:\\.\\d+)?)", "verified": false},
+    {"regex": "Playlist(?:ID|Id)?[=: ]+\\(?(?P<playlist>\\d+)\\)?.*?\\bMMR[=: ]+\\(?(?P<mmr>\\d+(?:\\.\\d+)?)", "verified": false}
+  ],
+  "trn_platforms": {"epic": "verified", "steam": "verified", "psn": "verified", "xbl": "UNVERIFIED"},
+  "trn_url": "https://rocketleague.tracker.network/rocket-league/profile/{platform}/{user}/overview"
+}

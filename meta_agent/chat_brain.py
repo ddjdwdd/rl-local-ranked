@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RUNTIME = ROOT / "runtime"
 QC_TABLE = ROOT / "config" / "quickchat_table.json"
 CHAT_CFG = ROOT / "config" / "chat.json"
+SETTINGS = ROOT / "data" / "settings.json"   # launcher toggles: {"bot_chat": bool, "auto_ff": bool}; missing -> both on
 
 # user spec 2026-12-06 (weights sum to 1.0)
 PERSONALITIES = {
@@ -317,13 +318,16 @@ class ChatBrain:
 
     def __init__(self, name: str, index: int, team: int, personality: str, mode: str = "1v1",
                  out_path: Path | None = None, human_chat_path: Path | None = None, rng: random.Random | None = None,
-                 qc_table: dict | None = None, cfg: dict | None = None):
+                 qc_table: dict | None = None, cfg: dict | None = None, settings: dict | None = None):
         self.name, self.index, self.team, self.personality, self.mode = name, index, team, personality, mode
         self.out_path = Path(out_path or RUNTIME / "bot_chat.jsonl")
         self.human_path = Path(human_chat_path or RUNTIME / "human_chat.jsonl")
         self.rng = rng or random.Random()
         self.qc = qc_table if qc_table is not None else _load_json(QC_TABLE, {})
         self.cfg = cfg if cfg is not None else _load_json(CHAT_CFG, {})
+        st = settings if settings is not None else (_load_json(SETTINGS, {}) or {})
+        self.chat_on = bool(st.get("bot_chat", True))      # off: no bot chat lines at all (commands like ff_vote still go)
+        self.auto_ff_on = bool(st.get("auto_ff", True))    # off: no mercy / comeback auto-forfeit
         self._heap: list[_Out] = []; self._seq = 0
         self._sent_times: list[float] = []; self._cooldown_until = 0.0
         self._prev = None; self._ticks = 0; self._human_off = None
@@ -334,6 +338,8 @@ class ChatBrain:
 
     # ---------- output
     def say(self, kind: str, value: str, channel: int, now: float, delay: float | None = None) -> bool:
+        if not self.chat_on:
+            return False
         if kind == "qc" and value not in self.qc and value not in QC.values():
             return False
         d = self.rng.uniform(REACT_MIN, REACT_MAX) if delay is None else delay
@@ -526,7 +532,7 @@ class ChatBrain:
         return deficit, left, gpm, expected, deficit >= MERCY_MIN_DEFICIT and expected < deficit - MERCY_MARGIN
 
     def _mercy_live(self, s):
-        return not self._ff_sent and s["played"] < 1e9 and s["phase"] != mercy_ended_phase()
+        return self.auto_ff_on and not self._ff_sent and s["played"] < 1e9 and s["phase"] != mercy_ended_phase()
 
     def _mercy_fire(self, s, now, reason):
         deficit, left, gpm, expected, _ = self._mercy_state(s)

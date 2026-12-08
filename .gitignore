@@ -42,3 +42,10 @@ logs/bench/verify_a28/
 logs/launcher_run.log
 logs/deploy_plugin.log
 logs/screenshots/live6_02_desktop.png
+# launcher / installer per-machine files
+data/settings.json
+data/local_paths.json
+data/online_mmr_cache.json
+runtime/*.bat
+logs/install.log
+logs/launcher.log

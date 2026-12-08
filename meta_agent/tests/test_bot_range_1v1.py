@@ -176,3 +176,15 @@ def test_every_reachable_tier_has_1v1_archetypes():
         assert pool, TIERS[t]
         for aid in pool:
             assert 1 <= len(MAPPING[aid]["children"]) <= 3, aid
+
+
+def test_disabled_ladder_starts_at_1v1_ssl_floor():
+    """Launcher toggle off: the 1v1 ladder starts at the SSL floor (1342), not at ssl_plus_start (1254)."""
+    off = dict(CFG, enabled=False)
+    plus_ids = {s["id"] for s in LADDER["steps"] if s["ssl_plus"]}
+    for mmr in (1254, 1300, 1341):
+        for seed in range(20):
+            assert roll(mmr, seed, cfg=off)["opponents"][0]["archetype"] not in plus_ids, (mmr, seed)
+    assert roll(START["SSL"], 0, cfg=off)["opponents"][0]["archetype"] == "L05"   # Kira step = 1342
+    assert roll(1432, 0, cfg=off)["opponents"][0]["archetype"] == "L08"
+    assert roll(1254, 0)["opponents"][0]["archetype"] == "L02"                    # enabled: from 1254

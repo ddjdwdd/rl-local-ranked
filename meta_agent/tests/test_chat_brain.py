@@ -319,3 +319,28 @@ def test_mercy_lead_4_at_1_00_left_forfeits(tmp_path):
     assert cmds(tmp_path) == []                                    # 1:30 left: needs 5
     run30(b, pkt(score=(4, 0), goals=(4, 0), elapsed=240.0), 60.0); b.flush(200.0)
     assert cmds(tmp_path) == ["ff_vote"] and b.mercy_ff["reason"] == "lead"
+
+# launcher toggles (data/settings.json): bot chat off -> no lines; auto-FF off -> no mercy forfeit
+def test_auto_ff_toggle_off_blocks_mercy(tmp_path):
+    b = ChatBrain("p1", 1, 1, "silent_grinder", "1v1", out_path=tmp_path / "bot_chat.jsonl",
+                  human_chat_path=tmp_path / "human_chat.jsonl", rng=random.Random(1), qc_table=QC_TABLE, cfg={},
+                  settings={"auto_ff": False})
+    run30(b, pkt(score=(6, 0), goals=(6, 0), elapsed=120.0), 0.0); b.flush(200.0)
+    assert cmds(tmp_path) == [] and b.chat_on
+
+
+def test_bot_chat_toggle_off_blocks_lines(tmp_path):
+    b = ChatBrain("p1", 1, 1, "wholesome_gg", "1v1", out_path=tmp_path / "bot_chat.jsonl",
+                  human_chat_path=tmp_path / "human_chat.jsonl", rng=Always(), qc_table=QC_TABLE, cfg={},
+                  settings={"bot_chat": False})
+    assert not b.say("text", "gg", 0, 0.0) and b.auto_ff_on
+    b.flush(100.0)
+    assert not (tmp_path / "bot_chat.jsonl").exists()
+
+
+def test_settings_file_read(tmp_path, monkeypatch):
+    f = tmp_path / "settings.json"; f.write_text('{"bot_chat": false}')
+    monkeypatch.setattr(cb, "SETTINGS", f)
+    b = ChatBrain("p1", 1, 1, "silent_grinder", "1v1", out_path=tmp_path / "o.jsonl", human_chat_path=tmp_path / "h.jsonl",
+                  qc_table=QC_TABLE, cfg={})
+    assert not b.chat_on and b.auto_ff_on

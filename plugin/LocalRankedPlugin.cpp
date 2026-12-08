@@ -445,6 +445,17 @@ void LocalRankedPlugin::Unlock(bool on) {
             if (!unlock_ || !params || !CompetitiveIdForGfx(caller.memory_address)) return;
             uint8_t t = Rd<uint8_t>((uintptr_t)params); if (t != 0) { uint8_t z = 0; WrRaw((uintptr_t)params, &z, 1); Log("unlock: SetBanner(type " + std::to_string(t) + ") -> 0"); }
         });
+        // red "THIS FEATURE HAS BEEN TEMPORARILY DISABLED" on the Competitive screen: UpdateOnlineStatus (every 2 s) ->
+        // SetOnlineStatusError(str NewStatusError@0) (signature read from live memory 2026-12-08). Offline: make it empty (Count=0).
+        std::string fOse = "Function TAGame.GFxData_OnlineMatch_TA.SetOnlineStatusError";
+        gameWrapper->HookEventWithCaller<ActorWrapper>(fOse, [this](ActorWrapper, void* params, std::string) {
+            if (!unlock_ || !params) return;
+            uintptr_t s = (uintptr_t)params; int n = Rd<int>(s + 8);
+            if (n <= 0) return;
+            if (!status_err_logged_) { status_err_logged_ = true; const wchar_t* d = Rd<const wchar_t*>(s);
+                std::wstring w = d ? std::wstring(d, (std::min)(n, 200)) : L""; Log("unlock: SetOnlineStatusError cleared ('" + std::string(w.begin(), w.end()) + "')"); }
+            int z = 0; WrRaw(s + 8, &z, 4);
+        });
         std::string f4 = "Function TAGame.MenuTreeNode_Playlist_TA.HandleFirstTimeClicked";
         gameWrapper->HookEventWithCallerPost<ActorWrapper>(f4, [this](ActorWrapper caller, void* params, std::string) {
             if (!unlock_ || !params) return;

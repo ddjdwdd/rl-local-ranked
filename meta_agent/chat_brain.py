@@ -1,4 +1,4 @@
-"""Phase 5C: contextual + toxic bot chat (Tier 1 always on, Tier 2 optional async LLM, default OFF).
+﻿"""Phase 5C: contextual + toxic bot chat (Tier 1 always on, Tier 2 optional async LLM, default OFF).
 
 Delivery (verified live 2026-12-07): this module appends JSON lines to runtime/bot_chat.jsonl; the BakkesMod plugin polls the
 file every 0.1 s and calls HUDBase_TA.Message_TA with the bot's PRI, so lines show in Rocket League's real chat box under the
@@ -12,6 +12,7 @@ Heuristic events (open-net miss, whiff near net) are approximations from packet 
 from __future__ import annotations
 
 import heapq
+import math
 import json
 import os
 import queue
@@ -42,6 +43,31 @@ SPAM_SPACING = 0.25
 BURST_MAX, BURST_WINDOW, COOLDOWN = 3, 2.0, 3.0
 MATCH_SECONDS = 300.0
 FF_AFTER_ELAPSED = 90.0          # 5:00 match, "3:30 remaining" = 90 s elapsed (user-stated rule, see 5B forfeit)
+# auto-forfeit (user 2026-12-08), never in overtime or after the end; sent as the normal ff_vote command: the plugin forfeits
+# a team with no human at once; on the human's team the bot only types "ff" (the human keeps the choice).
+# Mercy: from 3:30 left a MERCY_LEAD deficit forfeits at once. Comeback: from 2:00 left, when the team's own goals-per-minute
+# rate says no comeback is possible, it forfeits on the opponent's next goal; its own goal discards that.
+MERCY_MAX_GOALS_PER_MINUTE = 4.0   # fastest pace counted (1 goal per 15 s); the real pace is the team's own rate (_maybe_mercy_ff)
+MERCY_MIN_DEFICIT = 4   # user 2026-12-08: min 3, then "add 1 goal to every case" -> 4
+MERCY_MARGIN = 2          # user 2026-12-08: ff only if expected goals < deficit - 2 (margin 1, then +1 goal to every case)
+MERCY_PRIOR_GOALS = 2.0   # rate = (goals + 2) / (minutes + 1): +1 'not never scoring' and +1 goal over +1 minute head start
+MERCY_PRIOR_MINUTES = 1.0
+MERCY_LEAD = 6            # user 2026-12-08: a 6-goal lead ends it at once (from 3:30 left, the normal FF time)
+MERCY_LEAD_MIN = 2        # user 2026-12-08: lower the mercy lead gradually, minimum 2 (1:00 left = 4, as asked before)
+MERCY_LEAD_SECONDS = 30.0 # user 2026-12-08: starts dropping at 2:00 left: lead = 2 + floor(seconds left / 30), clamped to 2..6
+                          # (6 until 2:00, 5 from 1:59, 4 from 1:29 incl. 1:00, 3 from 0:59, 2 from 0:29)
+
+
+def mercy_lead(left: float) -> int:
+    return max(MERCY_LEAD_MIN, min(MERCY_LEAD, MERCY_LEAD_MIN + math.floor(left / MERCY_LEAD_SECONDS)))
+COMEBACK_CHECK_PLAYED = 180.0   # user 2026-12-08: from 2:00 left, if no comeback is possible (rate rule) the bot forfeits
+                                # when the opponent next scores; a bot goal discards that, a later opponent goal re-checks
+
+
+def mercy_ended_phase() -> int:
+    """MatchPhase.Ended as int (no forfeit once the match is over: time left 0 would always pass the rule)."""
+    from rlbot import flat
+    return int(flat.MatchPhase.Ended)
 
 # Quick chat IDs (game's own table; text in config/quickchat_table.json)
 QC = {
@@ -301,7 +327,7 @@ class ChatBrain:
         self._heap: list[_Out] = []; self._seq = 0
         self._sent_times: list[float] = []; self._cooldown_until = 0.0
         self._prev = None; self._ticks = 0; self._human_off = None
-        self._kickoff_t = None; self._ff_sent = False; self._ended = False; self._replay_seen = False
+        self._kickoff_t = None; self._ff_sent = False; self._ended = False; self._replay_seen = False; self.mercy_armed = False
         self._lead_sign = 0; self._pending_open_net = None; self._last_goal_mine = False; self._last_opt: dict[str, int] = {}
         self.tier2 = Tier2Adapter(self.cfg.get("tier2", {}))
         self.sent: list[dict] = []   # for tests / stats
@@ -369,6 +395,8 @@ class ChatBrain:
             pass
         if self._ticks % 30 == 0:
             self._poll_human(now)
+            if self._prev is not None:
+                self._maybe_mercy_ff(self._prev, now)
         for line in self.tier2.poll():
             self.say("text", line, 0, now, delay=0.0)
         if self._heap and self._heap[0].at <= now:
@@ -431,6 +459,7 @@ class ChatBrain:
             self._lead_sign = lead
             self._pending_open_net = None
             self._maybe_ff(s, now)
+            self._mercy_on_goal(s, team_scored, now)
         # saves
         for i, (a, b) in enumerate(zip(s["players"], p0["players"])):
             if a[4] > b[4]:
@@ -486,6 +515,48 @@ class ChatBrain:
             self._emit_lines([("text", "ff")], now, 1)
             self._cmd("ff_vote", now + self.rng.uniform(REACT_MIN, REACT_MAX))
 
+    def _mercy_state(self, s):
+        """(deficit, seconds left, goals/min, expected goals, no comeback possible) for this bot's team."""
+        my_team = s["players"][self.index][0]
+        deficit = s["score"][1 - my_team] - s["score"][my_team]
+        left = max(0.0, MATCH_SECONDS - s["played"])
+        # own scoring rate in this match, goals per minute, with a head start so a short sample is not over-trusted
+        gpm = min(MERCY_MAX_GOALS_PER_MINUTE, (s["score"][my_team] + MERCY_PRIOR_GOALS) / (s["played"] / 60.0 + MERCY_PRIOR_MINUTES))
+        expected = gpm * left / 60.0
+        return deficit, left, gpm, expected, deficit >= MERCY_MIN_DEFICIT and expected < deficit - MERCY_MARGIN
+
+    def _mercy_live(self, s):
+        return not self._ff_sent and s["played"] < 1e9 and s["phase"] != mercy_ended_phase()
+
+    def _mercy_fire(self, s, now, reason):
+        deficit, left, gpm, expected, _ = self._mercy_state(s)
+        self._ff_sent = True
+        self.mercy_ff = {"reason": reason, "deficit": deficit, "left": round(left, 1), "goals_per_min": round(gpm, 2),
+                         "expected": round(expected, 2)}
+        self._cmd("ff_vote", now + self.rng.uniform(REACT_MIN, REACT_MAX))
+
+    def _maybe_mercy_ff(self, s, now):
+        """Mercy rule (user 2026-12-08): from 3:30 left (FF_AFTER_ELAPSED played), a MERCY_LEAD-goal deficit forfeits at once.
+        From 2:00 left (COMEBACK_CHECK_PLAYED) the comeback check arms ('hopeless') when no comeback is possible."""
+        if not self._mercy_live(s) or s["played"] < FF_AFTER_ELAPSED:
+            return
+        deficit, left, _, _, hopeless = self._mercy_state(s)
+        if deficit >= mercy_lead(left):
+            self._mercy_fire(s, now, "lead")
+        elif s["played"] >= COMEBACK_CHECK_PLAYED and hopeless and not self.mercy_armed:
+            self.mercy_armed = True
+
+    def _mercy_on_goal(self, s, team_scored, now):
+        """Comeback rule (user 2026-12-08): armed + the opponent scores -> forfeit (if still no comeback possible).
+        The bot's team scores -> the pending forfeit is discarded (the bot stays hopeful); a later check re-arms it."""
+        if not self._mercy_live(s) or s["played"] < COMEBACK_CHECK_PLAYED:
+            return
+        if team_scored == s["players"][self.index][0]:
+            self.mercy_armed = False              # bot scored: discard, keep playing
+            return
+        if self._mercy_state(s)[4]:               # opponent scored and (still / now) no comeback possible -> forfeit
+            self._mercy_fire(s, now, "comeback")
+
     def _cmd(self, cmd: str, at: float):
         self._seq += 1
         heapq.heappush(self._heap, _Out(at, self._seq, {"bot": self.name, "cmd": cmd, "channel": 1, "preset": False, "msg": ""}))
@@ -521,7 +592,7 @@ class ChatBrain:
 class Tier2Adapter:
     """Optional async local-LLM replies (config/chat.json "tier2": {"enabled": false, ...}). Default OFF.
     Runs one low-priority daemon thread; requests only for replays, demos and human-chat replies; never blocks the bot loop.
-    Backend: an HTTP llama.cpp server (`/completion`) on 127.0.0.1 — NOT installed/downloaded (needs the user's approval)."""
+    Backend: an HTTP llama.cpp server (`/completion`) on 127.0.0.1 â€” NOT installed/downloaded (needs the user's approval)."""
 
     def __init__(self, cfg: dict):
         self.enabled = bool(cfg.get("enabled", False))

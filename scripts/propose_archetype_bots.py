@@ -1,4 +1,4 @@
-"""Map the 50 archetypes to measured bots.
+﻿"""Map the 50 archetypes to measured bots.
 Writes config/archetype_bots.json (LIVE) and docs/ARCHETYPE_BOT_PROPOSAL.md.
 
 Rules
@@ -31,6 +31,18 @@ EXCLUDE = {"v5_PhoenixCS", "v5_GalactusV2", "v5_ChronosV2", "v5_Bowie_Knife_99",
 # head-to-head vs Kilobyte SSL (level 22): above it -> 22.5, below it -> 21.5 (logs/bench/sim/round_robin.txt)
 SSL_GROUP = {"v5_Rain": 22.5, "v5_Megabyte": 22.5, "v5_Kira": 22.5, "v5_Dice": 22.5, "v5_Fury": 21.5}
 TWO_V_TWO_DOCUMENTED = {"v5_Necto", "v5_Nexto", "v5_PartyCannonV2"}
+# user 2026-12-08: the Kamael (v4 bridge, 4.44 ms, slowest in the pool) car "just pauses" in live 1v1 -> replace it with a
+# faster bot at most 1 sub-rank above it (user correction): Element (native v5, 0.30 ms; mapping level 12 = P3 vs Kamael 11 = P2 -> +1; raw ladder D1 = +2 before the human-feel offset)
+REPLACE = {"v4_Kamael": "v5_Element"}
+# user 2026-12-08: Kilobyte plays one sub-rank above its label vs humans (Kilobyte C3 feels GC1, P2 is really P3 ... GC3 is
+# really SSL, Kilobyte SSL is SSL+) -> an archetype of tier T uses Kilobyte --skill T-1 (SSL archetype = Kilobyte GC3)
+KB_SHIFT = 1
+LADDER_IDS = {s["bot_id"] for s in json.loads((ROOT / "config" / "ssl_plus_ladder.json").read_text(encoding="utf-8"))["steps"]}
+BOT_SHIFT = 1   # same shift for every other bot's ladder rank (user 2026-12-08: "bots that beat GC3 ... are SSL now")
+LEVEL_ADJUST = {"v5_PartyCannonV2": -3}   # user 2026-12-08: Party Cannon one full rank lower (ladder G2 -> S2)
+EXTRA_GROUND = {t: "v5_PartyCannonV2" for t in ("S1", "S2", "S3")}   # user 2026-12-08: add Party Cannon to Silver
+FORCE_TIER = {"P3": "v5_Element"}   # user 2026-12-08: P3 archetypes use Element (else they equal P2: both Kilobyte P2)
+SHIFT_FROM = 12  # user 2026-12-08: no shift below P3 (B1..P2), shift only at P3 (level 12) and higher
 
 
 def pool():
@@ -41,12 +53,19 @@ def pool():
         rk = b.rank_of(res.get(x["id"], []))
         if not rk or x["id"] in EXCLUDE:
             continue
-        if x["id"] in SSL_GROUP:
-            level = SSL_GROUP[x["id"]]
-        else:
-            level = 23 if rk["rank"] == "SSL+" else b.TIERS.index(rk["rank"]) + 1
-            if 13 <= level <= 21:
-                level -= 1                                     # human-feel offset (one data point, see docstring)
+        if x["id"].startswith("v4_"):   # user 2026-12-08: ban every v4 bot (Python + v4 bridge chain; Kamael paused live)
+            continue
+        if x["id"] in LADDER_IDS:       # bots on the SSL / SSL+ ladder (config/ssl_plus_ladder.json) live only there
+            continue
+        # user 2026-12-08: the ladder is measured against Kilobyte labels, and Kilobyte plays one sub-rank above its label, so
+        # every bot is one sub-rank above its ladder rank (replaces the old -1 "human feel" offset from the Wisp report).
+        # Ladder rank only (user: "SSL and SSL+ are different"): ladder GC3 + shift = SSL (Dice); ladder SSL or SSL+ + shift
+        # = SSL+ zone (23.5: the 2035+ hierarchy, never an archetype child). The round-robin SSL_GROUP is not used here.
+        raw = b.TIERS.index(rk["rank"]) + 1 if rk["rank"] != "SSL+" else 23
+        level = 23.5 if rk["rank"] == "SSL+" else raw + (BOT_SHIFT if raw >= SHIFT_FROM else 0)
+        level += LEVEL_ADJUST.get(x["id"], 0)
+        if level >= 23:
+            level = 23.5
         tags = []
         try:
             tags = tomllib.loads(Path(x["toml"]).read_text(encoding="utf-8")).get("details", {}).get("tags", [])
@@ -69,18 +88,29 @@ def pick(cands, t, rot):
 
 def children(a, bots, mode, rot):
     t = b.TIERS.index(a["tier"]) + 1
-    kids = [{"role": "BASE", "bot": f"Kilobyte {a['tier']}", "bot_toml": KB, "args": ["--skill", str(t), "--no-ui"], "level": t}]
+    k = max(1, t - (KB_SHIFT if t >= SHIFT_FROM else 0))   # no shift below P3; skill 0 exists (README) but its strength is unlabelled/UNVERIFIED -> B1 stays skill 1
+    kids = [{"role": "BASE", "bot": f"Kilobyte {b.TIERS[k - 1]}", "bot_toml": KB, "args": ["--skill", str(k), "--no-ui"], "level": t}]
     roles = {}
     for slot, w in a["slot_weights"].items():
         r = ROLE_OF.get(slot)
         if r:
             roles[r] = max(roles.get(r, 0), w)
     used = set()
+    if a["tier"] in EXTRA_GROUND:                       # user 2026-12-08: Silver archetypes get Party Cannon as GROUND
+        c = next((x for x in bots if x["id"] == EXTRA_GROUND[a["tier"]] and (mode == "1v1" or x["two"])), None)
+        if c:
+            used.add(c["id"])
+            kids.append({"role": "GROUND", "bot": c["name"], "bot_toml": c["toml"], "args": [], "level": c["level"],
+                         "v4": c["v4"], "ms": c["ms"]})
     for r, _ in sorted(roles.items(), key=lambda x: -x[1]):
         if len(kids) >= (3 if mode == "1v1" else 2):
             break
         cands = [c for c in bots if c["id"] not in used and (mode == "1v1" or c["two"])]
         c = pick(cands, t, rot)
+        if not c and a["tier"] in FORCE_TIER:          # user: P3 differs from P2 by using Element (D2 after the shift)
+            c = next((x for x in cands if x["id"] == FORCE_TIER[a["tier"]]), None)
+        if c and c["id"] in REPLACE:
+            c = next((x for x in cands if x["id"] == REPLACE[c["id"]]), None)   # already used in this archetype -> drop role
         if c:
             used.add(c["id"])
             kids.append({"role": r, "bot": c["name"], "bot_toml": c["toml"], "args": [], "level": c["level"],
@@ -97,6 +127,15 @@ def main():
         rot = seen.get(a["tier"], 0); seen[a["tier"]] = rot + 1
         out["archetypes"][a["id"]] = {"name": a["name"], "tier": a["tier"], "children": children(a, bots, "1v1", rot),
                                       "children_2v2": children(a, bots, "2v2", rot)}
+    # SSL+ ladder (config/ssl_plus_ladder.json): one bot per step, same bot in 1v1 and 2v2, no other children
+    toml_of = {x["id"]: x["toml"] for x in json.loads((ROOT / "config" / "bench_bots.json").read_text(encoding="utf-8"))["bots"]}
+    for st in json.loads((ROOT / "config" / "ssl_plus_ladder.json").read_text(encoding="utf-8"))["steps"]:
+        if st["bot_id"] == "kilobyte_SSL":
+            kid = {"role": "BASE", "bot": "Kilobyte SSL", "bot_toml": KB, "args": ["--skill", "22", "--no-ui"], "level": 23}
+        else:
+            kid = {"role": "BASE", "bot": st["name"].split(" ", 1)[1], "bot_toml": toml_of[st["bot_id"]], "args": [],
+                   "level": 23.5 if st["ssl_plus"] else 22}
+        out["archetypes"][st["id"]] = {"name": st["name"], "tier": "SSL", "children": [kid], "children_2v2": [kid]}
     (ROOT / "config" / "archetype_bots.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     lv = lambda x: b.TIERS[min(21, int(x) - 1)] + ("+" if x % 1 or x > 22 else "")
     f = lambda kids: " + ".join(f"{k['role'][:3]}:{k['bot']}" + ("" if k["role"] == "BASE" else f" ({lv(k['level'])}{', v4' if k.get('v4') else ''})")

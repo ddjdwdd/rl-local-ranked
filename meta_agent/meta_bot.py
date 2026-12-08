@@ -17,7 +17,10 @@ from meta_agent.roster import load_archetype_roster, load_roster, pick_for_bot
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_ROSTER = ROOT / "config" / "roster_phase1.toml"
 ARCHETYPE_BOTS = ROOT / "config" / "archetype_bots.json"
-CURRENT_MATCH = ROOT / "runtime" / "current_match.json"
+RUNTIME = ROOT / "runtime"
+CURRENT_MATCH = RUNTIME / "current_match.json"
+ERROR_LOG = RUNTIME / "meta_bot_errors.log"
+LIVE_STATS_EVERY = 600          # ticks (~5 s at 120 Hz) between live meta_stats.json writes
 
 
 def resolve_roster(bot_name, match_path=CURRENT_MATCH, mapping_path=ARCHETYPE_BOTS):
@@ -48,7 +51,8 @@ class MetaBot(Bot):
     def initialize(self):
         roster, pick = resolve_roster(self.name)
         tuning = (pick or {}).get("tuning", {})
-        log_dir = os.environ.get("META_CHILD_LOGS")      # optional: one stdout/stderr file per child, for debugging
+        # one stdout/stderr file per child (live games: runtime/child_logs, overwritten each match; headless: only if set)
+        log_dir = os.environ.get("META_CHILD_LOGS") or (None if os.environ.get("META_SIM") == "1" else str(RUNTIME / "child_logs"))
         if log_dir:
             Path(log_dir).mkdir(parents=True, exist_ok=True)
         self.hosts = {
@@ -84,19 +88,47 @@ class MetaBot(Bot):
             self.logger.warning("chat_brain: %r", e)
         if not packet.balls:     # no ball in the packet (seen after match end: IndexError in mux.views_from_packet) -> idle
             return flat.ControllerState()
-        out = self.mux.step(packet)
+        try:
+            out = self.mux.step(packet)
+        except Exception as e:   # never freeze the car on an error: log it, repeat the last output
+            self._log_error(f"mux.step: {e!r}")
+            return getattr(self, "_last_out", flat.ControllerState())
+        self._last_out = out
         self._step_ms.append((time.perf_counter() - t0) * 1000)
         r = self.mux.active_role.name
         self._roles[r] = self._roles.get(r, 0) + 1
+        if len(self._step_ms) % LIVE_STATS_EVERY == 0:
+            try:
+                self._write_stats(live=True)
+            except Exception as e:
+                self._log_error(f"live stats: {e!r}")
         return out
 
+    def _log_error(self, msg):
+        self.logger.warning(msg)
+        try:
+            with open(ERROR_LOG, "a", encoding="utf-8") as f:
+                f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {self.name} {msg}\n")
+        except OSError:
+            pass
+
+    def _write_stats(self, live):
+        ms = sorted(self._step_ms)
+        if not ms:
+            return
+        q = lambda p: ms[min(len(ms) - 1, int(p * len(ms)))]
+        out = {"live": live, "time": time.strftime("%H:%M:%S"), "ticks": len(ms), "p50": q(.5), "p95": q(.95),
+               "p99": q(.99), "max": ms[-1], "roles": self._roles,
+               "archetype": getattr(self, "_archetype", None), "children": [r.name for r in self.hosts],
+               "children_alive": {r.name: bool(h.process and h.process.poll() is None and h._alive) for r, h in self.hosts.items()},
+               "child_replies": {r.name: h.replies for r, h in self.hosts.items()},
+               "stale_events": self.mux.stale_events, "fallback_ticks": self.mux.fallback_ticks,
+               "driver": self.mux.driver.name}
+        Path(os.environ.get("META_STATS", RUNTIME / "meta_stats.json")).write_text(json.dumps(out))
+
     def retire(self):
-        ms = sorted(getattr(self, "_step_ms", []))
-        if ms:
-            q = lambda p: ms[min(len(ms) - 1, int(p * len(ms)))]
-            out = {"ticks": len(ms), "p50": q(.5), "p95": q(.95), "p99": q(.99), "max": ms[-1], "roles": self._roles,
-                   "archetype": getattr(self, "_archetype", None), "children": [r.name for r in self.hosts]}
-            Path(os.environ.get("META_STATS", DEFAULT_ROSTER.parent.parent / "runtime" / "meta_stats.json")).write_text(json.dumps(out))
+        if getattr(self, "_step_ms", None) and hasattr(self, "mux"):
+            self._write_stats(live=False)
         for h in getattr(self, "hosts", {}).values():
             h.stop()
 

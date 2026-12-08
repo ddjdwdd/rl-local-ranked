@@ -1,4 +1,4 @@
-"""5C chat_brain unit tests: personality weights, event detection, tilt/FF thresholds, timing/cooldown, human_chat parsing."""
+﻿"""5C chat_brain unit tests: personality weights, event detection, tilt/FF thresholds, timing/cooldown, human_chat parsing."""
 import json
 import random
 import time
@@ -231,3 +231,91 @@ def test_ff_uses_game_clock_not_wall_time(tmp_path):
     b.tick(pkt(elapsed=49.0, wall=140.0, goals=(0, 0, 4, 0), score=(0, 4), **kw), now=1.0)
     b.tick(pkt(elapsed=49.0, wall=140.0, goals=(0, 0, 4, 0), score=(0, 4), **kw), now=9.0)
     assert not any(l.get("cmd") for l in lines(tmp_path))
+
+
+def run30(b, p, now):
+    for i in range(30):
+        b.tick(p, now=now + i * 0.01)
+
+
+def cmds(path):
+    return [l["cmd"] for l in lines(path) if l.get("cmd")]
+
+
+# mercy FF (user 2026-12-08). Bot = team 1 (score[1]); elapsed = clock seconds played.
+# 1) from 3:30 left (90 s played): deficit >= 6 -> forfeit at once.
+# 2) from 2:00 left (180 s played): no comeback possible (deficit >= 4 and rate * minutes left < deficit - 2, rate =
+#    (goals + 2) / (minutes + 1)) -> armed; forfeit when the opponent next scores; a bot goal discards it.
+def goal(b, before, after, elapsed, now):
+    b.tick(pkt(score=before, goals=before, elapsed=elapsed), now=now)
+    b.tick(pkt(score=after, goals=after, elapsed=elapsed), now=now + 0.01)
+    b.flush(now + 50.0)
+
+
+def test_lead_6_forfeits_at_once_from_3_30_left(tmp_path):
+    b = brain(tmp_path, "silent_grinder")
+    run30(b, pkt(score=(6, 0), goals=(6, 0), elapsed=89.0), 0.0); b.flush(50.0)
+    assert cmds(tmp_path) == []                                    # 3:31 left: not yet
+    run30(b, pkt(score=(6, 0), goals=(6, 0), elapsed=90.0), 60.0); b.flush(200.0)
+    assert cmds(tmp_path) == ["ff_vote"] and b.mercy_ff["reason"] == "lead"
+
+
+def test_no_instant_ff_without_6_goal_lead(tmp_path):
+    b = brain(tmp_path, "silent_grinder")
+    run30(b, pkt(score=(4, 0), goals=(4, 0), elapsed=190.0), 0.0); b.flush(200.0)   # 1:50 left: lead 4 < 5 needed; hopeless -> only armed
+    assert cmds(tmp_path) == [] and b.mercy_armed
+
+
+def test_comeback_ff_on_next_opponent_goal(tmp_path):
+    b = brain(tmp_path, "silent_grinder")
+    run30(b, pkt(score=(4, 0), goals=(4, 0), elapsed=200.0), 0.0)   # 0.46 gpm * 1:40 = 0.77 < 2 -> armed
+    assert b.mercy_armed and cmds(tmp_path) == []
+    goal(b, (4, 0), (5, 0), 205.0, 10.0)
+    assert cmds(tmp_path) == ["ff_vote"] and b.mercy_ff["reason"] == "comeback"
+
+
+def test_bot_goal_discards_then_next_opponent_goal_forfeits(tmp_path):
+    b = brain(tmp_path, "silent_grinder")
+    run30(b, pkt(score=(4, 0), goals=(4, 0), elapsed=200.0), 0.0)
+    goal(b, (4, 0), (4, 1), 210.0, 10.0)                             # bot scores -> discarded, stays hopeful
+    assert not b.mercy_armed and cmds(tmp_path) == []
+    goal(b, (4, 1), (5, 1), 220.0, 100.0)                            # opponent scores: 0.64 gpm * 1:20 = 0.86 < 2 -> ff
+    assert cmds(tmp_path) == ["ff_vote"]
+
+
+def test_opponent_goal_before_2_00_left_does_not_forfeit(tmp_path):
+    b = brain(tmp_path, "silent_grinder")
+    goal(b, (4, 0), (5, 0), 150.0, 0.0)
+    assert cmds(tmp_path) == []
+
+
+def test_opponent_goal_with_comeback_still_possible(tmp_path):
+    b = brain(tmp_path, "silent_grinder")
+    goal(b, (6, 5), (7, 5), 185.0, 0.0)                              # deficit 2 -> keep playing
+    goal(b, (7, 3), (8, 3), 190.0, 100.0)                            # deficit 5: (3+2)/4.17 gpm * 1:50 = 2.2 < 5-2 -> ff
+    assert cmds(tmp_path) == ["ff_vote"]
+
+
+def test_mercy_ff_never_after_match_end_or_in_overtime(tmp_path):
+    b = brain(tmp_path, "silent_grinder")
+    run30(b, pkt(score=(6, 0), goals=(6, 0), elapsed=300.0, phase=flat.MatchPhase.Ended), 0.0); b.flush(100.0)
+    assert cmds(tmp_path) == []
+    (tmp_path / "ot").mkdir()
+    b2 = brain(tmp_path / "ot", "silent_grinder")
+    p = pkt(score=(6, 0), goals=(6, 0), elapsed=300.0)
+    p = flat.GamePacket(players=p.players, teams=p.teams, balls=[], match_info=flat.MatchInfo(
+        match_phase=flat.MatchPhase.Active, seconds_elapsed=320.0, game_time_remaining=0.0, is_overtime=True))
+    run30(b2, p, 0.0); b2.flush(100.0)
+    assert cmds(tmp_path / "ot") == []
+
+@pytest.mark.parametrize("left,lead", [(210, 6), (120, 6), (119, 5), (90, 5), (89, 4), (60, 4), (59, 3), (30, 3), (29, 2), (0, 2)])
+def test_mercy_lead_drops_gradually_from_2_00_left(left, lead):
+    assert cb.mercy_lead(left) == lead
+
+
+def test_mercy_lead_4_at_1_00_left_forfeits(tmp_path):
+    b = brain(tmp_path, "silent_grinder")
+    run30(b, pkt(score=(4, 0), goals=(4, 0), elapsed=210.0), 0.0); b.flush(50.0)
+    assert cmds(tmp_path) == []                                    # 1:30 left: needs 5
+    run30(b, pkt(score=(4, 0), goals=(4, 0), elapsed=240.0), 60.0); b.flush(200.0)
+    assert cmds(tmp_path) == ["ff_vote"] and b.mercy_ff["reason"] == "lead"

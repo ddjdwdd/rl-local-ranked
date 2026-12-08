@@ -90,7 +90,7 @@ private:
     uintptr_t exe_ = 0, gobj_ = 0; int nobj_ = 0, ngn_ = 0;
     std::unordered_map<std::string, uint32_t> name2idx_;
     uintptr_t cls_node_ = 0, pl10_ = 0, pl11_ = 0; int off_nodeid_ = -1, off_plid_ = -1, off_pl_ = -1;
-    bool unlock_ = false, ids_hooked_ = false;
+    bool unlock_ = false, ids_hooked_ = false, status_err_logged_ = false;
     std::unordered_map<int, uintptr_t> pl_by_id_;
     void AutoReady(); int auto_tries_ = 0, menu_ticks_ = 0; bool auto_done_ = false, was_in_game_ = false; std::string last_map_ = "?";
     bool alive_ = false;

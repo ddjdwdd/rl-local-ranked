@@ -24,13 +24,34 @@ def _pick(arch, key, target, rng, exclude=()):
     mmr = a[key] + rng.randint(-SPREAD, SPREAD)
     return {"archetype": a["id"], "archetype_name": a["name"], "tier": a["tier"], "mmr": mmr, "tuning": a["tuning"]}
 
-def roll_match(playlist, local_mmr, archetypes, arenas, names, rng):
+def _ladder_entries(ladder):
+    return [{"id": s["id"], "name": s["name"], "tier": "SSL", "mmr_1v1": s["mmr_1v1"], "mmr_2v2": s["mmr_2v2"],
+             "tuning": ladder["tuning"], "ssl_plus": s["ssl_plus"]} for s in ladder["steps"]]
+
+def _pick_ssl_plus(steps, key, target, exclude):
+    """SSL+ zone (user 2026-12-08): the highest ladder step whose MMR <= the player's MMR; if taken, the next one down,
+    then the next one up. Opponent MMR = the step's MMR."""
+    free = sorted((s for s in steps if s["id"] not in exclude), key=lambda s: s[key])
+    below = [s for s in free if s[key] <= target]
+    s = below[-1] if below else free[0]
+    return {"archetype": s["id"], "archetype_name": s["name"], "tier": s["tier"], "mmr": s[key], "tuning": s["tuning"]}
+
+def roll_match(playlist, local_mmr, archetypes, arenas, names, rng, ladder=None):
     if playlist not in (10, 11): raise ValueError("playlist must be 10 (1v1) or 11 (2v2)")
     key = "mmr_1v1" if playlist == 10 else "mmr_2v2"
     n_opp, n_mate = (1, 0) if playlist == 10 else (2, 1)
+    steps = _ladder_entries(ladder) if ladder else []
+    plus = [s for s in steps if s["ssl_plus"]]
+    in_plus = bool(plus) and local_mmr >= ladder["ssl_plus_start"]["1v1" if playlist == 10 else "2v2"]
+    # below the SSL+ zone the non-SSL+ ladder steps (Fury, 'SSL near the SSL+ threshold') roll like archetypes
+    pool = {"archetypes": list(archetypes["archetypes"]) + [s for s in steps if not s["ssl_plus"]]}
     taken, picks = [], []
     for _ in range(n_opp + n_mate):
-        p = _pick(archetypes, key, local_mmr, rng, exclude=taken); taken.append(p["archetype"]); picks.append(p)
+        if in_plus and len(taken) < len(plus):
+            p = _pick_ssl_plus(plus, key, local_mmr, taken)
+        else:
+            p = _pick(pool, key, local_mmr, rng, exclude=taken)
+        taken.append(p["archetype"]); picks.append(p)
     pool = list(names["names"]); rng.shuffle(pool)
     for p in picks: p["name"] = pool.pop(); p["personality"] = roll_personality(rng)   # 5C hidden chat personality
     force = ROOT / "data" / "chat_personality.flag"     # test aid (like fast_match.flag): force one personality for all bots
@@ -68,7 +89,8 @@ def write_summary(m, path):
 def main(argv):
     playlist = int(argv[1]); mmr = int(argv[2]) if len(argv) > 2 else DEFAULT_MMR[playlist]
     ld = lambda f: json.loads((ROOT / "config" / f).read_text(encoding="utf-8"))
-    m = roll_match(playlist, mmr, ld("archetypes.json"), ld("arenas.json"), ld("player_names.json"), random.Random())
+    m = roll_match(playlist, mmr, ld("archetypes.json"), ld("arenas.json"), ld("player_names.json"), random.Random(),
+                   ladder=ld("ssl_plus_ladder.json"))
     (ROOT / "runtime").mkdir(exist_ok=True)
     (ROOT / "runtime" / "current_match.json").write_text(json.dumps(m, indent=2), encoding="utf-8")
     (ROOT / "runtime" / "current_match.toml").write_text(render_toml(m), encoding="utf-8", newline="\n")

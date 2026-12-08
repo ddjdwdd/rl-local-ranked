@@ -1,4 +1,4 @@
-import json
+﻿import json
 from pathlib import Path
 
 from meta_agent.meta_bot import resolve_roster
@@ -11,7 +11,8 @@ ARCH = json.loads((ROOT / "config" / "archetypes.json").read_text(encoding="utf-
 
 
 def test_every_archetype_mapped_with_1_to_3_existing_children():
-    assert set(MAPPING["archetypes"]) == {a["id"] for a in ARCH}
+    ladder = json.loads((ROOT / "config" / "ssl_plus_ladder.json").read_text(encoding="utf-8"))["steps"]
+    assert set(MAPPING["archetypes"]) == {a["id"] for a in ARCH} | {s["id"] for s in ladder}   # + SSL+ ladder steps
     for aid, a in MAPPING["archetypes"].items():
         kids = a["children"]
         assert 1 <= len(kids) <= 3, aid
@@ -22,9 +23,10 @@ def test_every_archetype_mapped_with_1_to_3_existing_children():
 
 
 def test_base_kilobyte_skill_equals_tier_index():
+    # Kilobyte plays one sub-rank above its label (user, 2026-12-08): shift only at P3+ (tier T -> --skill T-1), none below
     assert MAPPING["archetypes"]["A01"]["children"][0]["args"] == ["--skill", "1", "--no-ui"]
     assert MAPPING["archetypes"]["A16"]["children"][0]["args"] == ["--skill", "10", "--no-ui"]
-    assert MAPPING["archetypes"]["A50"]["children"][0]["args"] == ["--skill", "22", "--no-ui"]
+    assert MAPPING["archetypes"]["A50"]["children"][0]["args"] == ["--skill", "21", "--no-ui"]
 
 
 def test_pick_for_bot_by_name_else_first_opponent():

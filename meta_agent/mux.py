@@ -15,6 +15,7 @@ class MuxConfig:
     max_delay_ticks: int = 60
     seed: int = 0
     lockstep: bool = False        # headless sim: wait for child inputs (see step)
+    stale_ticks: int = 60         # active child silent this long (0.5 s at 120 Hz) -> drive with a child that still answers
 
 
 def views_from_packet(packet: flat.GamePacket, index: int):
@@ -45,10 +46,30 @@ class Mux:
         self._throttle = Throttle(cfg.throttle, cfg.seed)
         self._last: dict = {}
         self._expect: dict = {}                 # lockstep: replies each child owes after the last send
+        self._age: dict = {r: 0 for r in children}   # ticks since each child's last fresh input
+        self.fallback_ticks = 0                 # ticks driven by another child because the active one was silent
+        self.stale_events: dict = {}            # role name -> times it went silent while active
+        self.driver: Role = self.router.role    # child whose controls were actually used last tick
+        self._was_stale = False
 
     @property
     def active_role(self) -> Role:
         return self.router.role
+
+    def _pick_driver(self, role: Role) -> Role:
+        """Active role if its child answered recently, else BASE (or any child) that did; logs silent periods."""
+        stale = self._age.get(role, 0) >= self.cfg.stale_ticks or role not in self._last
+        if not stale:
+            self._was_stale = False
+            return role
+        if not self._was_stale:
+            self.stale_events[role.name] = self.stale_events.get(role.name, 0) + 1
+            self._was_stale = True
+        for r in [Role.BASE] + [r for r in self._last if r != Role.BASE]:
+            if r != role and r in self._last and self._age.get(r, 0) < self.cfg.stale_ticks:
+                self.fallback_ticks += 1
+                return r
+        return role                             # nobody answers: keep the old behaviour (last controls / neutral)
 
     def step(self, packet: flat.GamePacket) -> flat.ControllerState:
         car, ball = views_from_packet(packet, self.index)
@@ -56,7 +77,10 @@ class Mux:
         delayed = self._delay.push(packet)
         if not self.cfg.lockstep:
             for r, child in self.children.items():
-                child.send_packet(delayed)
+                try:
+                    child.send_packet(delayed)
+                except OSError:                 # dead child: its input goes stale and _pick_driver drives with another
+                    pass
         for r, child in self.children.items():
             if self.cfg.lockstep and r in self._expect:
                 # headless sim only: it runs faster than real time, so wait for the answer to the PREVIOUS tick; that is
@@ -65,10 +89,14 @@ class Mux:
             inp = child.poll_input()
             if inp is not None:
                 self._last[r] = inp.controller_state
+                self._age[r] = 0
+            else:
+                self._age[r] = self._age.get(r, 0) + 1
         if self.cfg.lockstep:
             for r, child in self.children.items():
                 self._expect[r] = child.replies + 1
                 child.send_packet(delayed)
-        cs = self._last.get(role)
+        self.driver = self._pick_driver(role)
+        cs = self._last.get(self.driver)
         controls = _to_controls(cs) if cs is not None else Controls()
         return _to_flat(self._throttle.apply(controls))

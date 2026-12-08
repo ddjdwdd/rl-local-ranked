@@ -207,3 +207,11 @@ anked modeotpack	orch-archive`.
 - Arenas 16/16 ok (logs/arena_check.json). pytest 127 passed.
 - C: use: real BakkesMod plugins folder (unavoidable: BakkesMod only loads from %APPDATA%).
 - Headless 2v2 (scripts/sim_2v2_check.py 60, logs/bench/sim_2v2/report.json): low A12-15 ticks 9299 p50 0.07 p95 ~1.5 ms; mid A31-34 ticks 10342 p95 1.07-1.83, max 567 ms (A34, once); high A47-50 ticks 14872 p95 2.35-2.74 ms. timeouts 0 everywhere. pytest 131 passed.
+
+## 2026-12-08 16:56 live 1v1 (A20, Kilobyte P2 only)
+- MetaBot step: 14400 ticks, p50 0.100 ms, p95 0.130, p99 0.153, max 0.284 (< 1.5 ms target). 0 fallback ticks. Bot auto-FF (mercy) at 3:17 left, 0-3. MMR 704 -> 756 promoted P3 Div II.
+
+
+## 2026-12-08 pre-commit
+- pytest: 159 passed (basetemp on D:). Plugin DLL 532480 bytes (SetOnlineStatusError hook) deployed earlier this session; no C++ change since.
+

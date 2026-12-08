@@ -214,3 +214,63 @@ User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5
 - pytest 127 passed. Next (needs the user at the game): press a button on the title screen, check ranked tiles, then 1v1 + 2v2 MetaBot matches and plugin re-checks (docs/PHASE6_LIVE_TEST_PLAN.md sections 2-3).
 - Gemini next task (06:1x): headless 2v2 MetaBot check. Done: sim_match.py takes team lists + per-bot env, META_MODE=2v2, scripts/sim_2v2_check.py. low/mid/high all OK (0 timeouts, role switches in mid/high, p95 1.07-2.74 ms lockstep; one 567 ms spike A34 UNVERIFIED cause). No 2v2 child is a v4 bot. pytest 131.
 - User: "after the phase report reset pc also write everything u did in that one file" -> session log written to full_project_context_handoff.md section 7; report to Gemini; then PC restart (user-requested).
+
+## 2026-12-08 - red status text
+- User: 'Red text gone' -> SetOnlineStatusError hook (Count=0) VERIFIED on screen (Competitive screen, user-reported). Next: step 3 freeplay Tab guard (user does inputs).
+
+- Step 3 freeplay Tab guard PASS: plugin.log 16:02:38 Park_P IsInFreeplay=1 -> 16:03:09 back to menu, no queue/StartMatchmaking line in between; user: 'nothing happens'. Next: step 4 live 1v1.
+
+- Step 4 live 1v1 (16:03, A17 Kite_ShotYT: Kilobyte P1 + Kamael v4). User: bot joined late (~25 s after map load: plugin 'found 2 players' 16:04:20) and 'stops mid game'. Cause UNVERIFIED (MetaBot had no log). Router gives GROUND (Kamael via v4 bridge) most of play; a silent child = frozen/zero controls. Fix: mux.py stale_ticks=60 fallback to BASE (or any answering child), dead-child send guarded; meta_bot.py: mux errors -> runtime/meta_bot_errors.log, live meta_stats.json every 600 ticks (children_alive, child_replies, stale_events, fallback_ticks, driver), child logs -> runtime/child_logs. Tests +2, pytest 133 pass. Active next match (MetaBot restarts per match, no game restart).
+- User: 'quick chat aint working'. Evidence: human_chat.jsonl not written this match (Say_TA hook never fired); bot quick chat sent 16:06:30 (Kite_ShotYT Group2Message5 ok=1). Asked user what exactly fails.
+
+- User: 'bot just pauses, replace it with a faster bot min 2 sub-ranks above the outlier'. Outlier = Kamael (v4, 4.439 ms, slowest in speeds.json). scripts/propose_archetype_bots.py REPLACE v4_Kamael -> v5_Element (0.303 ms, ladder D1 vs P2 = +2). Regenerated config/archetype_bots.json: A16-A19 GROUND now Element; 0 Kamael left. Backup D:\ranked mode\tmp\archetype_bots.before_kamael.json. Immortal / Nexto-EZ still v4-bridged.
+
+- User correction: 'maximum 1 sub-rank higher than Kamael'. Element: mapping level 12 (P3) vs Kamael 11 (P2) = +1 -> fits; raw ladder D1 = +2 (before offset). No other non-v4 bot sits at P2-P3. Kept Element, asked user. pytest 133 pass.
+
+- User asked for a P1/G3 bot: none in pool (only Party Cannon V2 G2 native, Botimus G2 v4). User chose: keep Element for A16-A19 GROUND. Next: live 1v1 retest (stale fallback + live stats + Element).
+
+- User: Kilobyte C3 harder than any bot played, >= 1 sub-rank above label -> real-world GC1. Saved in config/human_checks.json. Conflict noted: in the sim Wisp ~ Kilobyte GC1 (stronger than Kilobyte C3), but user feels Wisp = high C3 < Kilobyte C3 -> sim ladder vs Kilobyte does not carry over to human feel. Asked user where to shift Kilobyte BASE -1 tier.
+
+- User calibration: Kilobyte label X plays like X+1 everywhere (P2->P3 ... GC3->SSL, Kilobyte SSL = SSL+). propose_archetype_bots.py KB_SHIFT=1: archetype tier T -> Kilobyte --skill T-1 (B1 stays 1: skill 0 unlabelled, UNVERIFIED). Regenerated config/archetype_bots.json + docs/ARCHETYPE_BOT_PROPOSAL.md; test_archetype_wiring updated; pytest 133 pass. Specialist bots NOT shifted (open question).
+
+- User: 'bots that beat GC according to the shift are also SSL now' -> BOT_SHIFT=1 for all non-Kilobyte bots (old -1 Wisp offset removed); SSL group above Kilobyte SSL -> 23.5, Fury -> 22 (SSL). Regenerated mapping (backup tmp\archetype_bots.before_botshift.json). Side effects reported to user: A16 Party Cannon (G3), A17 Botimus (G3, v4), Element now D2 = +2 over Kamael (P3) in A18-A22, Immortal (v4) in D1-D3. Waiting user.
+
+- User: 'SSL and SSL+ are different'. Fixed: levels from ladder only (no round-robin group): ladder GC3+1 = SSL (Dice only); ladder SSL/SSL+ +1 = SSL+ zone 23.5 (Rain, Fury, Kira, Megabyte; never archetype children, for the 2035+ hierarchy). SSL archetypes A47-A50: Kilobyte GC3 + Dice + GC3 bots. 2v2 SSL: no Dice (not 2v2-tagged) -> LeBot+/SeerV6. pytest 133 pass.
+
+- SSL+ ladder built (user: 'Use these numbers'). config/ssl_plus_ladder.json: L01 Fury 1382/1965 (SSL, rolled like an archetype), L02 Kilobyte SSL 1409/2035 (SSL+ start), L03 Megabyte, L04 Rain, L05 Kira, L06 Dice, L07 ChronosV2.1, L08 GalactusV2 (+~20 1v1 / +50 2v2). roll_match: player >= SSL+ start -> highest step <= MMR (2v2: next free steps for the other 2 bots); propose_archetype_bots.py adds L01-L08 as single-bot entries to archetype_bots.json. New test_ssl_plus_ladder.py (8 tests); pytest 141 pass. 2v2 for untagged Kira/Dice/Chronos/Galactus UNVERIFIED.
+
+- Bot language research (GitHub /languages API, 2026-12-08): C++: ByteBotpack(Kilobyte/Megabyte) 96.5, Chronos 95.8, Rain 97.2, Kira 82, Galactus 85.4, Dice 83.3; C++/Rust: Ducky 78/19, Justin 70/25; Rust/C++: Fury 82/16; C#: PartyCannon 100; Python 100: NectoFamily, Elementv5, Ripple, Seer-RLBotV5(LeBot/SeerV6), QuestionMark, Wisp-v2-py. v4 local (RLBotPack): Kamael 5 .py 581 KB (no model file), Botimus 52 .py + 2 .pyd, Immortal .py + .pt, Seer v0 .py + .pt, Nexto-EZ 3 .py.
+
+- User: ban v4 bots ('it would remove variety but whatever'). propose_archetype_bots.py skips v4_* and every ladder bot (LADDER_IDS from ssl_plus_ladder.json: Dice etc. only on the ladder). Mapping: 0 v4 children; A16-A17 Party Cannon V2 (G3); A18-A22 Kilobyte only; D1-D3 Kilobyte + Element; C1-C3 Necto/Justin; SSL A47-A50 Kilobyte GC3 + GC3 bots. Backup tmp\archetype_bots.before_v4ban.json. pytest 141 pass.
+
+- User: auto-FF when comeback impossible, pace 15 s per goal. chat_brain.py _maybe_mercy_ff (every 30 ticks, all personalities): played >= 90 s, not overtime, not Ended, deficit >= 2 and deficit*15 > time left -> one ff_vote cmd -> plugin BotFfVote (bot-only team: Team_TA.Forfeit at once; human's team: no auto-ff). No plugin change. Tests +5 (146 pass). Live UNVERIFIED.
+
+- User: auto-FF should use the team's own scoring rate, as goals per minute (float). chat_brain _maybe_mercy_ff: gpm = (team goals + 1) / clock minutes played, cap MERCY_MAX_GOALS_PER_MINUTE 4.0; ff when deficit >= 2 and gpm * minutes left < deficit (still >= 90 s, no OT, not Ended). mercy_ff dict logs deficit/left/goals_per_min/expected. Tests updated; pytest 148 pass.
+
+- User: MERCY_MIN_DEFICIT 3. Tests updated (+ down-2 no-ff case).
+
+- Live 1v1 16:56-16:58 (user played). Opponent OnyxBoost A20 Platinum kickoff-gambler (Kilobyte P2 only, P3 721 MMR), map Utopia Coliseum. Bot spawned ~5 s after map load (found 2 players 16:56:06). User quick chat reached bot (16:58:01); bot quick chats 16:56:55, 16:57:59. Score 3-0 user; bot auto-FF 16:58:19 'Team_TA.Forfeit ok=1' at 3:17 left (user-reported clock; played ~103 s). Mercy math: (0+1)/1.72 min = 0.58 gpm * 3.28 min = 1.91 < deficit 3 -> ff (rule as built; user: too sensitive). Result WIN 704 -> 756 (+52.3), P2 Div II -> P3 Div II PROMOTED, post-match 60 s -> menu OK. meta_stats: 14400 ticks, p50 0.100 / p95 0.130 / p99 0.153 / max 0.284 ms (target < 1.5 ms: PASS), BASE only, 0 fallback ticks, stale_events BASE 1 (= startup before first input, single child). No meta_bot_errors.log. No pause reported.
+- User chose option 3: mercy FF only after 3:00 played (MERCY_AFTER_PLAYED 180) AND expected < deficit - 1 (MERCY_MARGIN 1). Tests updated (+2 cases).
+
+- User: mercy must also work before 2:00 left, then 'add 1 goal to every case'. Now: played >= 90 s, deficit >= 4, rate = (goals + 2) / (minutes + 1) capped 4/min, ff when rate * minutes left < deficit - 2. Cases: 0-4 at 3:17 no, 0-5 at 3:17 yes, 0-4 at 3:00 no, 0-4 at 2:40 yes. Mercy tests rewritten as a table; pytest 151 pass.
+
+- Live 1v1 17:08-17:14 (G3 600 MMR, opponent IonWolfOG A18 Platinum fast-aerial-hopeful 684, Kilobyte P1 only, Sunny Beach? map beach_P): user won 9-0, bot FF at 2:00 left (17:14:17 bot_ff ok=1) under the OLD rule (bot process loaded chat_brain at 17:08; 180 s gate). WIN 600 -> 656, G3 Div III -> P1 Div III promoted, placement 5/10. Step p50 0.105 / p95 0.140 / max 0.384 ms, 0 fallback. User: 9-goal lead should have ended it long before -> MERCY_LEAD 6: from 90 s played (3:30 left), deficit >= 6 = ff at once, OR the rate rule. pytest 153 pass.
+
+- User: mercy (6-goal lead) = instant ff from 3:30 left; comeback check from 2:00 left: if no comeback possible -> ff on the opponent's next goal; bot goal discards; after a discard the next opponent goal re-checks and ffs. chat_brain: _maybe_mercy_ff (lead + arm), _mercy_on_goal (fire/discard), COMEBACK_CHECK_PLAYED 180. Mercy tests rewritten (7). pytest 148 pass.
+
+- User: from 1:00 left the mercy lead is 4 (MERCY_LEAD_LATE 4, MERCY_LATE_LEFT 60 s). Test added; pytest 149 pass.
+
+- User: from 1:00 left the mercy lead is 4 (MERCY_LEAD_LATE 4, MERCY_LATE_LEFT 60 s). Tests: +1, one moved to 1:10 left; pytest 149 pass.
+
+- User: lower the mercy lead gradually from 2:00 left, min 2. chat_brain.mercy_lead(left) = clamp(2 + floor(left/30), 2, 6): 6 until 2:00, 5 from 1:59, 4 from 1:29 (incl 1:00), 3 from 0:59, 2 from 0:29. Tests updated; pytest 159 pass.
+
+- Live 1v1 17:30 rolled A17 (Kilobyte G3 + Party Cannon V2). User: no shift below P2, shift at P3+. propose_archetype_bots.py SHIFT_FROM=12: Kilobyte skill = T-1 only for T >= P3; other bots +1 only if raw ladder >= P3. Result: B1..P2 archetypes use Kilobyte at their own tier; A16/A17 lose Party Cannon (raw G2, 2 tiers off P1); A18-A22 all Kilobyte P2 (P2 no shift, P3 shifted). Backup tmp\archetype_bots.before_shiftfrom.json. pytest 159 pass.
+
+- User: keep P2 unshifted (P2 and P3 archetypes both Kilobyte P2, accepted).
+
+- User: P3 differs from P2 by using Element. propose_archetype_bots.py FORCE_TIER {P3: v5_Element} (used when no bot is within 1 tier). A20-A22 1v1: Kilobyte P2 + GROUND Element; 2v2 stays Kilobyte P2 (Element not 2v2-tagged). pytest 159 pass.
+
+- User: Party Cannon one full rank lower. LEVEL_ADJUST v5_PartyCannonV2 -3 (ladder G2 -> S2, level 5). Effect: used nowhere - B1..G3 archetypes have only BASE/LOW_RANK_SCRIPT slots (Kilobyte only), P1+ too far. Asked user. pytest 159 pass.
+
+- User: add Party Cannon to Silver. EXTRA_GROUND {S1,S2,S3: v5_PartyCannonV2}: A05-A09 = Kilobyte + GROUND Party Cannon (1v1 and 2v2, PC is 2v2-tagged).
+

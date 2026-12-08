@@ -61,6 +61,29 @@ def test_missing_reply_reuses_last_controls_of_active_child():
     assert mux.step(ground_packet(100)).throttle == 0.9
 
 
+def test_silent_active_child_falls_back_to_base_after_stale_ticks():
+    kids = {Role.BASE: FakeChild(0.1), Role.GROUND: FakeChild(0.9)}
+    mux = make(kids, stale_ticks=10)
+    settle(mux)
+    kids[Role.GROUND].reply = False
+    outs = [mux.step(ground_packet(100 + i)).throttle for i in range(12)]
+    assert outs[0] == 0.9 and outs[-1] == 0.1      # held last controls briefly, then BASE drives
+    assert mux.driver == Role.BASE and mux.active_role == Role.GROUND
+    assert mux.stale_events == {"GROUND": 1} and mux.fallback_ticks >= 1
+    kids[Role.GROUND].reply = True
+    assert mux.step(ground_packet(200)).throttle == 0.9 and mux.driver == Role.GROUND
+
+
+def test_dead_child_send_error_does_not_crash():
+    class Dead(FakeChild):
+        def send_packet(self, packet):
+            raise OSError("closed")
+    kids = {Role.BASE: FakeChild(0.1), Role.GROUND: Dead(0.9)}
+    kids[Role.GROUND].reply = False
+    mux = make(kids, stale_ticks=5)
+    assert settle(mux).throttle == 0.1
+
+
 def test_no_reply_ever_gives_neutral_controls():
     kid = FakeChild(1.0); kid.reply = False
     out = make({Role.BASE: kid}).step(ground_packet(1))

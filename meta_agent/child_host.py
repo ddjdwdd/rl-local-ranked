@@ -23,6 +23,7 @@ class ChildHost:
         self._lock = threading.Lock()
         self._alive = False
         self.replies = 0
+        self._cv = threading.Condition()
 
     def _send(self, msg):
         self._conn.sendall(pack_frame(flat.CorePacket(msg).pack()))
@@ -65,6 +66,8 @@ class ChildHost:
                         with self._lock:
                             self._latest = msg
                             self.replies += 1
+                        with self._cv:
+                            self._cv.notify_all()
         except OSError:
             pass
         finally:
@@ -72,6 +75,11 @@ class ChildHost:
 
     def send_packet(self, packet):
         self._send(packet)
+
+    def wait_replies(self, count, timeout=1.0):
+        """block until the child has sent `count` inputs in total (headless lockstep); False on timeout."""
+        with self._cv:
+            return self._cv.wait_for(lambda: self.replies >= count or not self._alive, timeout)
 
     def poll_input(self):
         """Return the newest PlayerInput received since the last call, or None."""

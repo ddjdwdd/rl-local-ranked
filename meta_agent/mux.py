@@ -14,6 +14,7 @@ class MuxConfig:
     obs_delay_ticks: int = 0
     max_delay_ticks: int = 60
     seed: int = 0
+    lockstep: bool = False        # headless sim: wait for child inputs (see step)
 
 
 def views_from_packet(packet: flat.GamePacket, index: int):
@@ -43,6 +44,7 @@ class Mux:
         self._delay = ObsDelayBuffer(cfg.max_delay_ticks, cfg.obs_delay_ticks)
         self._throttle = Throttle(cfg.throttle, cfg.seed)
         self._last: dict = {}
+        self._expect: dict = {}                 # lockstep: replies each child owes after the last send
 
     @property
     def active_role(self) -> Role:
@@ -52,12 +54,21 @@ class Mux:
         car, ball = views_from_packet(packet, self.index)
         role = self.router.step(car, ball)
         delayed = self._delay.push(packet)
+        if not self.cfg.lockstep:
+            for r, child in self.children.items():
+                child.send_packet(delayed)
         for r, child in self.children.items():
-            child.send_packet(delayed)
-        for r, child in self.children.items():
+            if self.cfg.lockstep and r in self._expect:
+                # headless sim only: it runs faster than real time, so wait for the answer to the PREVIOUS tick; that is
+                # the same one-tick latency the real game gives children that answer within 8 ms
+                child.wait_replies(self._expect[r])
             inp = child.poll_input()
             if inp is not None:
                 self._last[r] = inp.controller_state
+        if self.cfg.lockstep:
+            for r, child in self.children.items():
+                self._expect[r] = child.replies + 1
+                child.send_packet(delayed)
         cs = self._last.get(role)
         controls = _to_controls(cs) if cs is not None else Controls()
         return _to_flat(self._throttle.apply(controls))

@@ -199,3 +199,4 @@ anked modeotpack	orch-archive`.
 - pytest 124 passed after applying config/archetype_bots.json.
 - build_plugin.ps1 -NoDeploy: OK (LocalRankedPlugin.dll 529408 bytes, not deployed). mmr_test all passed; bridge_test ok.
 - mmr_sim (seed 20261207, 2000 runs): true 1000 -> avg 865.3 (D1 Div IV), max 1044.0; true 1200 -> avg 953.1, max 1049.5; settled |delta| 9.00; demotion 13.0 below D1 start (both playlists).
+- Headless MetaBot A28 (logs/bench/verify_a28/run3): ticks 13166, step p50 0.53 / p95 2.05 / p99 2.37 / max 16.85 ms (lockstep, includes child waits); roles BASE 1293 GROUND 11817 AERIAL 56; timeouts 0. Live 120 Hz latency NOT re-measured.

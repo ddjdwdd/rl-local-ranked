@@ -22,7 +22,13 @@ CURRENT_MATCH = ROOT / "runtime" / "current_match.json"
 
 def resolve_roster(bot_name, match_path=CURRENT_MATCH, mapping_path=ARCHETYPE_BOTS):
     """(roster, pick) for this car: the rolled archetype's children if available, else the static Phase 1 roster.
-    META_ROSTER env var forces a static roster file."""
+    META_ROSTER env var forces a static roster file; META_ARCHETYPE forces one archetype (headless calibration)."""
+    forced = os.environ.get("META_ARCHETYPE")
+    if forced:
+        mapping = json.loads(Path(mapping_path).read_text(encoding="utf-8"))
+        arch = json.loads((ROOT / "config" / "archetypes.json").read_text(encoding="utf-8"))["archetypes"]
+        entry = next(a for a in arch if a["id"] == forced)
+        return load_archetype_roster(mapping, forced, "1v1"), {"archetype": forced, "tuning": entry["tuning"]}
     if os.environ.get("META_ROSTER"):
         return load_roster(os.environ["META_ROSTER"]), None
     try:
@@ -40,15 +46,20 @@ class MetaBot(Bot):
     def initialize(self):
         roster, pick = resolve_roster(self.name)
         tuning = (pick or {}).get("tuning", {})
+        log_dir = os.environ.get("META_CHILD_LOGS")      # optional: one stdout/stderr file per child, for debugging
+        if log_dir:
+            Path(log_dir).mkdir(parents=True, exist_ok=True)
         self.hosts = {
             role: ChildHost(spec.agent_id, spec.command, spec.cwd, self.match_config, self.field_info,
-                            self.team, self.index, self.player_id, spec.env)
+                            self.team, self.index, self.player_id, spec.env,
+                            log_file=str(Path(log_dir) / f"child_{role.name}.log") if log_dir else None)
             for role, spec in roster.items()
         }
         with ThreadPoolExecutor(len(self.hosts)) as ex:  # children take 1-25 s to boot; do it in parallel
             list(ex.map(lambda h: h.start(timeout=180), self.hosts.values()))
         cfg = MuxConfig(router=RouterConfig(hysteresis_ticks=int(tuning.get("switch_hysteresis_ticks", 28))),
-                        obs_delay_ticks=int(tuning.get("obs_delay_ticks", 0)))
+                        obs_delay_ticks=int(tuning.get("obs_delay_ticks", 0)),
+                        lockstep=os.environ.get("META_SIM") == "1")
         self.mux = Mux(self.hosts, cfg, self.index)
         self._archetype = pick["archetype"] if pick else "phase1"
         self._step_ms = []
@@ -65,7 +76,8 @@ class MetaBot(Bot):
     def get_output(self, packet: flat.GamePacket) -> flat.ControllerState:
         t0 = time.perf_counter()
         try:
-            self.chat.tick(packet)   # before the mux: also runs on ball-less packets (match end), where 'gg' is sent
+            if os.environ.get("META_SIM") != "1":   # headless runs must not write lines the plugin would show in the real game
+                self.chat.tick(packet)   # before the mux: also runs on ball-less packets (match end), where 'gg' is sent
         except Exception as e:   # chat must never break driving
             self.logger.warning("chat_brain: %r", e)
         if not packet.balls:     # no ball in the packet (seen after match end: IndexError in mux.views_from_packet) -> idle

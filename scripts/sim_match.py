@@ -63,9 +63,7 @@ class SimBot:
     """One v5 bot process connected to us as if we were RLBotServer."""
 
     def __init__(self, bot_toml: str, team: int, index: int, log_dir: Path):
-        self.spec = spec_from_bot_toml(bot_toml)
-        if Path(self.spec.command[0]).name.lower() == "python.exe":      # our v4 bridge: relative to the project root
-            self.spec.cwd = str(ROOT)
+        self.spec = spec_from_bot_toml(bot_toml)      # Python (v4 bridge) bots already start in their root_dir
         self.team, self.index = team, index
         self.player_id = 1000 + index
         self.log = log_dir / f"bot{index}.log"

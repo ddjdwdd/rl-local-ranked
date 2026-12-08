@@ -27,8 +27,10 @@ def spec_from_bot_toml(bot_toml, extra_args=()) -> ChildSpec:
     exe = exe if exe.is_absolute() else (root / exe).resolve()
     cmd = [str(exe)] + cmd[1:] + list(extra_args)
     env = {k: str(v) for k, v in s.get("environment", {}).items()}
-    # bots resolve ../../torch-archive relative to their executable's folder
-    return ChildSpec(s["agent_id"], s["name"], cmd, str(exe.parent), env, bool(s.get("hivemind", False)))
+    # native bots resolve ../../torch-archive relative to their executable's folder; Python bots (our v4 bridge) name their
+    # script relative to root_dir, so they must start there
+    cwd = root if exe.name.lower() == "python.exe" else exe.parent
+    return ChildSpec(s["agent_id"], s["name"], cmd, str(cwd), env, bool(s.get("hivemind", False)))
 
 
 def load_roster(path) -> dict:

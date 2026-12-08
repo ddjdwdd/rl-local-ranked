@@ -14,7 +14,7 @@ $dll = Join-Path $build 'Release\LocalRankedPlugin.dll'
 if (-not (Test-Path $dll)) { throw "dll not found: $dll" }
 Write-Host "built: $dll ($((Get-Item $dll).Length) bytes)"
 if (-not $NoDeploy) {
-    $dst = Join-Path $env:APPDATA 'bakkesmod\bakkesmod\plugins\LocalRankedPlugin.dll'
-    Copy-Item $dll $dst -Force
-    Write-Host "deployed: $dst"
+    # not a plain Copy-Item: from inside the Claude desktop app that lands in its redirected AppData copy (see deploy_plugin_worker.ps1)
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'deploy_plugin.ps1')
+    if ($LASTEXITCODE) { throw "deploy failed (logs\deploy_plugin.log)" }
 }

@@ -28,7 +28,7 @@ def main():
         print(f"rocket_league: already running, mode {mode} (left as is)", flush=True)
         return 0 if "-rlbot" in args else 1
     print("rocket_league: launching via Epic launcher", flush=True)
-    subprocess.run(["cmd", "/c", "start", "", EPIC_URL], check=False)
+    __import__("os").startfile(EPIC_URL)   # not "cmd /c start": cmd cut the URL at '&' ("'silent' is not recognized", 2026-12-08)
     t0 = time.time(); first = None
     while time.time() - t0 < 180:
         ps = rl_procs()

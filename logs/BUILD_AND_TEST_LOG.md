@@ -200,3 +200,9 @@ anked modeotpack	orch-archive`.
 - build_plugin.ps1 -NoDeploy: OK (LocalRankedPlugin.dll 529408 bytes, not deployed). mmr_test all passed; bridge_test ok.
 - mmr_sim (seed 20261207, 2000 runs): true 1000 -> avg 865.3 (D1 Div IV), max 1044.0; true 1200 -> avg 953.1, max 1049.5; settled |delta| 9.00; demotion 13.0 below D1 start (both playlists).
 - Headless MetaBot A28 (logs/bench/verify_a28/run3): ticks 13166, step p50 0.53 / p95 2.05 / p99 2.37 / max 16.85 ms (lockstep, includes child waits); roles BASE 1293 GROUND 11817 AERIAL 56; timeouts 0. Live 120 Hz latency NOT re-measured.
+
+## 2026-12-08 live pass part 1
+- build_plugin.ps1: OK (529408 bytes). Deploy into the REAL %APPDATA%\bakkesmod via scripts\deploy_plugin.ps1 (explorer.exe worker): sha256 0DC490A4...914C9 verified; real plugins.cfg backed up (backups/plugins.cfg.real.20261208-060605) + localrankedplugin line.
+- Cold start (launcher via explorer.exe, non-elevated): READY ~32 s. Earlier failures: elevated launch (no injection) and MSIX AppData redirection (plugin only in the app's copy).
+- Arenas 16/16 ok (logs/arena_check.json). pytest 127 passed.
+- C: use: real BakkesMod plugins folder (unavoidable: BakkesMod only loads from %APPDATA%).

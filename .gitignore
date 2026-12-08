@@ -39,3 +39,6 @@ logs/screenshots/bridge_live_*
 runtime/arena_check/
 logs/arena_check.json
 logs/bench/verify_a28/
+logs/launcher_run.log
+logs/deploy_plugin.log
+logs/screenshots/live6_02_desktop.png

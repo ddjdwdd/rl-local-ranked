@@ -1,71 +1,87 @@
 {
   "ids_source": "rlbot python lib 2.0.0b58 utils/maps.py GAME_MAP_TO_UPK (UPK ids are library-verified)",
   "season_pool_verified": false,
-  "note": "Which of these are in the Season 23 competitive pool is NOT verified; confirm in-game in Phase 2.",
+  "note": "Which of these are in the Season 23 competitive pool is NOT verified; confirm in-game in Phase 2. verified_in_game per map = loads in the real game via RLBot, packets > 30/s, screenshot (scripts/verify_arenas.py, 2026-12-08: 16/16).",
   "arenas": [
     {
       "id": "Stadium_P",
-      "name": "DFH Stadium"
+      "name": "DFH Stadium",
+      "verified_in_game": true
     },
     {
       "id": "EuroStadium_P",
-      "name": "Mannfield"
+      "name": "Mannfield",
+      "verified_in_game": true
     },
     {
       "id": "cs_p",
-      "name": "Champions Field"
+      "name": "Champions Field",
+      "verified_in_game": true
     },
     {
       "id": "TrainStation_P",
-      "name": "Urban Central"
+      "name": "Urban Central",
+      "verified_in_game": true
     },
     {
       "id": "Park_P",
-      "name": "Beckwith Park"
+      "name": "Beckwith Park",
+      "verified_in_game": true
     },
     {
       "id": "UtopiaStadium_P",
-      "name": "Utopia Coliseum"
+      "name": "Utopia Coliseum",
+      "verified_in_game": true
     },
     {
       "id": "wasteland_s_p",
-      "name": "Wasteland"
+      "name": "Wasteland",
+      "verified_in_game": true
     },
     {
       "id": "NeoTokyo_Standard_P",
-      "name": "Neo Tokyo"
+      "name": "Neo Tokyo",
+      "verified_in_game": true
     },
     {
       "id": "Underwater_P",
-      "name": "AquaDome"
+      "name": "AquaDome",
+      "verified_in_game": true
     },
     {
       "id": "arc_standard_p",
-      "name": "Starbase ARC"
+      "name": "Starbase ARC",
+      "verified_in_game": true
     },
     {
       "id": "farm_p",
-      "name": "Farmstead"
+      "name": "Farmstead",
+      "verified_in_game": true
     },
     {
       "id": "beach_P",
-      "name": "Salty Shores"
+      "name": "Salty Shores",
+      "verified_in_game": true
     },
     {
       "id": "Outlaw_P",
-      "name": "Deadeye Canyon"
+      "name": "Deadeye Canyon",
+      "verified_in_game": true
     },
     {
       "id": "CHN_Stadium_P",
-      "name": "Forbidden Temple"
+      "name": "Forbidden Temple",
+      "verified_in_game": true
     },
     {
       "id": "cs_hw_p",
-      "name": "Rivals Arena"
+      "name": "Rivals Arena",
+      "verified_in_game": true
     },
     {
       "id": "music_p",
-      "name": "Neon Fields"
+      "name": "Neon Fields",
+      "verified_in_game": true
     }
   ]
 }

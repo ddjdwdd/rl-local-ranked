@@ -154,3 +154,4 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
 ## 2026-12-08 Phase 6 progress (Gemini-directed)
 - config/archetype_bots.json = measured mapping (docs/ARCHETYPE_BOT_PROPOSAL.md). 2v2 eligibility UNVERIFIED live.
 - Placement K multiplier 2.1 (config math.placement_k_multiplier): 10-0 from 600 -> 1000-1075. Built, NOT deployed (deploy needs RL closed or the plugin unloaded).
+- 2026-12-08 06:10 VERIFIED: Claude desktop app = MSIX; %APPDATA% writes from inside it go to %LOCALAPPDATA%\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming. Real BakkesMod data = C:\Users\mu\AppData\Roaming\bakkesmod\bakkesmod (stock install, now + LocalRankedPlugin.dll + plugins.cfg line). Deploy ONLY via scripts\deploy_plugin.ps1 (explorer.exe worker). Start the game/launcher via explorer.exe from Claude (non-elevated, outside the package). Cold start verified 06:06 (READY ~32 s; lands on the title screen).

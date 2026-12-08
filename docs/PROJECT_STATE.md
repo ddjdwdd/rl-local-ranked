@@ -148,5 +148,5 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
 - Extension: `D:\ranked mode\chrome_claude_bridge` (outside this git repo). Gemini commands must be inside code blocks (see its README).
 - Spawned Claude: `--permission-mode dontAsk`, prompt via stdin.
 - CLI: %LOCALAPPDATA%\Claude-Data\*\claude-code\<ver>\*\claude.exe (2.1.335 verified), auto-detected.
-- BLOCKERS: CLI not signed in; extension not yet loaded.
-- VERIFIED 2026-12-08 on real Gemini: editor, send, stop and reply selectors. UNVERIFIED: image paste; real SendInput into Rocket League (never sent); a signed-in `claude -p` round trip.
+- BLOCKER: CLI not signed in (extension loaded 2026-12-08).
+- VERIFIED 2026-12-08 on real Gemini: editor, send, stop and reply selectors. VERIFIED: image attach + RL screenshot round trip. UNVERIFIED: real SendInput into Rocket League (never sent); a signed-in `claude -p` round trip.

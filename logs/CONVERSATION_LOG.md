@@ -183,3 +183,8 @@ User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5
 - Claude in Chrome connected. Sent "hello from claude" in the existing Gemini bridge chat (user: "do it again"). Gemini replied that posting works and asked: round-trip test first, or Phase 6.
 - Verified on the real page: editor selector, "Send message", "Stop response", model-response/message-content.
 - Not done: CLI still loggedIn=false (credentials file unchanged since 12-06); bridge extension not injected (no status pill). No round trip.
+
+## 2026-12-08 01:09 — First live round trip
+- Bridge extension loaded (pill "Bridge: Idle"). Gemini RL_INPUT (wait only, no key/click) -> bridge ok -> game screenshot attached in Gemini -> Gemini described the main menu correctly.
+- Bug: Gemini renders <<<DONE>>> outside code blocks as <<>>; content.js now accepts both (extension reload needed).
+- Claude leg still blocked: CLI loggedIn=false.

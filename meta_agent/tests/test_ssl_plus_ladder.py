@@ -33,7 +33,7 @@ def test_1v1_steps_follow_hierarchy_order():
 
 def test_every_50_mmr_moves_up_one_bot_in_1v1_and_2v2():
     for playlist, key in ((10, "mmr_1v1"), (11, "mmr_2v2")):
-        for s in (s for s in LADDER["steps"] if s["ssl_plus"]):
+        for s in (s for s in LADDER["steps"] if s["ssl_plus"] and (playlist == 10 or s.get("two_v_two", True))):
             for seed in range(5):
                 opp = roll(playlist, s[key], seed)["opponents"][0]
                 assert opp["archetype"] == s["id"] and opp["mmr"] == s[key]
@@ -45,9 +45,21 @@ def test_just_below_a_step_gets_the_previous_bot():
 
 
 def test_2v2_ssl_plus_three_different_bots():
-    m = roll(11, 2185)
+    m = roll(11, 2235)
     ids = [p["archetype"] for p in m["opponents"] + m["teammates"]]
-    assert ids[0] == "L05" and len(set(ids)) == 3 and all(i.startswith("L") for i in ids)
+    assert ids[0] == "L06" and len(set(ids)) == 3 and all(i.startswith("L") for i in ids)
+
+
+def test_kira_1v1_only():
+    # headless 2v2 check 2026-12-08: Kira's model crashes with 4 cars (obs 167 != 109) -> never rolled in 2v2
+    kira = next(s for s in LADDER["steps"] if s["bot_id"] == "v5_Kira")
+    assert kira["two_v_two"] is False
+    assert roll(10, kira["mmr_1v1"])["opponents"][0]["archetype"] == kira["id"]
+    for mmr in (2185, 2200, 2234, 2235, 3000):
+        for seed in range(20):
+            m = roll(11, mmr, seed)
+            assert kira["id"] not in [p["archetype"] for p in m["opponents"] + m["teammates"]], (mmr, seed)
+    assert roll(11, 2200)["opponents"][0]["archetype"] == "L04"   # step below Kira: Rain
 
 
 def test_below_ssl_plus_fury_can_roll_but_no_ssl_plus_bot():

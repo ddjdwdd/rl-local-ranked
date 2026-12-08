@@ -26,7 +26,8 @@ def _pick(arch, key, target, rng, exclude=()):
 
 def _ladder_entries(ladder):
     return [{"id": s["id"], "name": s["name"], "tier": "SSL", "mmr_1v1": s["mmr_1v1"], "mmr_2v2": s["mmr_2v2"],
-             "tuning": ladder["tuning"], "ssl_plus": s["ssl_plus"]} for s in ladder["steps"]]
+             "tuning": ladder["tuning"], "ssl_plus": s["ssl_plus"], "two_v_two": s.get("two_v_two", True)}
+            for s in ladder["steps"]]
 
 def _pick_ssl_plus(steps, key, target, exclude):
     """SSL+ zone (user 2026-12-08): the highest ladder step whose MMR <= the player's MMR; if taken, the next one down,
@@ -41,7 +42,8 @@ def roll_match(playlist, local_mmr, archetypes, arenas, names, rng, ladder=None)
     key = "mmr_1v1" if playlist == 10 else "mmr_2v2"
     n_opp, n_mate = (1, 0) if playlist == 10 else (2, 1)
     steps = _ladder_entries(ladder) if ladder else []
-    plus = [s for s in steps if s["ssl_plus"]]
+    # two_v_two=false (Kira: model built for 2 cars, crashes with 4 - headless check 2026-12-08) -> 1v1-only step
+    plus = [s for s in steps if s["ssl_plus"] and (playlist == 10 or s.get("two_v_two", True))]
     in_plus = bool(plus) and local_mmr >= ladder["ssl_plus_start"]["1v1" if playlist == 10 else "2v2"]
     # below the SSL+ zone the non-SSL+ ladder steps (Fury, 'SSL near the SSL+ threshold') roll like archetypes
     pool = {"archetypes": list(archetypes["archetypes"]) + [s for s in steps if not s["ssl_plus"]]}

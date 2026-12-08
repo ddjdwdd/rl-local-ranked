@@ -302,5 +302,157 @@
    }
   ],
   "ok": true
+ },
+ "sslplus": {
+  "archetypes": [
+   "L05",
+   "L06",
+   "L07",
+   "L08"
+  ],
+  "match": {
+   "score": [
+    0,
+    1
+   ],
+   "mercy": false,
+   "overtime": false,
+   "game_s": 67.3,
+   "secs": 44.2,
+   "touches": [
+    2,
+    33,
+    22,
+    58
+   ],
+   "timeouts": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "ticks": 8082,
+   "ms_per_tick": [
+    0.718,
+    0.045,
+    0.106,
+    0.035
+   ]
+  },
+  "metabots": [
+   {
+    "live": false,
+    "time": "18:11:32",
+    "ticks": 4,
+    "p50": 1011.5301000005275,
+    "p95": 1014.2527000007249,
+    "p99": 1014.2527000007249,
+    "max": 1014.2527000007249,
+    "roles": {
+     "BASE": 4
+    },
+    "archetype": "L05",
+    "children": [
+     "BASE"
+    ],
+    "children_alive": {
+     "BASE": false
+    },
+    "child_replies": {
+     "BASE": 0
+    },
+    "stale_events": {
+     "BASE": 1
+    },
+    "fallback_ticks": 0,
+    "driver": "BASE",
+    "bot": "MetaBot"
+   },
+   {
+    "live": false,
+    "time": "18:11:32",
+    "ticks": 8082,
+    "p50": 0.08770000022195745,
+    "p95": 0.1940000001923181,
+    "p99": 0.30340000012074597,
+    "max": 0.5323999994288897,
+    "roles": {
+     "BASE": 8082
+    },
+    "archetype": "L06",
+    "children": [
+     "BASE"
+    ],
+    "children_alive": {
+     "BASE": true
+    },
+    "child_replies": {
+     "BASE": 8082
+    },
+    "stale_events": {
+     "BASE": 1
+    },
+    "fallback_ticks": 0,
+    "driver": "BASE",
+    "bot": "MetaBot"
+   },
+   {
+    "live": false,
+    "time": "18:11:32",
+    "ticks": 8082,
+    "p50": 0.08399999933317304,
+    "p95": 0.9749999990162905,
+    "p99": 1.2059000000590459,
+    "max": 1.603400000021793,
+    "roles": {
+     "BASE": 8082
+    },
+    "archetype": "L07",
+    "children": [
+     "BASE"
+    ],
+    "children_alive": {
+     "BASE": true
+    },
+    "child_replies": {
+     "BASE": 8082
+    },
+    "stale_events": {
+     "BASE": 1
+    },
+    "fallback_ticks": 0,
+    "driver": "BASE",
+    "bot": "MetaBot"
+   },
+   {
+    "live": false,
+    "time": "18:11:32",
+    "ticks": 8082,
+    "p50": 0.08460000026389025,
+    "p95": 0.4814000003534602,
+    "p99": 0.605500001256587,
+    "max": 0.8346999984496506,
+    "roles": {
+     "BASE": 8082
+    },
+    "archetype": "L08",
+    "children": [
+     "BASE"
+    ],
+    "children_alive": {
+     "BASE": true
+    },
+    "child_replies": {
+     "BASE": 8082
+    },
+    "stale_events": {
+     "BASE": 1
+    },
+    "fallback_ticks": 0,
+    "driver": "BASE",
+    "bot": "MetaBot"
+   }
+  ],
+  "ok": false
  }
 }

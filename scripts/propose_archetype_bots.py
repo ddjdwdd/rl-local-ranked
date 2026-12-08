@@ -40,7 +40,11 @@ KB_SHIFT = 1
 LADDER_IDS = {s["bot_id"] for s in json.loads((ROOT / "config" / "ssl_plus_ladder.json").read_text(encoding="utf-8"))["steps"]}
 BOT_SHIFT = 1   # same shift for every other bot's ladder rank (user 2026-12-08: "bots that beat GC3 ... are SSL now")
 LEVEL_ADJUST = {"v5_PartyCannonV2": -3}   # user 2026-12-08: Party Cannon one full rank lower (ladder G2 -> S2)
-EXTRA_GROUND = {t: "v5_PartyCannonV2" for t in ("S1", "S2", "S3")}   # user 2026-12-08: add Party Cannon to Silver
+EXTRA_GROUND = {t: "v5_PartyCannonV2" for t in ("S1", "S2")}   # user 2026-12-08: Party Cannon in Silver, S1-S2 only
+# user 2026-12-08: scripted (hand-coded, no ML model) bots only at S2 and below. Party Cannon = RedUtils (scripted);
+# every other mapped bot ships a trained model / says it is trained (Ducky: POLICY.lt).
+SCRIPTED = {"v5_PartyCannonV2"}
+SCRIPTED_MAX_TIER = 5   # S2
 FORCE_TIER = {"P3": "v5_Element"}   # user 2026-12-08: P3 archetypes use Element (else they equal P2: both Kilobyte P2)
 SHIFT_FROM = 12  # user 2026-12-08: no shift below P3 (B1..P2), shift only at P3 (level 12) and higher
 
@@ -105,7 +109,8 @@ def children(a, bots, mode, rot):
     for r, _ in sorted(roles.items(), key=lambda x: -x[1]):
         if len(kids) >= (3 if mode == "1v1" else 2):
             break
-        cands = [c for c in bots if c["id"] not in used and (mode == "1v1" or c["two"])]
+        cands = [c for c in bots if c["id"] not in used and (mode == "1v1" or c["two"])
+                 and not (c["id"] in SCRIPTED and t > SCRIPTED_MAX_TIER)]
         c = pick(cands, t, rot)
         if not c and a["tier"] in FORCE_TIER:          # user: P3 differs from P2 by using Element (D2 after the shift)
             c = next((x for x in cands if x["id"] == FORCE_TIER[a["tier"]]), None)

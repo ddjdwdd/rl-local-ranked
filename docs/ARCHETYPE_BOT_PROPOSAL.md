@@ -9,8 +9,8 @@
 | A05 | boost-starver | S1 | BAS:Kilobyte S1 + GRO:PARTY CANNON V@ (S2) | BAS:Kilobyte S1 + GRO:PARTY CANNON V@ (S2) |
 | A06 | fast-aerial-hopeful | S1 | BAS:Kilobyte S1 + GRO:PARTY CANNON V@ (S2) | BAS:Kilobyte S1 + GRO:PARTY CANNON V@ (S2) |
 | A07 | greedy-challenger | S2 | BAS:Kilobyte S2 + GRO:PARTY CANNON V@ (S2) | BAS:Kilobyte S2 + GRO:PARTY CANNON V@ (S2) |
-| A08 | kickoff-gambler | S3 | BAS:Kilobyte S3 + GRO:PARTY CANNON V@ (S2) | BAS:Kilobyte S3 + GRO:PARTY CANNON V@ (S2) |
-| A09 | dribbler | S3 | BAS:Kilobyte S3 + GRO:PARTY CANNON V@ (S2) | BAS:Kilobyte S3 + GRO:PARTY CANNON V@ (S2) |
+| A08 | kickoff-gambler | S3 | BAS:Kilobyte S3 | BAS:Kilobyte S3 |
+| A09 | dribbler | S3 | BAS:Kilobyte S3 | BAS:Kilobyte S3 |
 | A10 | passive-rotator | G1 | BAS:Kilobyte G1 | BAS:Kilobyte G1 |
 | A11 | shadow-defender | G1 | BAS:Kilobyte G1 | BAS:Kilobyte G1 |
 | A12 | ball-chaser | G2 | BAS:Kilobyte G2 | BAS:Kilobyte G2 |

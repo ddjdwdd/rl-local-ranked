@@ -279,15 +279,6 @@
       "--no-ui"
      ],
      "level": 6
-    },
-    {
-     "role": "GROUND",
-     "bot": "PARTY CANNON V@",
-     "bot_toml": "D:/ranked mode/botpack/PartyCannonV2/bot.toml",
-     "args": [],
-     "level": 5,
-     "v4": false,
-     "ms": 0.759
     }
    ],
    "children_2v2": [
@@ -301,15 +292,6 @@
       "--no-ui"
      ],
      "level": 6
-    },
-    {
-     "role": "GROUND",
-     "bot": "PARTY CANNON V@",
-     "bot_toml": "D:/ranked mode/botpack/PartyCannonV2/bot.toml",
-     "args": [],
-     "level": 5,
-     "v4": false,
-     "ms": 0.759
     }
    ]
   },
@@ -327,15 +309,6 @@
       "--no-ui"
      ],
      "level": 6
-    },
-    {
-     "role": "GROUND",
-     "bot": "PARTY CANNON V@",
-     "bot_toml": "D:/ranked mode/botpack/PartyCannonV2/bot.toml",
-     "args": [],
-     "level": 5,
-     "v4": false,
-     "ms": 0.759
     }
    ],
    "children_2v2": [
@@ -349,15 +322,6 @@
       "--no-ui"
      ],
      "level": 6
-    },
-    {
-     "role": "GROUND",
-     "bot": "PARTY CANNON V@",
-     "bot_toml": "D:/ranked mode/botpack/PartyCannonV2/bot.toml",
-     "args": [],
-     "level": 5,
-     "v4": false,
-     "ms": 0.759
     }
    ]
   },

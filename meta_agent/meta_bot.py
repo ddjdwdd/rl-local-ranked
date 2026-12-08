@@ -1,4 +1,4 @@
-"""RLBot v5 bot: one car driven by a Mux over several child bot processes."""
+﻿"""RLBot v5 bot: one car driven by a Mux over several child bot processes."""
 import json
 import os
 import time
@@ -23,6 +23,10 @@ ERROR_LOG = RUNTIME / "meta_bot_errors.log"
 LIVE_STATS_EVERY = 600          # ticks (~5 s at 120 Hz) between live meta_stats.json writes
 
 
+def _safe(name):
+    return "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in str(name))
+
+
 def resolve_roster(bot_name, match_path=CURRENT_MATCH, mapping_path=ARCHETYPE_BOTS):
     """(roster, pick) for this car: the rolled archetype's children if available, else the static Phase 1 roster.
     META_ROSTER env var forces a static roster file; META_ARCHETYPE forces one archetype (headless calibration),
@@ -31,7 +35,12 @@ def resolve_roster(bot_name, match_path=CURRENT_MATCH, mapping_path=ARCHETYPE_BO
     if forced:
         mapping = json.loads(Path(mapping_path).read_text(encoding="utf-8"))
         arch = json.loads((ROOT / "config" / "archetypes.json").read_text(encoding="utf-8"))["archetypes"]
-        entry = next(a for a in arch if a["id"] == forced)
+        entry = next((a for a in arch if a["id"] == forced), None)
+        if entry is None:   # SSL+ ladder step (L01..): one shared tuning block in config/ssl_plus_ladder.json
+            ladder = json.loads((ROOT / "config" / "ssl_plus_ladder.json").read_text(encoding="utf-8"))
+            if forced not in {s["id"] for s in ladder["steps"]}:
+                raise KeyError(f"META_ARCHETYPE {forced!r} not in archetypes.json or ssl_plus_ladder.json")
+            entry = {"tuning": ladder["tuning"]}
         mode = os.environ.get("META_MODE", "1v1")
         return load_archetype_roster(mapping, forced, mode), {"archetype": forced, "tuning": entry["tuning"]}
     if os.environ.get("META_ROSTER"):
@@ -58,7 +67,7 @@ class MetaBot(Bot):
         self.hosts = {
             role: ChildHost(spec.agent_id, spec.command, spec.cwd, self.match_config, self.field_info,
                             self.team, self.index, self.player_id, spec.env,
-                            log_file=str(Path(log_dir) / f"child_{role.name}.log") if log_dir else None)
+                            log_file=str(Path(log_dir) / f"{_safe(self.name)}_child_{role.name}.log") if log_dir else None)
             for role, spec in roster.items()
         }
         with ThreadPoolExecutor(len(self.hosts)) as ex:  # children take 1-25 s to boot; do it in parallel
@@ -124,7 +133,12 @@ class MetaBot(Bot):
                "child_replies": {r.name: h.replies for r, h in self.hosts.items()},
                "stale_events": self.mux.stale_events, "fallback_ticks": self.mux.fallback_ticks,
                "driver": self.mux.driver.name}
-        Path(os.environ.get("META_STATS", RUNTIME / "meta_stats.json")).write_text(json.dumps(out))
+        out["bot"] = self.name
+        if os.environ.get("META_STATS"):
+            Path(os.environ["META_STATS"]).write_text(json.dumps(out))
+        else:   # one file per bot (2v2 runs 3 MetaBots), plus the shared file kept for older tools
+            (RUNTIME / f"meta_stats_{_safe(self.name)}.json").write_text(json.dumps(out))
+            (RUNTIME / "meta_stats.json").write_text(json.dumps(out))
 
     def retire(self):
         if getattr(self, "_step_ms", None) and hasattr(self, "mux"):

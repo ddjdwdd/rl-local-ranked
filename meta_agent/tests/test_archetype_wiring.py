@@ -67,3 +67,20 @@ def test_resolve_roster_2v2_uses_children_2v2(tmp_path, monkeypatch):
     r_mate, p_mate = resolve_roster("T", mp)
     assert p_opp["name"] == "O2" and set(r_opp) == {Role[c["role"]] for c in MAPPING["archetypes"]["A40"]["children_2v2"]}
     assert p_mate["archetype"] == "A01" and set(r_mate) == {Role.BASE}
+
+
+def test_forced_ladder_id_uses_ladder_tuning(monkeypatch):
+    monkeypatch.setenv("META_ARCHETYPE", "L05")
+    monkeypatch.setenv("META_MODE", "2v2")
+    roster, pick = resolve_roster("X")
+    ladder = json.loads((ROOT / "config" / "ssl_plus_ladder.json").read_text(encoding="utf-8"))
+    assert pick == {"archetype": "L05", "tuning": ladder["tuning"]} and set(roster) == {Role.BASE}
+
+
+def test_scripted_bots_only_at_s2_and_below():
+    """user 2026-12-08: scripted (hand-coded) bots, i.e. Party Cannon V2 (RedUtils), never above S2."""
+    order = ["B1", "B2", "B3", "S1", "S2"]
+    for aid, a in MAPPING["archetypes"].items():
+        for k in a["children"] + a["children_2v2"]:
+            if "PartyCannon" in k["bot_toml"]:
+                assert a["tier"] in order, (aid, a["tier"])

@@ -215,3 +215,15 @@ anked modeotpack	orch-archive`.
 ## 2026-12-08 pre-commit
 - pytest: 159 passed (basetemp on D:). Plugin DLL 532480 bytes (SetOnlineStatusError hook) deployed earlier this session; no C++ change since.
 
+
+## 2026-12-08 17:37 live 1v1 A22 (Kilobyte P2 + Element)
+- 30000 ticks, p50 0.145 ms, p95 0.198, p99 0.250, max 0.616 (< 1.5 ms). GROUND 66% of ticks, 0 fallback. (17:30 A17 stats overwritten, not recorded.)
+
+
+## 2026-12-08 18:04 live 2v2 (3 MetaBots, Kilobyte-only rosters A08/A11/A12)
+- Per bot 22200 ticks: p50 0.116 ms, p95 0.155-0.162, p99 0.192-0.196, max 0.41-0.56 ms (< 1.5 ms). 0 fallback, no errors.
+- Previous 2v2 (A14/A15/A16, 40754 ticks): p50 0.119-0.121, p95 0.173-0.179, max 0.47-0.57 ms.
+
+## 2026-12-08 18:10 headless SSL+ 2v2 (scripts/sim_2v2_check.py 60 sslplus)
+- Kira CRASH (obs size 109 expected, 167 with 4 cars) -> 1v1-only. Dice p50 0.088 / p95 0.194; ChronosV2.1 0.084 / 0.975 (max 1.60); GalactusV2 0.085 / 0.481. 8082 ticks, 0 timeouts (lockstep).
+- pytest 162 passed.

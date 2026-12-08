@@ -1,0 +1,1 @@
+{"live": false, "time": "18:11:32", "ticks": 8082, "p50": 0.08770000022195745, "p95": 0.1940000001923181, "p99": 0.30340000012074597, "max": 0.5323999994288897, "roles": {"BASE": 8082}, "archetype": "L06", "children": ["BASE"], "children_alive": {"BASE": true}, "child_replies": {"BASE": 8082}, "stale_events": {"BASE": 1}, "fallback_ticks": 0, "driver": "BASE", "bot": "MetaBot"}

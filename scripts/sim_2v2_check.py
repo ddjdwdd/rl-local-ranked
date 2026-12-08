@@ -20,6 +20,8 @@ TIERS = {
     "low": ["A12", "A13", "A14", "A15"],    # G2/G3
     "mid": ["A31", "A32", "A33", "A34"],    # C1/C2
     "high": ["A47", "A48", "A49", "A50"],   # SSL
+    # SSL+ ladder bots without a 2v2 tag (config/ssl_plus_ladder.json): blue Kira + Dice vs orange ChronosV2.1 + GalactusV2
+    "sslplus": ["L05", "L06", "L07", "L08"],
 }
 
 
@@ -52,12 +54,13 @@ def main():
     seconds = float(sys.argv[1]) if len(sys.argv) > 1 else 60.0
     names = sys.argv[2:] or list(TIERS)
     OUT.mkdir(parents=True, exist_ok=True)
-    report = {}
+    rp = OUT / "report.json"   # keep the other tiers' last results when only some tiers run
+    report = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}
     for n in names:
         report[n] = run_tier(n, TIERS[n], seconds)
         print(n, json.dumps(report[n]), flush=True)
         (OUT / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
-    return 0 if all(r["ok"] for r in report.values()) else 1
+    return 0 if all(report[n]["ok"] for n in names) else 1
 
 
 if __name__ == "__main__":

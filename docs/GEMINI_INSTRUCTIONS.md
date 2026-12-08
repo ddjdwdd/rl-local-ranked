@@ -114,3 +114,7 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
 
 ## Bridge (2026-12-08)
 Local bridge built (see D:\ranked mode\chrome_claude_bridge\README.md for the command format). Claude behind it is read-only (`dontAsk`): ask it to read and report, not to edit or run. Phase 6 not started.
+
+## 2026-12-08 Phase 6 status (Claude)
+- Done: measured archetype mapping, placement K x2.1, v4-child cwd fix, deploy via explorer.exe (MSIX AppData redirection), cold start, 16/16 arenas in game, headless 2v2 (3 tiers OK).
+- Needs the user at the PC: ranked tiles check, live 1v1/2v2 matches + latency, plugin re-checks, release cleanup. Details: full_project_context_handoff.md section 7.

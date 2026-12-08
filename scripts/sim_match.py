@@ -62,9 +62,10 @@ def v3(v) -> flat.Vector3:
 class SimBot:
     """One v5 bot process connected to us as if we were RLBotServer."""
 
-    def __init__(self, bot_toml: str, team: int, index: int, log_dir: Path):
+    def __init__(self, bot_toml: str, team: int, index: int, log_dir: Path, extra_env: dict | None = None):
         self.spec = spec_from_bot_toml(bot_toml)      # Python (v4 bridge) bots already start in their root_dir
         self.team, self.index = team, index
+        self.extra_env = dict(extra_env or {})         # per-bot env (e.g. META_ARCHETYPE for one MetaBot of several)
         self.player_id = 1000 + index
         self.log = log_dir / f"bot{index}.log"
         self.sock = self.srv = self.proc = None
@@ -80,7 +81,7 @@ class SimBot:
         self.srv.bind(("127.0.0.1", 0))
         self.srv.listen(1)
         env = dict(os.environ, RLBOT_AGENT_ID=self.spec.agent_id, RLBOT_SERVER_IP="127.0.0.1",
-                   RLBOT_SERVER_PORT=str(self.srv.getsockname()[1]), **({} if os.environ.get("SIM_BOT_THREADS") == "auto" else {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}), **self.spec.env)
+                   RLBOT_SERVER_PORT=str(self.srv.getsockname()[1]), **({} if os.environ.get("SIM_BOT_THREADS") == "auto" else {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}), **self.spec.env, **self.extra_env)
         self._logf = open(self.log, "wb")
         self.proc = subprocess.Popen(self.spec.command, cwd=self.spec.cwd, env=env, stdout=self._logf, stderr=subprocess.STDOUT,
                                      creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
@@ -178,20 +179,27 @@ class Prediction:
 
 
 class SimMatch:
-    def __init__(self, blue_toml: str, orange_toml: str, seconds: float = 300.0, seed: int | None = None, log_dir: Path | None = None):
+    def __init__(self, blue_toml, orange_toml, seconds: float = 300.0, seed: int | None = None, log_dir: Path | None = None,
+                 bot_env: list[dict] | None = None):
+        """blue_toml / orange_toml: one bot.toml path or a list (2v2: two per team). bot_env: optional per-bot env dicts,
+        in index order (blue cars first, then orange)."""
         init_sim()
         self.rng = random.Random(seed)
         self.seconds = seconds
         self.log_dir = Path(log_dir or ROOT / "logs" / "sim")
         self.log_dir.mkdir(parents=True, exist_ok=True)
-        self.bots = [SimBot(blue_toml, 0, 0, self.log_dir), SimBot(orange_toml, 1, 1, self.log_dir)]
+        blue = [blue_toml] if isinstance(blue_toml, (str, Path)) else list(blue_toml)
+        orange = [orange_toml] if isinstance(orange_toml, (str, Path)) else list(orange_toml)
+        lineup = [(str(t), 0) for t in blue] + [(str(t), 1) for t in orange]
+        envs = list(bot_env or []) + [None] * len(lineup)
+        self.bots = [SimBot(t, team, i, self.log_dir, envs[i]) for i, (t, team) in enumerate(lineup)]
         self.arena = rs.Arena(rs.GameMode.SOCCAR)
-        self.cars = [self.arena.add_car(rs.Team.BLUE, rs.CarConfig(rs.CarConfig.OCTANE)),
-                     self.arena.add_car(rs.Team.ORANGE, rs.CarConfig(rs.CarConfig.OCTANE))]
+        self.cars = [self.arena.add_car(rs.Team.BLUE if b.team == 0 else rs.Team.ORANGE, rs.CarConfig(rs.CarConfig.OCTANE))
+                     for b in self.bots]
         # RLBot lists the 34 pads sorted by (y, x) (checked against the real FieldInfo)
         self.pads = sorted(self.arena.get_boost_pads(), key=lambda p: (round(p.get_pos().y), round(p.get_pos().x)))
         self.score = [0, 0]
-        self.touches = [set(), set()]
+        self.touches = [set() for _ in self.bots]
         self.goal = None
         self.arena.set_goal_score_callback(self._on_goal)
         self.frame = 0

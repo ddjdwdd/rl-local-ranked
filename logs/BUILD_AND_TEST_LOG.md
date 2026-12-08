@@ -206,3 +206,4 @@ anked modeotpack	orch-archive`.
 - Cold start (launcher via explorer.exe, non-elevated): READY ~32 s. Earlier failures: elevated launch (no injection) and MSIX AppData redirection (plugin only in the app's copy).
 - Arenas 16/16 ok (logs/arena_check.json). pytest 127 passed.
 - C: use: real BakkesMod plugins folder (unavoidable: BakkesMod only loads from %APPDATA%).
+- Headless 2v2 (scripts/sim_2v2_check.py 60, logs/bench/sim_2v2/report.json): low A12-15 ticks 9299 p50 0.07 p95 ~1.5 ms; mid A31-34 ticks 10342 p95 1.07-1.83, max 567 ms (A34, once); high A47-50 ticks 14872 p95 2.35-2.74 ms. timeouts 0 everywhere. pytest 131 passed.

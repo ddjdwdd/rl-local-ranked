@@ -22,13 +22,15 @@ CURRENT_MATCH = ROOT / "runtime" / "current_match.json"
 
 def resolve_roster(bot_name, match_path=CURRENT_MATCH, mapping_path=ARCHETYPE_BOTS):
     """(roster, pick) for this car: the rolled archetype's children if available, else the static Phase 1 roster.
-    META_ROSTER env var forces a static roster file; META_ARCHETYPE forces one archetype (headless calibration)."""
+    META_ROSTER env var forces a static roster file; META_ARCHETYPE forces one archetype (headless calibration),
+    META_MODE (1v1 | 2v2, default 1v1) picks its children / children_2v2 list."""
     forced = os.environ.get("META_ARCHETYPE")
     if forced:
         mapping = json.loads(Path(mapping_path).read_text(encoding="utf-8"))
         arch = json.loads((ROOT / "config" / "archetypes.json").read_text(encoding="utf-8"))["archetypes"]
         entry = next(a for a in arch if a["id"] == forced)
-        return load_archetype_roster(mapping, forced, "1v1"), {"archetype": forced, "tuning": entry["tuning"]}
+        mode = os.environ.get("META_MODE", "1v1")
+        return load_archetype_roster(mapping, forced, mode), {"archetype": forced, "tuning": entry["tuning"]}
     if os.environ.get("META_ROSTER"):
         return load_roster(os.environ["META_ROSTER"]), None
     try:

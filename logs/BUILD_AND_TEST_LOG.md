@@ -188,3 +188,9 @@ anked modeotpack	orch-archive`.
 - 22:33 SSL+ round robin (sim, best of 3, 30 matches): 1 GalactusV2 (4-0 series), 2 ChronosV2 (3-1), 3 Kira (2-2), 4 Megabyte (1-3), 5 Fury (0-4). logs/bench/sim/round_robin.txt
 - 23:19 top-group round robin done (10 entries, 135 matches): Galactus 9-0, Chronos 8-1, Dice 6-3, Kira 6-3, Rain 5-4, Megabyte 4-5, Kilobyte SSL 3-6, Ripple 1.1 2-7, Fury 2-7, ? 0-9. Ripple 1.0 = GC1 Div II. docs/BOT_HIERARCHY.md (scripts/make_hierarchy.py).
 - 23:4x headless ladder COMPLETE (best of 3 pass). docs/BOT_HIERARCHY.md regenerated: 10 top group + 48 ladder-ranked, 17 broken / not running in the sim.
+
+## 2026-12-08 Gemini bridge
+- pytest: 124 passed (includes tests/test_bridge.py; SendInput replaced in every test). sizeof(INPUT)=40.
+- Live: /health 200; /start -> "Not logged in" + screenshot; /rl_input wait-only returned a game screenshot; refused when focus was lost. No key or click sent.
+- content.js on a mock page (built-in browser): history ignored, RL_INPUT, TO_CLAUDE, DONE all behaved.
+- C: use: only the existing desktop-bundled CLI and session scratch files.

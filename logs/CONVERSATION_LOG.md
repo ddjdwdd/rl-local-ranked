@@ -169,3 +169,12 @@ User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5
 - 22:5x user: Ripple can skip to GC; Ripple 1.1 (and "?") should beat Kilobyte; SSL bots were not benched against Kilobyte in the hierarchy. Added Ripple 1.0 (C3 assumed, starts GC1) and a hierarchy incl. Kilobyte SSL, Ripple 1.1, "?" (54 new sim matches).
 - 23:xx user: RocketHost bot "Titan" beat GalactusV2 by mercy -> recorded in config/human_checks.json (above Galactus, user-reported).
 - user: "Yes, write it" -> commit + docs/GEMINI_HANDOFF_6_BENCH.md. pytest 109, mmr_test, bridge_test pass; secrets scan clean.
+- 2026-12-08: user asked to re-read CLAUDE_FULL_CONTEXT.md (not found; read untracked full_project_context_handoff.md instead), meta_agent/, archetypes, hierarchy, human checks, then print the proposed archetype_bots mapping and wait for "approved". Proposal: config/archetype_bots.proposed.json + docs/ARCHETYPE_BOT_PROPOSAL.md (live mapping untouched).
+
+## 2026-12-08 ~00:40-01:05 — Gemini <-> Claude bridge
+- User pasted the bridge spec. `claude` not on PATH; found the desktop-bundled CLI 2.1.335 under %LOCALAPPDATA%\Claude-Data. It is NOT signed in outside the app.
+- Claude declined `--permission-mode bypassPermissions` (web-page text would run unchecked); used `dontAsk`. User: "then thats fine", build/test while they sleep, greet Gemini with "hello from claude".
+- Built scripts/gemini_claude_bridge.py, start_bridge.bat, tests/test_bridge.py, D:\ranked mode\chrome_claude_bridge\.
+- Found: game screenshot shifted when the window moved during capture -> capture_game() discards such shots. This Claude session is elevated -> bridge restarted non-elevated via explorer.exe.
+- Hello NOT sent: Claude in Chrome not connected (list_connected_browsers = []).
+- Next: user signs the CLI in, loads the extension, tries one real round trip. Phase 6 not started.

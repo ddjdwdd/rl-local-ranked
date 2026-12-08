@@ -142,3 +142,11 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
 - 2026-12-07 21:10: headless ladder = scripts/sim_ladder.py (RocketSim 2.2.1, lockstep, config/sim/ captured messages). Sim results are separate (logs/bench/sim/); validate against real-game before binding archetypes.
   - Best of 3 (user 22:2x): the deciding (lowest lost) level is played 3 times, middle margin counts; 2 of 3 wins = beaten, climb on. Headless rematches use a new kickoff seed and swapped sides. pytest 108.
 - 2026-12-07 23:45: bot bench complete -> docs/BOT_HIERARCHY.md. Next: rebuild archetype bot mapping from measured ranks (show table first), arena load check, release cleanup (profile restore, cold start, commit, Gemini handoff). Remind: remove Defender exclusion D:\ranked mode; run Claude non-admin.
+
+## Gemini bridge (2026-12-08)
+- Relay: `scripts\start_bridge.bat` (127.0.0.1:8765, log logs\bridge.log). Do NOT run it as administrator. Restart resets the 6-hop limit.
+- Extension: `D:\ranked mode\chrome_claude_bridge` (outside this git repo). Gemini commands must be inside code blocks (see its README).
+- Spawned Claude: `--permission-mode dontAsk`, prompt via stdin.
+- CLI: %LOCALAPPDATA%\Claude-Data\*\claude-code\<ver>\*\claude.exe (2.1.335 verified), auto-detected.
+- BLOCKERS: CLI not signed in; extension not yet loaded.
+- UNVERIFIED: real Gemini DOM selectors / image paste; real SendInput into Rocket League (never sent); a signed-in `claude -p` round trip.

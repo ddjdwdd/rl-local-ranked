@@ -111,3 +111,6 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
 - 2026-12-07 (0c1086d): 5B Play Again -> fake queue (MenuTree.StartMatchmaking patch; never patch Matchmaking.StartMatchmaking = crash), post-match 60 s -> 'Match has concluded.' box + main menu, red KICKED box via AlertError, lr_ff = Team_TA.Forfeit(). Open: queue cancel cooldown, restore test profile, 5C.
 - 2026-12-07: **5C done** — bot chat in the REAL chat box via plugin HUDBase_TA.Message_TA(PRI, msg, channel, bPreset, TimeStamp) fed by runtime/bot_chat.jsonl (RLBot MatchComms does not render). chat_brain.py: 6 personalities, 3 unique reactions per event, human-like timing, tier 2 LLM wired OFF. See docs/GEMINI_HANDOFF_5C.md.
 - 2026-12-07 night: **Phase 6 bot bench done** — docs/BOT_HIERARCHY.md (58 bots), headless RocketSim lockstep runner, v4 bridge (+ ball-prediction fix), RLBotServer path fix. Next: archetype remap from measured ranks (show table first), arenas, release cleanup. See docs/GEMINI_HANDOFF_6_BENCH.md.
+
+## Bridge (2026-12-08)
+Local bridge built (see D:\ranked mode\chrome_claude_bridge\README.md for the command format). Claude behind it is read-only (`dontAsk`): ask it to read and report, not to edit or run. Phase 6 not started.

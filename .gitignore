@@ -36,3 +36,6 @@ plugin/bridge_*.bin
 # Gemini bridge (screen captures can show private windows)
 logs/bridge.log
 logs/screenshots/bridge_live_*
+runtime/arena_check/
+logs/arena_check.json
+logs/bench/verify_a28/

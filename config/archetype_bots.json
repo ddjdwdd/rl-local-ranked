@@ -2163,7 +2163,7 @@
    ]
   },
   "L02": {
-   "name": "SSL+ Kilobyte SSL",
+   "name": "SSL Kilobyte SSL",
    "tier": "SSL",
    "children": [
     {
@@ -2193,7 +2193,7 @@
    ]
   },
   "L03": {
-   "name": "SSL+ Megabyte",
+   "name": "SSL Megabyte",
    "tier": "SSL",
    "children": [
     {
@@ -2215,7 +2215,7 @@
    ]
   },
   "L04": {
-   "name": "SSL+ Rain",
+   "name": "SSL Rain",
    "tier": "SSL",
    "children": [
     {
@@ -2237,7 +2237,7 @@
    ]
   },
   "L05": {
-   "name": "SSL+ Kira",
+   "name": "SSL Kira",
    "tier": "SSL",
    "children": [
     {
@@ -2259,7 +2259,7 @@
    ]
   },
   "L06": {
-   "name": "SSL+ Dice",
+   "name": "SSL Dice",
    "tier": "SSL",
    "children": [
     {
@@ -2281,7 +2281,7 @@
    ]
   },
   "L07": {
-   "name": "SSL+ ChronosV2.1",
+   "name": "SSL ChronosV2.1",
    "tier": "SSL",
    "children": [
     {
@@ -2303,7 +2303,7 @@
    ]
   },
   "L08": {
-   "name": "SSL+ GalactusV2",
+   "name": "SSL GalactusV2",
    "tier": "SSL",
    "children": [
     {

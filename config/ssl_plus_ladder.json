@@ -1,15 +1,15 @@
 {
-  "_doc": "User decision 2026-12-08. Above the SSL archetypes the opponent follows the bot hierarchy (docs/BOT_HIERARCHY.md round robin), one bot per step. 2v2 numbers from the user (Fury 1965, SSL+ starts 2035, +50 per step). 1v1 numbers scaled by the GC3->SSL gap (1v1 58 / 2v2 148 = 0.39) from the 1v1 SSL floor 1342; user approved 'Use these numbers'. Fury lost to Kilobyte SSL in the round robin, so it stays SSL near the SSL+ threshold and is rolled like an archetype; entries with ssl_plus=true are picked deterministically: the highest step whose MMR is <= the player's MMR. Bots without a 2v2 tag, headless RocketSim 2v2 check 2026-12-08 (scripts/sim_2v2_check.py 60 sslplus): Dice, ChronosV2.1, GalactusV2 run with 4 cars (8082 ticks, 0 timeouts); Kira crashes at once (its child: 'InferUnit: Obs builder produced an obs that differs from the provided size (expected: 109, got: 167)', 4 players) -> two_v_two=false: 2v2 rolls skip Kira (a 2v2 player at 2185-2234 gets the step below, Rain). Live 2v2 at SSL+ MMR: UNVERIFIED.",
-  "ssl_plus_start": {"1v1": 1409, "2v2": 2035},
+  "_doc": "User decision 2026-12-08. Above the SSL archetypes the opponent follows the bot hierarchy (docs/BOT_HIERARCHY.md round robin), one bot per step. 2v2 numbers from the user (Fury 1965, SSL+ starts 2035, +50 per step). 1v1 numbers (Gemini spec on the user's behalf, 2026-12-08, user: 'ssl+ bots should be ssl'): moved into 1v1 GC2..SSL from config/mmr_thresholds.json - Fury = GC2 start 1224, Kilobyte SSL = GC2 midpoint 1254, Megabyte = GC3 start 1284, Rain = GC3 midpoint 1313, Kira = SSL start 1342, Dice +30, ChronosV2.1 +60, GalactusV2 +90 (1432+); before: 1382..1526 (scaled from 2v2). In 1v1 the ladder bots therefore play at GC2..SSL ranks (shown as SSL tier). Fury lost to Kilobyte SSL in the round robin, so it stays SSL near the SSL+ threshold and is rolled like an archetype; entries with ssl_plus=true are picked deterministically: the highest step whose MMR is <= the player's MMR. Bots without a 2v2 tag, headless RocketSim 2v2 check 2026-12-08 (scripts/sim_2v2_check.py 60 sslplus): Dice, ChronosV2.1, GalactusV2 run with 4 cars (8082 ticks, 0 timeouts); Kira crashes at once (its child: 'InferUnit: Obs builder produced an obs that differs from the provided size (expected: 109, got: 167)', 4 players) -> two_v_two=false: 2v2 rolls skip Kira (a 2v2 player at 2185-2234 gets the step below, Rain). Live 2v2 at SSL+ MMR: UNVERIFIED.",
+  "ssl_plus_start": {"1v1": 1254, "2v2": 2035},
   "steps": [
-    {"id": "L01", "bot_id": "v5_Fury",       "name": "SSL Fury",         "mmr_1v1": 1382, "mmr_2v2": 1965, "ssl_plus": false},
-    {"id": "L02", "bot_id": "kilobyte_SSL",  "name": "SSL+ Kilobyte SSL", "mmr_1v1": 1409, "mmr_2v2": 2035, "ssl_plus": true},
-    {"id": "L03", "bot_id": "v5_Megabyte",   "name": "SSL+ Megabyte",    "mmr_1v1": 1429, "mmr_2v2": 2085, "ssl_plus": true},
-    {"id": "L04", "bot_id": "v5_Rain",       "name": "SSL+ Rain",        "mmr_1v1": 1448, "mmr_2v2": 2135, "ssl_plus": true},
-    {"id": "L05", "bot_id": "v5_Kira",       "name": "SSL+ Kira",        "mmr_1v1": 1468, "mmr_2v2": 2185, "ssl_plus": true, "two_v_two": false},
-    {"id": "L06", "bot_id": "v5_Dice",       "name": "SSL+ Dice",        "mmr_1v1": 1487, "mmr_2v2": 2235, "ssl_plus": true},
-    {"id": "L07", "bot_id": "v5_ChronosV2",  "name": "SSL+ ChronosV2.1", "mmr_1v1": 1507, "mmr_2v2": 2285, "ssl_plus": true},
-    {"id": "L08", "bot_id": "v5_GalactusV2", "name": "SSL+ GalactusV2",  "mmr_1v1": 1526, "mmr_2v2": 2335, "ssl_plus": true}
+    {"id": "L01", "bot_id": "v5_Fury",       "name": "SSL Fury",         "mmr_1v1": 1224, "mmr_2v2": 1965, "ssl_plus": false},
+    {"id": "L02", "bot_id": "kilobyte_SSL",  "name": "SSL Kilobyte SSL", "mmr_1v1": 1254, "mmr_2v2": 2035, "ssl_plus": true},
+    {"id": "L03", "bot_id": "v5_Megabyte",   "name": "SSL Megabyte",    "mmr_1v1": 1284, "mmr_2v2": 2085, "ssl_plus": true},
+    {"id": "L04", "bot_id": "v5_Rain",       "name": "SSL Rain",        "mmr_1v1": 1313, "mmr_2v2": 2135, "ssl_plus": true},
+    {"id": "L05", "bot_id": "v5_Kira",       "name": "SSL Kira",        "mmr_1v1": 1342, "mmr_2v2": 2185, "ssl_plus": true, "two_v_two": false},
+    {"id": "L06", "bot_id": "v5_Dice",       "name": "SSL Dice",        "mmr_1v1": 1372, "mmr_2v2": 2235, "ssl_plus": true},
+    {"id": "L07", "bot_id": "v5_ChronosV2",  "name": "SSL ChronosV2.1", "mmr_1v1": 1402, "mmr_2v2": 2285, "ssl_plus": true},
+    {"id": "L08", "bot_id": "v5_GalactusV2", "name": "SSL GalactusV2",  "mmr_1v1": 1432, "mmr_2v2": 2335, "ssl_plus": true}
   ],
   "tuning": {"softmax_T": 1.0, "obs_delay_ticks": 0, "switch_hysteresis_ticks": 28, "airborne_lock": true, "calibrated": false}
 }

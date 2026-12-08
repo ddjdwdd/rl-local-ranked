@@ -69,28 +69,64 @@ def test_spot_p3_div4_is_c1_and_d1_div1_is_high_c1_to_mid_c2():
     assert bot_tiers(div_mmr("D1", 1)) == {"C1", "C2"}
 
 
-@pytest.mark.parametrize("mmr", [1175, 1224, 1284, 1342, 1381])
-def test_gc1_to_ssl_below_ladder_roll_ssl_archetypes(mmr):
+@pytest.mark.parametrize("mmr", [1175, 1200, 1223])
+def test_gc1_below_ladder_rolls_ssl_archetypes(mmr):
     ids = {roll(mmr, seed)["opponents"][0]["archetype"] for seed in range(200)}
     assert ids <= {"A47", "A48", "A49", "A50"} and len(ids) == 4
 
 
-def test_ladder_zone_unchanged_from_1382():
+def test_1v1_ladder_sits_in_gc2_to_ssl():
+    """user 2026-12-08 'ssl+ bots should be ssl': 1v1 ladder from config/mmr_thresholds.json, 2v2 unchanged."""
+    m1 = {s["bot_id"]: s["mmr_1v1"] for s in LADDER["steps"]}
+    gc2, gc3, ssl = START["GC2"], START["GC3"], START["SSL"]
+    assert m1 == {"v5_Fury": gc2, "kilobyte_SSL": (gc2 + gc3) // 2, "v5_Megabyte": gc3, "v5_Rain": (gc3 + ssl) // 2,
+                  "v5_Kira": ssl, "v5_Dice": ssl + 30, "v5_ChronosV2": ssl + 60, "v5_GalactusV2": ssl + 90}
+    assert LADDER["ssl_plus_start"]["1v1"] == m1["kilobyte_SSL"]
+    m2 = {s["bot_id"]: s["mmr_2v2"] for s in LADDER["steps"]}
+    assert m2 == {"v5_Fury": 1965, "kilobyte_SSL": 2035, "v5_Megabyte": 2085, "v5_Rain": 2135, "v5_Kira": 2185,
+                  "v5_Dice": 2235, "v5_ChronosV2": 2285, "v5_GalactusV2": 2335}
+    assert LADDER["ssl_plus_start"]["2v2"] == 2035
+    assert next(s for s in LADDER["steps"] if s["bot_id"] == "v5_Kira")["two_v_two"] is False
+    # every ladder bot shows as SSL in 1v1 (its MMR is at or above the 1v1 SSL floor only from Kira; rank tier is SSL)
+    assert all(player_rank(v, START)[0] >= TIERS.index("GC2") for v in m1.values())
+
+
+def test_no_flat_zone_gc1_to_top():
+    """Bot strength never drops while the player's 1v1 MMR rises from GC1 to the top of the ladder."""
+    order = {"L01": 0, "A47": 0, "A48": 0, "A49": 0, "A50": 0}
+    order.update({s["id"]: i + 1 for i, s in enumerate(s for s in LADDER["steps"] if s["ssl_plus"])})
+    prev_min = -1
+    for mmr in range(START["GC1"], 1500, 7):
+        got = {roll(mmr, seed)["opponents"][0]["archetype"] for seed in range(40)}
+        assert got <= set(order), (mmr, got)
+        lvl = min(order[g] for g in got)
+        assert lvl >= prev_min, (mmr, got)
+        prev_min = lvl
+
+
+def test_ladder_steps_route_in_1v1():
     for s in LADDER["steps"]:
         if not s["ssl_plus"]:
             continue
         for seed in range(5):
             m = roll(s["mmr_1v1"], seed)
-            assert m["opponents"][0]["archetype"] == s["id"] and m["bot_range_1v1"] is None
-    for seed in range(5):
-        a = roll(1382, seed); b = roll(1382, seed, cfg=None)
-        a.pop("created"); b.pop("created")
-        assert a == b   # same roll as without the shift (Fury zone)
-    seen = {roll(1382, seed)["opponents"][0]["archetype"] for seed in range(200)}
-    assert "L01" in seen
+            assert m["opponents"][0]["archetype"] == s["id"] and m["opponents"][0]["mmr"] == s["mmr_1v1"]
+            assert m["bot_range_1v1"] is None
+    assert roll(START["SSL"] + 89)["opponents"][0]["archetype"] == "L07"   # Chronos below Galactus' 1432
+    assert roll(5000)["opponents"][0]["archetype"] == "L08"
 
 
-@pytest.mark.parametrize("mmr", [100, 333, div_mmr("G3", 1), div_mmr("P3", 4), 1000, 1300])
+@pytest.mark.parametrize("mmr", [1224, 1240, 1253])
+def test_fury_zone_rolls_fury_and_ssl_archetypes(mmr):
+    seen = set()
+    for seed in range(200):
+        o = roll(mmr, seed)["opponents"][0]
+        seen.add(o["archetype"])
+        assert abs(o["mmr"] - mmr) <= 25
+    assert seen == {"L01", "A47", "A48", "A49", "A50"}
+
+
+@pytest.mark.parametrize("mmr", [100, 333, div_mmr("G3", 1), div_mmr("P3", 4), 1000, 1200, 1224, 1250])
 def test_opponent_mmr_anchored_to_player(mmr):
     spread = ld("mmr_thresholds.json")["math"]["opponent_spread_mmr"]
     for seed in range(50):
@@ -120,6 +156,10 @@ def test_disabled_unshifted():
         a.pop("created"); b.pop("created")
         assert a == b and a["bot_range_1v1"] is None
     assert all(TIER_OF[roll(div_mmr("P3", 4), s, cfg=off)["opponents"][0]["archetype"]] != "C1" for s in range(100))
+    for seed in range(30):   # Fury zone with the toggle off: the old nearest-5 roll over all archetypes + Fury
+        a = roll(1240, seed, cfg=off); b = roll(1240, seed, cfg=None)
+        a.pop("created"); b.pop("created")
+        assert a == b
 
 
 def test_every_reachable_tier_has_1v1_archetypes():

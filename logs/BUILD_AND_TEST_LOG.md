@@ -230,3 +230,4 @@ anked modeotpack	orch-archive`.
 
 ## 2026-12-08 division-aware 1v1 bot range
 - pytest 203 passed (new test_bot_range_1v1.py). No C++ change, no deploy needed (roll_match.py runs per Play).
+- 2026-12-08 1v1 ladder moved to GC2..SSL (1224..1432): pytest 208 passed.

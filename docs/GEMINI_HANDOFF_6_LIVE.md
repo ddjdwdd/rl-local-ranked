@@ -84,3 +84,23 @@ Not started: the division-aware 1v1 percentile shift and the release reset.
 - Side effect: Fury no longer rolls in 1v1 below 1382 (before, it could from 1342). The spec says GC1 to SSL rolls A47 to A50.
 - The user's 1v1 is 738 (P2 Div IV), so the next 1v1 gets D2 bots (window 13.35-13.75).
 - Tests: `meta_agent/tests/test_bot_range_1v1.py`. pytest 203 passed. Not yet played live.
+
+## 1v1 ladder moved into GC2-SSL (2026-12-08, spec v2)
+- 1v1 values are taken from `config/mmr_thresholds.json` (GC2 1224, GC3 1284, SSL 1342), not from the spec's rough numbers:
+
+| Bot | 1v1 | 2v2 (unchanged) |
+|---|---|---|
+| Fury | 1224 (GC2 start) | 1965 |
+| Kilobyte SSL | 1254 (GC2 midpoint) | 2035 |
+| Megabyte | 1284 (GC3 start) | 2085 |
+| Rain | 1313 (GC3 midpoint) | 2135 |
+| Kira | 1342 (SSL start) | 1v1 only |
+| Dice | 1372 | 2235 |
+| ChronosV2.1 | 1402 | 2285 |
+| GalactusV2 | 1432+ | 2335+ |
+
+- The 1v1 shift now ends at 1224. From 1254 the ladder picks the highest step at or below the player's MMR, as before.
+- Fury zone (1224-1253, shift on): Fury or one of the SSL archetypes A47-A50. These are the same 5 entries the old roll gave at 1382. A plain nearest-MMR roll at 1224 would give GC1/GC2 bots, weaker than what GC1 Div IV now gets. The opponent's MMR here is the player's MMR +-25.
+- With `enabled: false` the old 1v1 roll runs (nearest 5 archetypes + Fury, ladder from 1254).
+- Labels changed from "SSL+ Kira" to "SSL Kira" (user: "ssl+ bots should be ssl"). The post-match rank of a ladder bot follows its step MMR: Fury and Kilobyte SSL show GC2, Megabyte and Rain GC3, Kira and up SSL.
+- pytest 208 passed. Not played live.

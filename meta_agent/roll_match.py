@@ -89,8 +89,16 @@ def roll_match(playlist, local_mmr, archetypes, arenas, names, rng, ladder=None,
     # below the SSL+ zone the non-SSL+ ladder steps (Fury, 'SSL near the SSL+ threshold') roll like archetypes
     pool = {"archetypes": list(archetypes["archetypes"]) + [s for s in steps if not s["ssl_plus"]]}
     taken, picks = [], []
-    ladder_floor = min((s["mmr_1v1"] for s in steps), default=float("inf"))   # 1382 (Fury): ladder zone runs unchanged
-    shift = (playlist == 10 and bot_range and bot_range.get("enabled") and start_mmr and local_mmr < ladder_floor)
+    ladder_floor = min((s["mmr_1v1"] for s in steps), default=float("inf"))   # Fury's 1v1 MMR (GC2 start): ladder zone
+    shift_on = bool(playlist == 10 and bot_range and bot_range.get("enabled") and start_mmr)
+    shift = shift_on and local_mmr < ladder_floor
+    fury_zone = shift_on and not shift and not in_plus
+    if fury_zone:
+        # 1v1 Fury zone (Fury .. Kilobyte SSL step, now GC2): roll Fury + the SSL archetypes, the same 5 entries the
+        # nearest-5 roll gave when the 1v1 ladder started at 1382; nearest-5 over all archetypes at GC2 MMR would roll
+        # GC1/GC2 bots, weaker than the shifted GC1 range (SSL archetypes). Opponent MMR: player MMR +-SPREAD (the SSL
+        # archetypes' own 1342 is ~100 above a GC2 player and would inflate the payout)
+        pool = {"archetypes": [a for a in pool["archetypes"] if a["tier"] == "SSL"]}
     shift_info = None
     for _ in range(n_opp + n_mate):
         if shift:
@@ -99,6 +107,8 @@ def roll_match(playlist, local_mmr, archetypes, arenas, names, rng, ladder=None,
             p = _pick_ssl_plus(plus, key, local_mmr, taken)
         else:
             p = _pick(pool, key, local_mmr, rng, exclude=taken)
+            if fury_zone:
+                p["mmr"] = local_mmr + rng.randint(-SPREAD, SPREAD)
         taken.append(p["archetype"]); picks.append(p)
     pool = list(names["names"]); rng.shuffle(pool)
     for p in picks: p["name"] = pool.pop(); p["personality"] = roll_personality(rng)   # 5C hidden chat personality

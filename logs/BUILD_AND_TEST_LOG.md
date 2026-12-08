@@ -227,3 +227,6 @@ anked modeotpack	orch-archive`.
 ## 2026-12-08 18:10 headless SSL+ 2v2 (scripts/sim_2v2_check.py 60 sslplus)
 - Kira CRASH (obs size 109 expected, 167 with 4 cars) -> 1v1-only. Dice p50 0.088 / p95 0.194; ChronosV2.1 0.084 / 0.975 (max 1.60); GalactusV2 0.085 / 0.481. 8082 ticks, 0 timeouts (lockstep).
 - pytest 162 passed.
+
+## 2026-12-08 division-aware 1v1 bot range
+- pytest 203 passed (new test_bot_range_1v1.py). No C++ change, no deploy needed (roll_match.py runs per Play).

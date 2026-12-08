@@ -37,7 +37,48 @@ def _pick_ssl_plus(steps, key, target, exclude):
     s = below[-1] if below else free[0]
     return {"archetype": s["id"], "archetype_name": s["name"], "tier": s["tier"], "mmr": s[key], "tuning": s["tuning"]}
 
-def roll_match(playlist, local_mmr, archetypes, arenas, names, rng, ladder=None):
+TIERS = ["B1", "B2", "B3", "S1", "S2", "S3", "G1", "G2", "G3", "P1", "P2", "P3",
+         "D1", "D2", "D3", "C1", "C2", "C3", "GC1", "GC2", "GC3", "SSL"]
+
+def player_rank(mmr, start_mmr):
+    """(tier 0..21, division 1..4) from config/mmr_thresholds.json start_mmr; same rule as the plugin's lr::PlainRank:
+    4 equal divisions per tier, SSL (floor only) = Div 1, below B1 = B1 Div 1."""
+    s = [start_mmr[n] for n in TIERS]
+    t = 0
+    for i, v in enumerate(s):
+        if mmr >= v: t = i
+    if mmr < s[0]: return 0, 1
+    if t == 21: return 21, 1
+    q = (s[t + 1] - s[t]) / 4.0
+    return t, min(3, max(0, int((mmr - s[t]) // q))) + 1
+
+def bot_range_1v1(local_mmr, cfg, start_mmr):
+    """Division-aware bot skill window (config/bot_range_1v1.json): (player_tier, player_division, lo, hi)."""
+    t, d = player_rank(local_mmr, start_mmr)
+    s0, s1 = cfg["spans"][TIERS[t]]
+    lf, hf = cfg["division_windows"][str(d)]
+    c0, c1 = cfg.get("clamp", [0.0, 21.99])
+    lo = min(c1, max(c0, s0 + lf * (s1 - s0)))
+    hi = min(c1, max(c0, s0 + hf * (s1 - s0)))
+    return t, d, lo, hi
+
+def _pick_shifted(arch, cfg, start_mmr, local_mmr, rng):
+    """1v1 below the SSL+ ladder: the archetype comes from the sampled bot tier, the opponent MMR from the player's MMR."""
+    t, d, lo, hi = bot_range_1v1(local_mmr, cfg, start_mmr)
+    c0, c1 = cfg.get("clamp", [0.0, 21.99])
+    skill = min(c1, max(c0, rng.uniform(lo, hi)))
+    bt = int(skill)
+    pool = [a for a in arch["archetypes"] if a["tier"] == TIERS[bt]]
+    a = rng.choice(pool)
+    mmr = local_mmr + rng.randint(-SPREAD, SPREAD)
+    p = {"archetype": a["id"], "archetype_name": a["name"], "tier": a["tier"], "mmr": mmr, "tuning": a["tuning"]}
+    info = {"player_tier": TIERS[t], "player_division": d, "bot_range": [round(lo, 4), round(hi, 4)],
+            "sampled_bot_skill": round(skill, 4), "bot_tier": TIERS[bt]}
+    return p, info
+
+def roll_match(playlist, local_mmr, archetypes, arenas, names, rng, ladder=None, bot_range=None, start_mmr=None):
+    """bot_range: config/bot_range_1v1.json, start_mmr: config/mmr_thresholds.json 1v1 start_mmr (both needed for the
+    division-aware 1v1 shift; without them, or with enabled=false, 1v1 rolls the nearest archetypes by MMR as before)."""
     if playlist not in (10, 11): raise ValueError("playlist must be 10 (1v1) or 11 (2v2)")
     key = "mmr_1v1" if playlist == 10 else "mmr_2v2"
     n_opp, n_mate = (1, 0) if playlist == 10 else (2, 1)
@@ -48,8 +89,13 @@ def roll_match(playlist, local_mmr, archetypes, arenas, names, rng, ladder=None)
     # below the SSL+ zone the non-SSL+ ladder steps (Fury, 'SSL near the SSL+ threshold') roll like archetypes
     pool = {"archetypes": list(archetypes["archetypes"]) + [s for s in steps if not s["ssl_plus"]]}
     taken, picks = [], []
+    ladder_floor = min((s["mmr_1v1"] for s in steps), default=float("inf"))   # 1382 (Fury): ladder zone runs unchanged
+    shift = (playlist == 10 and bot_range and bot_range.get("enabled") and start_mmr and local_mmr < ladder_floor)
+    shift_info = None
     for _ in range(n_opp + n_mate):
-        if in_plus and len(taken) < len(plus):
+        if shift:
+            p, shift_info = _pick_shifted(archetypes, bot_range, start_mmr, local_mmr, rng)
+        elif in_plus and len(taken) < len(plus):
             p = _pick_ssl_plus(plus, key, local_mmr, taken)
         else:
             p = _pick(pool, key, local_mmr, rng, exclude=taken)
@@ -63,7 +109,7 @@ def roll_match(playlist, local_mmr, archetypes, arenas, names, rng, ladder=None)
     arena = rng.choice(arenas["arenas"])
     return {"playlist": playlist, "mode": "1v1" if playlist == 10 else "2v2", "local_mmr": local_mmr,
             "map_upk": arena["id"], "map_name": arena["name"], "opponents": picks[:n_opp], "teammates": picks[n_opp:],
-            "created": time.time(), "calibrated": False}
+            "created": time.time(), "calibrated": False, "bot_range_1v1": shift_info}
 
 def render_toml(m, bot_toml=META_BOT_TOML):
     L = ['[rlbot]', 'launcher = "NoLaunch"', 'auto_start_agents = true', 'wait_for_agents = true', '',
@@ -92,12 +138,14 @@ def main(argv):
     playlist = int(argv[1]); mmr = int(argv[2]) if len(argv) > 2 else DEFAULT_MMR[playlist]
     ld = lambda f: json.loads((ROOT / "config" / f).read_text(encoding="utf-8"))
     m = roll_match(playlist, mmr, ld("archetypes.json"), ld("arenas.json"), ld("player_names.json"), random.Random(),
-                   ladder=ld("ssl_plus_ladder.json"))
+                   ladder=ld("ssl_plus_ladder.json"), bot_range=ld("bot_range_1v1.json"),
+                   start_mmr=ld("mmr_thresholds.json")["playlists"]["1v1"]["start_mmr"])
     (ROOT / "runtime").mkdir(exist_ok=True)
     (ROOT / "runtime" / "current_match.json").write_text(json.dumps(m, indent=2), encoding="utf-8")
     (ROOT / "runtime" / "current_match.toml").write_text(render_toml(m), encoding="utf-8", newline="\n")
     write_summary(m, ROOT / "runtime" / "match_summary.txt")
-    print(json.dumps({"mode": m["mode"], "map": m["map_name"], "opponents": [(p["name"], p["tier"], p["mmr"]) for p in m["opponents"]]}))
+    print(json.dumps({"mode": m["mode"], "map": m["map_name"], "opponents": [(p["name"], p["tier"], p["mmr"]) for p in m["opponents"]],
+                      "bot_range_1v1": m["bot_range_1v1"]}))
 
 if __name__ == "__main__":
     main(sys.argv)

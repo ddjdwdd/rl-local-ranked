@@ -1,0 +1,21 @@
+{
+  "_doc": "Division-aware 1v1 bot rank range (Gemini spec on the user's behalf, 2026-12-08). Only picks WHICH archetype (bot strength) plays a 1v1 below the SSL+ ladder (config/ssl_plus_ladder.json, 1382+ in 1v1 runs unchanged). Skill index s: int(s) = tier (0=B1 ... 21=SSL), fraction = position inside the tier (.00 low, .50 mid, .75 high). The player's tier and division come from config/mmr_thresholds.json 1v1 start_mmr the same way the plugin's lr::PlainRank does (4 equal divisions per tier, SSL = Div I). Window = span_start + frac * (span_end - span_start) for (lo_frac, hi_frac) of the player's division; bot_skill = uniform(lo, hi) clamped to [0, 21.99]; the archetype is rolled from tier int(bot_skill). The opponent's numeric MMR stays centered on the player's own MMR (+-opponent spread), so MMR payouts are unchanged. 2v2 is never shifted. archetype_bots.json already holds the P3+ Kilobyte -1 calibration: no second shift here.",
+  "enabled": true,
+  "spans": {
+    "B1": [0.00, 0.99], "B2": [1.00, 1.99], "B3": [2.00, 2.99],
+    "S1": [3.00, 3.99], "S2": [4.00, 4.99], "S3": [5.00, 5.99],
+    "G1": [6.00, 6.99], "G2": [7.00, 7.99],
+    "G3": [8.50, 9.75],
+    "P1": [9.75, 11.75], "P2": [11.75, 13.75], "P3": [13.75, 15.75],
+    "D1": [15.75, 16.75], "D2": [16.75, 17.75], "D3": [17.75, 18.75],
+    "C1": [18.75, 19.75], "C2": [19.75, 20.75], "C3": [20.75, 21.75],
+    "GC1": [21.00, 21.99], "GC2": [21.00, 21.99], "GC3": [21.00, 21.99], "SSL": [21.00, 21.99]
+  },
+  "division_windows": {
+    "1": [0.00, 0.75],
+    "2": [0.28, 0.85],
+    "3": [0.55, 0.93],
+    "4": [0.80, 1.00]
+  },
+  "clamp": [0.0, 21.99]
+}

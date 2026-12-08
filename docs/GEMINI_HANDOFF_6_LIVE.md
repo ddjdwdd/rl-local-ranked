@@ -76,3 +76,11 @@ The bot sends the existing `ff_vote` command. The plugin forfeits a team with no
 
 ## Waiting for the user
 Not started: the division-aware 1v1 percentile shift and the release reset.
+
+## Division-aware 1v1 bot range (2026-12-08)
+- Config: `config/bot_range_1v1.json` (`enabled: true`). It holds the 22 tier spans, the Div 1-4 windows (0-0.75, 0.28-0.85, 0.55-0.93, 0.80-1.00) and the clamp [0, 21.99]. `config/mmr_thresholds.json`, `config/ssl_plus_ladder.json` and 2v2 are unchanged.
+- `meta_agent/roll_match.py`: the player's tier and division use the same rule as the plugin's `lr::PlainRank` (4 equal divisions; SSL counts as Div I). Below 1382 in 1v1 it samples `bot_skill` in the division window and rolls an archetype of tier `int(bot_skill)`. The opponent's MMR stays at the player's MMR +-25, so MMR payouts do not change. From 1382 the old logic runs (Fury zone, then the SSL+ ladder).
+- Logged in `runtime/current_match.json` under `bot_range_1v1`: player_tier, player_division, bot_range, sampled_bot_skill, bot_tier.
+- Side effect: Fury no longer rolls in 1v1 below 1382 (before, it could from 1342). The spec says GC1 to SSL rolls A47 to A50.
+- The user's 1v1 is 738 (P2 Div IV), so the next 1v1 gets D2 bots (window 13.35-13.75).
+- Tests: `meta_agent/tests/test_bot_range_1v1.py`. pytest 203 passed. Not yet played live.

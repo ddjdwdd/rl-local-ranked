@@ -150,3 +150,7 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
 - CLI: %LOCALAPPDATA%\Claude-Data\*\claude-code\<ver>\*\claude.exe (2.1.335 verified), auto-detected.
 - BLOCKER: CLI not signed in (extension loaded 2026-12-08).
 - VERIFIED 2026-12-08 on real Gemini: editor, send, stop and reply selectors. VERIFIED: image attach + RL screenshot round trip. UNVERIFIED: real SendInput into Rocket League (never sent); a signed-in `claude -p` round trip.
+
+## 2026-12-08 Phase 6 progress (Gemini-directed)
+- config/archetype_bots.json = measured mapping (docs/ARCHETYPE_BOT_PROPOSAL.md). 2v2 eligibility UNVERIFIED live.
+- Placement K multiplier 2.1 (config math.placement_k_multiplier): 10-0 from 600 -> 1000-1075. Built, NOT deployed (deploy needs RL closed or the plugin unloaded).

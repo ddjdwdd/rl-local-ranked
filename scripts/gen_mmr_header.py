@@ -13,6 +13,7 @@ out.append("static const double kStart2v2[22] = {" + ",".join(str(t2[n]) for n i
 out.append(f"static const double kSettledEqualDelta = {m['settled_equal_match_delta']};")
 out.append(f"static const int kPlacementMatches = {m['placement_matches']};")
 out.append(f"static const double kSigmaStart = {m['sigma_start']}, kSigmaSettled = {m['sigma_settled']};")
+out.append(f"static const double kPlacementKMultiplier = {m.get('placement_k_multiplier', 1.0)};")
 out.append(f"static const double kDemotionBufferMin = {m['demotion_hysteresis_mmr'][0]}, kDemotionBufferMax = {m['demotion_hysteresis_mmr'][1]};")
 out.append("}}")
 (root / "plugin/MmrTables.h").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")

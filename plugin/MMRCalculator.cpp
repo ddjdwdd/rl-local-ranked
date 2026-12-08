@@ -38,6 +38,7 @@ static Rank Hysteresis(int playlist, double mmr, int curTier, int curDiv) {
 Update ApplyResult(ModeProfile& p, int playlist, bool win, double myTeamAvg, double oppTeamAvg) {
     Update u; u.prev = p.mmr; u.prevRank.tier = p.tier; u.prevRank.division = p.division;
     double K = KFactor(p.sigma);
+    if (p.placement < tables::kPlacementMatches) K *= tables::kPlacementKMultiplier;   // placements move faster; settled +-9 unchanged
     double S = win ? 1.0 : 0.0;
     u.delta = K * (S - Expected(myTeamAvg, oppTeamAvg));
     p.mmr += u.delta; if (p.mmr < 0) p.mmr = 0;

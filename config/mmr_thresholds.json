@@ -68,6 +68,8 @@
       15
     ],
     "opponent_spread_mmr": 25,
-    "opponent_spread_mmr_gc2_plus": 45
+    "opponent_spread_mmr_gc2_plus": 45,
+    "placement_k_multiplier": 2.1,
+    "placement_k_multiplier_note": "Placement matches only: K is multiplied by this. Chosen (Gemini, on the user's behalf, 2026-12-08) so 10-0 from 600 vs equal opponents lands ~1000-1075 (was ~805 at 1.0). Settled +-9 and the demotion buffer are unaffected."
   }
 }

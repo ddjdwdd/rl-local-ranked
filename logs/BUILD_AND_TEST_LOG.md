@@ -194,3 +194,8 @@ anked modeotpack	orch-archive`.
 - Live: /health 200; /start -> "Not logged in" + screenshot; /rl_input wait-only returned a game screenshot; refused when focus was lost. No key or click sent.
 - content.js on a mock page (built-in browser): history ignored, RL_INPUT, TO_CLAUDE, DONE all behaved.
 - C: use: only the existing desktop-bundled CLI and session scratch files.
+
+## 2026-12-08 mapping + placement curve
+- pytest 124 passed after applying config/archetype_bots.json.
+- build_plugin.ps1 -NoDeploy: OK (LocalRankedPlugin.dll 529408 bytes, not deployed). mmr_test all passed; bridge_test ok.
+- mmr_sim (seed 20261207, 2000 runs): true 1000 -> avg 865.3 (D1 Div IV), max 1044.0; true 1200 -> avg 953.1, max 1049.5; settled |delta| 9.00; demotion 13.0 below D1 start (both playlists).

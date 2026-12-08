@@ -188,3 +188,9 @@ User pasted the Gemini Phase 5 prompt (5A archetype wiring/auto-load/launcher, 5
 - Bridge extension loaded (pill "Bridge: Idle"). Gemini RL_INPUT (wait only, no key/click) -> bridge ok -> game screenshot attached in Gemini -> Gemini described the main menu correctly.
 - Bug: Gemini renders <<<DONE>>> outside code blocks as <<>>; content.js now accepts both (extension reload needed).
 - Claude leg still blocked: CLI loggedIn=false.
+
+## 2026-12-08 ~01:10-01:30 — Gemini as decider
+- User: rely on the Gemini chat for commands; "ask the ai"; "and i mean always"; "unless i am talking in ur chatbox". Claude asked the user's age after a chat line about under-18 bans; user: 18 or older.
+- Gemini task 1: archetype->bot mapping. Gemini decided: keep the D1..GC3 offset, keep Galactus/Chronos excluded, approved as-is. Applied to config/archetype_bots.json (scripts/propose_archetype_bots.py now writes it). pytest 124 passed.
+- Gemini task 2: placement curve. Added config math.placement_k_multiplier = 2.1 (placements only) -> 10-0 from 600 lands 1000-1075 (was ~805). mmr_test, bridge_test pass; mmr_sim: settled +-9, demotion 13 below tier start. Built with -NoDeploy (RL running with the plugin loaded); DLL NOT deployed.
+- Finding for Gemini: a true C1 still lands ~D1 Div IV on average; a true GC1 never lands correctly (opponents are rolled near the player's current MMR).

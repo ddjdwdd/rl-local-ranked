@@ -7,5 +7,6 @@ static const double kStart2v2[22] = {100,175,235,295,355,415,475,535,595,655,715
 static const double kSettledEqualDelta = 9;
 static const int kPlacementMatches = 10;
 static const double kSigmaStart = 8.333, kSigmaSettled = 2.5;
+static const double kPlacementKMultiplier = 2.1;
 static const double kDemotionBufferMin = 10, kDemotionBufferMax = 15;
 }}

@@ -15,10 +15,17 @@ int main() {
     ModeProfile s; s.mmr = 1000; s.sigma = 2.5; s.placement = 10; s.tier = PlainRank(10, 1000).tier; s.division = PlainRank(10, 1000).division;
     Update w = ApplyResult(s, 10, true, 1000, 1000); CHECK(near(w.delta, 9.0)); CHECK(near(s.mmr, 1009.0));
     ModeProfile l = s; l.mmr = 1000; Update lo = ApplyResult(l, 10, false, 1000, 1000); CHECK(near(lo.delta, -9.0));
-    // placement: first equal match = K(60)*0.5 = 30, sigma decays to 2.5 after 10
-    ModeProfile p; p.mmr = 600; p.tier = PlainRank(10, 600).tier; Update f = ApplyResult(p, 10, true, 600, 600); CHECK(near(f.delta, 30.0, 0.01)); CHECK(p.placement == 1);
+    // placement: first equal match = K(60)*2.1*0.5 = 63, sigma decays to 2.5 after 10
+    ModeProfile p; p.mmr = 600; p.tier = PlainRank(10, 600).tier; Update f = ApplyResult(p, 10, true, 600, 600); CHECK(near(f.delta, 62.998, 0.01)); CHECK(p.placement == 1);
     for (int i = 0; i < 9; ++i) ApplyResult(p, 10, i % 2 == 0, p.mmr, p.mmr);
     CHECK(p.placement == 10 && near(p.sigma, 2.5));
+    // placement ceiling: 10-0 from 600 vs equal opponents lands in C1..C2 (1000..1075), both playlists
+    for (int pl : {10, 11}) {
+        ModeProfile z; z.mmr = 600; z.tier = PlainRank(pl, 600).tier;
+        for (int i = 0; i < 10; ++i) ApplyResult(z, pl, true, z.mmr, z.mmr);
+        CHECK(z.mmr >= 1000 && z.mmr <= 1075);
+        ModeProfile s2 = z; Update after = ApplyResult(s2, pl, true, s2.mmr, s2.mmr); CHECK(near(after.delta, 9.0));   // first settled match: +9
+    }
     // upset pays more than expected result
     ModeProfile a = s, b = s; a.mmr = b.mmr = 1000; CHECK(ApplyResult(a, 10, true, 1000, 1100).delta > ApplyResult(b, 10, true, 1000, 900).delta);
     // promotion at a threshold

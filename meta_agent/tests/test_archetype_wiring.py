@@ -23,10 +23,10 @@ def test_every_archetype_mapped_with_1_to_3_existing_children():
 
 
 def test_base_kilobyte_skill_equals_tier_index():
-    # Kilobyte plays one sub-rank above its label (user, 2026-12-08): shift only at P3+ (tier T -> --skill T-1), none below
-    assert MAPPING["archetypes"]["A01"]["children"][0]["args"] == ["--skill", "1", "--no-ui"]
-    assert MAPPING["archetypes"]["A16"]["children"][0]["args"] == ["--skill", "10", "--no-ui"]
-    assert MAPPING["archetypes"]["A50"]["children"][0]["args"] == ["--skill", "21", "--no-ui"]
+    # user 2026-12-12: +1 skill everywhere (HARDER). Kilobyte plays one sub-rank above its label (user, 2026-12-08): shift only at P3+ (tier T -> --skill T-1), none below
+    assert MAPPING["archetypes"]["A01"]["children"][0]["args"] == ["--skill", "2", "--no-ui"]
+    assert MAPPING["archetypes"]["A16"]["children"][0]["args"] == ["--skill", "11", "--no-ui"]
+    assert MAPPING["archetypes"]["A50"]["children"][0]["args"] == ["--skill", "22", "--no-ui"]
 
 
 def test_pick_for_bot_by_name_else_first_opponent():

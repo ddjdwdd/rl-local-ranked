@@ -40,6 +40,7 @@ REPLACE = {"v4_Kamael": "v5_Element"}
 # user 2026-12-12 "bots too easy" + "they randomly pause": Kilobyte Reduced weakens itself by deciding only every 18-23 ticks
 # and taking a non-best action 55-70% of the time at skill 13-17 (src/SkillSettings.cpp, SubparN0va/ByteBotpack) - a held
 # random action reads as a pause. Now --skill T+1 (was T-1): faster decisions, fewer random actions, harder.
+HARDER = 1   # user 2026-12-12 "make the bots harder by one sub rank": Kilobyte skill +1 and other children picked one tier up
 KB_SHIFT = 1   # user 2026-12-12: T+3 was too hard ("losing by mercy") -> reverted to original T-1 from P3
 LADDER_IDS = {s["bot_id"] for s in json.loads((ROOT / "config" / "ssl_plus_ladder.json").read_text(encoding="utf-8"))["steps"]}
 BOT_SHIFT = 1   # same shift for every other bot's ladder rank (user 2026-12-08: "bots that beat GC3 ... are SSL now")
@@ -102,6 +103,7 @@ def children(a, bots, mode, rot):
     # ramp so P2 -> P3 is no cliff: P1 +1, P2 +2, P3 and up -KB_SHIFT (+3); below P1 unchanged
     k = min(22, max(1, t + min(-KB_SHIFT, max(0, t - (SHIFT_FROM - 3))) if KB_SHIFT < 0 else
                     t - (KB_SHIFT if t >= SHIFT_FROM else 0)))   # no shift below P3; skill 0 exists (README) but its strength is unlabelled/UNVERIFIED -> B1 stays skill 1
+    k = min(22, k + HARDER)
     kids = [{"role": "BASE", "bot": f"Kilobyte {b.TIERS[k - 1]}", "bot_toml": KB, "args": ["--skill", str(k), "--no-ui"], "level": t}]
     roles = {}
     for slot, w in a["slot_weights"].items():
@@ -127,7 +129,7 @@ def children(a, bots, mode, rot):
             break
         cands = [c for c in bots if c["id"] not in used and (mode == "1v1" or c["two"])
                  and not (c["id"] in SCRIPTED and t > SCRIPTED_MAX_TIER)]
-        c = pick(cands, t, rot)
+        c = pick(cands, min(len(b.TIERS), t + HARDER), rot)
         if not c and a["tier"] in FORCE_TIER:          # user: P3 differs from P2 by using Element (D2 after the shift)
             c = next((x for x in cands if x["id"] == FORCE_TIER[a["tier"]]), None)
         forced = CHILD_OVERRIDE.get((a["id"], mode, r))

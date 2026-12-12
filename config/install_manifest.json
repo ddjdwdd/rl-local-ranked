@@ -52,8 +52,8 @@
     "Beast from the East"
    ],
    "used_by": [
-    "A02",
-    "A03"
+    "A01",
+    "A02"
    ]
   },
   {
@@ -104,8 +104,9 @@
     "Ducky"
    ],
    "used_by": [
+    "A37",
     "A40",
-    "A43"
+    "A42"
    ]
   },
   {
@@ -129,10 +130,7 @@
     "A24",
     "A25",
     "A26",
-    "A27",
-    "A28",
-    "A29",
-    "A30"
+    "A27"
    ]
   },
   {
@@ -183,12 +181,12 @@
     "Justin The Ball Destroyer GCO"
    ],
    "used_by": [
+    "A34",
+    "A35",
+    "A36",
     "A37",
     "A38",
-    "A39",
-    "A40",
-    "A41",
-    "A42"
+    "A39"
    ]
   },
   {
@@ -202,7 +200,6 @@
     "botpack/KilobyteReduced/x86_64-pc-windows-msvc/GGLBot.exe"
    ],
    "names": [
-    "Kilobyte B1",
     "Kilobyte B2",
     "Kilobyte B3",
     "Kilobyte C1",
@@ -310,6 +307,8 @@
     "LeBot+"
    ],
    "used_by": [
+    "A43",
+    "A44",
     "A45",
     "A46",
     "A47",
@@ -348,15 +347,15 @@
     "Necto"
    ],
    "used_by": [
+    "A28",
+    "A29",
+    "A30",
     "A31",
     "A32",
     "A33",
     "A34",
     "A35",
-    "A36",
-    "A37",
-    "A38",
-    "A39"
+    "A36"
    ]
   },
   {
@@ -373,9 +372,9 @@
     "Nexto"
    ],
    "used_by": [
-    "A41",
-    "A43",
-    "A44"
+    "A38",
+    "A40",
+    "A41"
    ]
   },
   {
@@ -392,6 +391,7 @@
     "PARTY CANNON V@"
    ],
    "used_by": [
+    "A03",
     "A05",
     "A06",
     "A07"
@@ -411,6 +411,7 @@
     "?"
    ],
    "used_by": [
+    "A43",
     "A45",
     "A47",
     "A50"
@@ -438,15 +439,20 @@
    "source": "botpack",
    "folder": "botpack/Ripple",
    "tomls": [
+    "botpack/Ripple/ripple-v1.0.bot.toml",
     "botpack/Ripple/ripple-v1.1.bot.toml"
    ],
    "exes": [
     "botpack/Ripple/x86_64-pc-windows-msvc/bot.exe"
    ],
    "names": [
+    "Ripple v1.0",
     "Ripple v1.1"
    ],
    "used_by": [
+    "A42",
+    "A43",
+    "A44",
     "A45",
     "A46",
     "A47",
@@ -467,28 +473,11 @@
     "SeerV6 32400"
    ],
    "used_by": [
+    "A44",
     "A46",
     "A48",
     "A49",
     "A50"
-   ]
-  },
-  {
-   "id": "TensorBot",
-   "source": "botpack",
-   "folder": "botpack/TensorBot",
-   "tomls": [
-    "botpack/TensorBot/bot.toml"
-   ],
-   "exes": [
-    "botpack/TensorBot/x86_64-pc-windows-msvc/bot.exe"
-   ],
-   "names": [
-    "TensorBot"
-   ],
-   "used_by": [
-    "A01",
-    "A02"
    ]
   },
   {
@@ -505,8 +494,9 @@
     "Wisp v2-75B"
    ],
    "used_by": [
-    "A42",
-    "A44"
+    "A39",
+    "A41",
+    "A42"
    ]
   }
  ],

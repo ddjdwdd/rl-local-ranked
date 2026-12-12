@@ -37,7 +37,10 @@ TWO_V_TWO_DOCUMENTED = {"v5_Necto", "v5_Nexto", "v5_PartyCannonV2"}
 REPLACE = {"v4_Kamael": "v5_Element"}
 # user 2026-12-08: Kilobyte plays one sub-rank above its label vs humans (Kilobyte C3 feels GC1, P2 is really P3 ... GC3 is
 # really SSL, Kilobyte SSL is SSL+) -> an archetype of tier T uses Kilobyte --skill T-1 (SSL archetype = Kilobyte GC3)
-KB_SHIFT = 1
+# user 2026-12-12 "bots too easy" + "they randomly pause": Kilobyte Reduced weakens itself by deciding only every 18-23 ticks
+# and taking a non-best action 55-70% of the time at skill 13-17 (src/SkillSettings.cpp, SubparN0va/ByteBotpack) - a held
+# random action reads as a pause. Now --skill T+1 (was T-1): faster decisions, fewer random actions, harder.
+KB_SHIFT = -3   # user 2026-12-12: won 7-1 by mercy rule vs a bot one sub-rank above -> T+3 (was T+1 for minutes, T-1 before)
 LADDER_IDS = {s["bot_id"] for s in json.loads((ROOT / "config" / "ssl_plus_ladder.json").read_text(encoding="utf-8"))["steps"]}
 BOT_SHIFT = 1   # same shift for every other bot's ladder rank (user 2026-12-08: "bots that beat GC3 ... are SSL now")
 LEVEL_ADJUST = {"v5_PartyCannonV2": -3}   # user 2026-12-08: Party Cannon one full rank lower (ladder G2 -> S2)
@@ -96,7 +99,9 @@ def pick(cands, t, rot):
 
 def children(a, bots, mode, rot):
     t = b.TIERS.index(a["tier"]) + 1
-    k = max(1, t - (KB_SHIFT if t >= SHIFT_FROM else 0))   # no shift below P3; skill 0 exists (README) but its strength is unlabelled/UNVERIFIED -> B1 stays skill 1
+    # ramp so P2 -> P3 is no cliff: P1 +1, P2 +2, P3 and up -KB_SHIFT (+3); below P1 unchanged
+    k = min(22, max(1, t + min(-KB_SHIFT, max(0, t - (SHIFT_FROM - 3))) if KB_SHIFT < 0 else
+                    t - (KB_SHIFT if t >= SHIFT_FROM else 0)))   # no shift below P3; skill 0 exists (README) but its strength is unlabelled/UNVERIFIED -> B1 stays skill 1
     kids = [{"role": "BASE", "bot": f"Kilobyte {b.TIERS[k - 1]}", "bot_toml": KB, "args": ["--skill", str(k), "--no-ui"], "level": t}]
     roles = {}
     for slot, w in a["slot_weights"].items():

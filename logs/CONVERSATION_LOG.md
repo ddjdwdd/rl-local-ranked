@@ -369,3 +369,10 @@ Audit before public push: commit emails = GitHub noreply only; no tokens/passwor
 Hot reload: RL not running -> skipped; plugin source unchanged, DLL = build hash.
 Pause: live stats show nothing abnormal -> asked user when it happens.
 User: pauses happen 'in general'. Added MetaBot._idle_watch: records stand-still stretches >= 0.75 s in Active play (ground, < 150 uu/s, not demolished): drivers, zero-control ticks, throttle avg, ball distance, child replies -> runtime/meta_stats_<name>.json 'idle_events'. pytest 380 passed. Next: read idle_events after the user's next match.
+User 2026-12-12: "fix it and make the bots harder"; "won BY MERCY RULE (7-1, 2:55 left) on a rank one sub-rank higher, in ones" (screenshot).
+Pause cause (from source SubparN0va/ByteBotpack src/SkillSettings.cpp): Kilobyte Reduced weakens itself by deciding only every
+18-26 ticks (skill 10-17; SSL 8) and taking a non-best action ~55-80% of the time (bestShare 0.16-0.44) -> a random action held
+~0.2 s looks like a pause. Live idle detector: 0 stand-stills >= 0.75 s in the A39 match (pauses are short hesitations).
+Fix + harder: Kilobyte --skill = tier below P1, P1 +1, P2 +2, P3+ +3 (max 22) (was T-1 from P3). Now P1 11, P2 13, P3 15, D1 16,
+D2 17, D3 18, C1 19, C2 20, C3 21, GC1-SSL 22 (GC+ share full Kilobyte BASE; they differ by other children). No sims (user asked).
+install_manifest regenerated, test updated. pytest 380 passed.

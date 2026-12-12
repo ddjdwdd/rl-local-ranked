@@ -547,11 +547,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P1",
+     "bot": "Kilobyte P2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "10",
+      "11",
       "--no-ui"
      ],
      "level": 10
@@ -560,11 +560,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P1",
+     "bot": "Kilobyte P2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "10",
+      "11",
       "--no-ui"
      ],
      "level": 10
@@ -577,11 +577,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P1",
+     "bot": "Kilobyte P2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "10",
+      "11",
       "--no-ui"
      ],
      "level": 10
@@ -590,11 +590,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P1",
+     "bot": "Kilobyte P2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "10",
+      "11",
       "--no-ui"
      ],
      "level": 10
@@ -607,11 +607,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P2",
+     "bot": "Kilobyte D1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "11",
+      "13",
       "--no-ui"
      ],
      "level": 11
@@ -620,11 +620,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P2",
+     "bot": "Kilobyte D1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "11",
+      "13",
       "--no-ui"
      ],
      "level": 11
@@ -637,11 +637,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P2",
+     "bot": "Kilobyte D1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "11",
+      "13",
       "--no-ui"
      ],
      "level": 11
@@ -650,11 +650,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P2",
+     "bot": "Kilobyte D1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "11",
+      "13",
       "--no-ui"
      ],
      "level": 11
@@ -667,11 +667,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P2",
+     "bot": "Kilobyte D3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "11",
+      "15",
       "--no-ui"
      ],
      "level": 12
@@ -689,11 +689,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P2",
+     "bot": "Kilobyte D3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "11",
+      "15",
       "--no-ui"
      ],
      "level": 12
@@ -706,11 +706,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P2",
+     "bot": "Kilobyte D3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "11",
+      "15",
       "--no-ui"
      ],
      "level": 12
@@ -728,11 +728,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P2",
+     "bot": "Kilobyte D3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "11",
+      "15",
       "--no-ui"
      ],
      "level": 12
@@ -745,11 +745,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P2",
+     "bot": "Kilobyte D3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "11",
+      "15",
       "--no-ui"
      ],
      "level": 12
@@ -767,11 +767,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P2",
+     "bot": "Kilobyte D3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "11",
+      "15",
       "--no-ui"
      ],
      "level": 12
@@ -784,11 +784,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P3",
+     "bot": "Kilobyte C1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "12",
+      "16",
       "--no-ui"
      ],
      "level": 13
@@ -806,11 +806,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P3",
+     "bot": "Kilobyte C1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "12",
+      "16",
       "--no-ui"
      ],
      "level": 13
@@ -823,11 +823,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P3",
+     "bot": "Kilobyte C1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "12",
+      "16",
       "--no-ui"
      ],
      "level": 13
@@ -845,11 +845,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P3",
+     "bot": "Kilobyte C1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "12",
+      "16",
       "--no-ui"
      ],
      "level": 13
@@ -862,11 +862,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P3",
+     "bot": "Kilobyte C1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "12",
+      "16",
       "--no-ui"
      ],
      "level": 13
@@ -884,11 +884,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte P3",
+     "bot": "Kilobyte C1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "12",
+      "16",
       "--no-ui"
      ],
      "level": 13
@@ -901,11 +901,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D1",
+     "bot": "Kilobyte C2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "13",
+      "17",
       "--no-ui"
      ],
      "level": 14
@@ -923,11 +923,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D1",
+     "bot": "Kilobyte C2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "13",
+      "17",
       "--no-ui"
      ],
      "level": 14
@@ -940,11 +940,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D1",
+     "bot": "Kilobyte C2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "13",
+      "17",
       "--no-ui"
      ],
      "level": 14
@@ -962,11 +962,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D1",
+     "bot": "Kilobyte C2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "13",
+      "17",
       "--no-ui"
      ],
      "level": 14
@@ -979,11 +979,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D2",
+     "bot": "Kilobyte C3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "14",
+      "18",
       "--no-ui"
      ],
      "level": 15
@@ -1001,11 +1001,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D2",
+     "bot": "Kilobyte C3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "14",
+      "18",
       "--no-ui"
      ],
      "level": 15
@@ -1018,11 +1018,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D2",
+     "bot": "Kilobyte C3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "14",
+      "18",
       "--no-ui"
      ],
      "level": 15
@@ -1040,11 +1040,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D2",
+     "bot": "Kilobyte C3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "14",
+      "18",
       "--no-ui"
      ],
      "level": 15
@@ -1057,11 +1057,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D2",
+     "bot": "Kilobyte C3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "14",
+      "18",
       "--no-ui"
      ],
      "level": 15
@@ -1079,11 +1079,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D2",
+     "bot": "Kilobyte C3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "14",
+      "18",
       "--no-ui"
      ],
      "level": 15
@@ -1096,11 +1096,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D3",
+     "bot": "Kilobyte GC1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "15",
+      "19",
       "--no-ui"
      ],
      "level": 16
@@ -1118,11 +1118,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D3",
+     "bot": "Kilobyte GC1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "15",
+      "19",
       "--no-ui"
      ],
      "level": 16
@@ -1144,11 +1144,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D3",
+     "bot": "Kilobyte GC1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "15",
+      "19",
       "--no-ui"
      ],
      "level": 16
@@ -1166,11 +1166,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D3",
+     "bot": "Kilobyte GC1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "15",
+      "19",
       "--no-ui"
      ],
      "level": 16
@@ -1192,11 +1192,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D3",
+     "bot": "Kilobyte GC1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "15",
+      "19",
       "--no-ui"
      ],
      "level": 16
@@ -1214,11 +1214,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte D3",
+     "bot": "Kilobyte GC1",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "15",
+      "19",
       "--no-ui"
      ],
      "level": 16
@@ -1240,11 +1240,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C1",
+     "bot": "Kilobyte GC2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "16",
+      "20",
       "--no-ui"
      ],
      "level": 17
@@ -1262,11 +1262,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C1",
+     "bot": "Kilobyte GC2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "16",
+      "20",
       "--no-ui"
      ],
      "level": 17
@@ -1288,11 +1288,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C1",
+     "bot": "Kilobyte GC2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "16",
+      "20",
       "--no-ui"
      ],
      "level": 17
@@ -1310,11 +1310,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C1",
+     "bot": "Kilobyte GC2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "16",
+      "20",
       "--no-ui"
      ],
      "level": 17
@@ -1336,11 +1336,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C1",
+     "bot": "Kilobyte GC2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "16",
+      "20",
       "--no-ui"
      ],
      "level": 17
@@ -1358,11 +1358,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C1",
+     "bot": "Kilobyte GC2",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "16",
+      "20",
       "--no-ui"
      ],
      "level": 17
@@ -1384,11 +1384,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C2",
+     "bot": "Kilobyte GC3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "17",
+      "21",
       "--no-ui"
      ],
      "level": 18
@@ -1415,11 +1415,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C2",
+     "bot": "Kilobyte GC3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "17",
+      "21",
       "--no-ui"
      ],
      "level": 18
@@ -1441,11 +1441,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C2",
+     "bot": "Kilobyte GC3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "17",
+      "21",
       "--no-ui"
      ],
      "level": 18
@@ -1472,11 +1472,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C2",
+     "bot": "Kilobyte GC3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "17",
+      "21",
       "--no-ui"
      ],
      "level": 18
@@ -1498,11 +1498,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C2",
+     "bot": "Kilobyte GC3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "17",
+      "21",
       "--no-ui"
      ],
      "level": 18
@@ -1529,11 +1529,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C2",
+     "bot": "Kilobyte GC3",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "17",
+      "21",
       "--no-ui"
      ],
      "level": 18
@@ -1555,11 +1555,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "18",
+      "22",
       "--no-ui"
      ],
      "level": 19
@@ -1586,11 +1586,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "18",
+      "22",
       "--no-ui"
      ],
      "level": 19
@@ -1612,11 +1612,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "18",
+      "22",
       "--no-ui"
      ],
      "level": 19
@@ -1643,11 +1643,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "18",
+      "22",
       "--no-ui"
      ],
      "level": 19
@@ -1669,11 +1669,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "18",
+      "22",
       "--no-ui"
      ],
      "level": 19
@@ -1700,11 +1700,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte C3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "18",
+      "22",
       "--no-ui"
      ],
      "level": 19
@@ -1726,11 +1726,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC1",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "19",
+      "22",
       "--no-ui"
      ],
      "level": 20
@@ -1757,11 +1757,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC1",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "19",
+      "22",
       "--no-ui"
      ],
      "level": 20
@@ -1783,11 +1783,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC1",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "19",
+      "22",
       "--no-ui"
      ],
      "level": 20
@@ -1814,11 +1814,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC1",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "19",
+      "22",
       "--no-ui"
      ],
      "level": 20
@@ -1840,11 +1840,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC2",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "20",
+      "22",
       "--no-ui"
      ],
      "level": 21
@@ -1871,11 +1871,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC2",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "20",
+      "22",
       "--no-ui"
      ],
      "level": 21
@@ -1897,11 +1897,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC2",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "20",
+      "22",
       "--no-ui"
      ],
      "level": 21
@@ -1928,11 +1928,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC2",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "20",
+      "22",
       "--no-ui"
      ],
      "level": 21
@@ -1954,11 +1954,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "21",
+      "22",
       "--no-ui"
      ],
      "level": 22
@@ -1985,11 +1985,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "21",
+      "22",
       "--no-ui"
      ],
      "level": 22
@@ -2011,11 +2011,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "21",
+      "22",
       "--no-ui"
      ],
      "level": 22
@@ -2042,11 +2042,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "21",
+      "22",
       "--no-ui"
      ],
      "level": 22
@@ -2068,11 +2068,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "21",
+      "22",
       "--no-ui"
      ],
      "level": 22
@@ -2099,11 +2099,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "21",
+      "22",
       "--no-ui"
      ],
      "level": 22
@@ -2125,11 +2125,11 @@
    "children": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "21",
+      "22",
       "--no-ui"
      ],
      "level": 22
@@ -2156,11 +2156,11 @@
    "children_2v2": [
     {
      "role": "BASE",
-     "bot": "Kilobyte GC3",
+     "bot": "Kilobyte SSL",
      "bot_toml": "D:/ranked mode/botpack/KilobyteReduced/bot.toml",
      "args": [
       "--skill",
-      "21",
+      "22",
       "--no-ui"
      ],
      "level": 22

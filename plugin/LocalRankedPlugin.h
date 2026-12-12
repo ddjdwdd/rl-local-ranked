@@ -54,6 +54,8 @@ private:
     void CacheLocalSkill();
     void HookMatchEnd();
     void OnMatchEnd(uintptr_t gameEvent, const char* via);
+    void AbandonLoss(const char* where);
+    bool ranked_loaded_ = false;
     void RankSync();
     void MmrProbe();
     void HookRankedInit();

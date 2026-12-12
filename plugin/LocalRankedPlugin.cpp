@@ -314,7 +314,7 @@ void LocalRankedPlugin::AutoReady() {
             if (auto_tries_ == 60 && !auto_done_) Log("AUTO-READY: gave up after 60 tries; run lr_ue_init / lr_unlock / lr_rank_sync manually");
         }
         if (kick_modal_pending_ && menu_ticks_ == 3) { kick_modal_pending_ = false; ShowKickModal(); }
-        if (was_in_game_ && menu_ticks_ == 3 && local_match_active_ && !q_active_) { local_match_active_ = false; Log("AUTO-READY: left the local match -> local_match_active_ = false (freeplay/exhibition stay offline-style)"); }
+        if (was_in_game_ && menu_ticks_ == 3 && local_match_active_ && !q_active_) { AbandonLoss("main menu"); local_match_active_ = false; Log("AUTO-READY: left the local match -> local_match_active_ = false (freeplay/exhibition stay offline-style)"); }
         if (was_in_game_ && menu_ticks_ == 3 && rq_patch_addr_ && !q_active_) RequeuePatch(false);
         if (was_in_game_ && menu_ticks_ == 3 && fin_patch_addr_) { ++fin_gen_; FinishPatch(false); }
         if (auto_done_ && was_in_game_ && menu_ticks_ == 3) { was_in_game_ = false; RankSync(); Log("AUTO-READY: back in menus after a match -> rank re-synced"); }
@@ -584,7 +584,7 @@ void LocalRankedPlugin::LaunchLocalMatch(int playlist) {
     if ((!ranked_init_hooked_ || !match_end_hooked_ || !have_uid_) && UeInit()) { Log("launch: ranked hooks missing -> RankSync before launch"); RankSync(); }
     std::string root = root_;
     LoadLocalProfile(); int myMmr = (int)(playlist == 10 ? profile_.m1.mmr : profile_.m2.mmr);
-    match_end_done_ = false; local_match_active_ = true; local_pl_ = playlist;
+    match_end_done_ = false; local_match_active_ = true; local_pl_ = playlist; ranked_loaded_ = false;
     std::thread([this, playlist, root, myMmr]() {
         std::string py = root + "/.venv/Scripts/python.exe";
         std::string cmd = "\"" + py + "\" -m meta_agent.roll_match " + std::to_string(playlist) + " " + std::to_string(myMmr);
@@ -736,6 +736,28 @@ void LocalRankedPlugin::HookMatchEnd() {
     gameWrapper->HookEventWithCallerPost<ActorWrapper>(b, [this](ActorWrapper caller, void*, std::string) { OnMatchEnd(caller.memory_address, "OnMatchEnded"); });
     hooked_.push_back(a); hooked_.push_back(b);
     Log("match-end hooks registered");
+}
+
+// User 2026-12-12: leaving a local ranked match before it ends (before any forfeit) = a loss, like an online abandon.
+// Runs when the leave is noticed (main menu / freeplay load) with the match entered and no MATCH END applied yet.
+// Same MMR math as a normal loss (lr::ApplyResult won=false); history row gets "abandoned":true.
+void LocalRankedPlugin::AbandonLoss(const char* where) {
+    if (match_end_done_ || !local_match_active_ || !ranked_loaded_) return;
+    match_end_done_ = true; ranked_loaded_ = false;
+    auto kv = ReadKV(root_ + "/runtime/match_summary.txt");
+    if (kv.empty() || !kv.count("playlist") || !kv.count("mate_avg_mmr") || !kv.count("opp_avg_mmr")) { Log("abandon: no runtime/match_summary.txt -> no MMR change"); return; }
+    int pl = std::stoi(kv["playlist"]);
+    LoadLocalProfile(); lr::ModeProfile& m = pl == 10 ? profile_.m1 : profile_.m2;
+    double mate = std::stod(kv["mate_avg_mmr"]), oppAvg = std::stod(kv["opp_avg_mmr"]), teamAvg = mate > 0 ? (m.mmr + mate) / 2.0 : m.mmr;
+    lr::Rank before{m.tier, m.division};
+    lr::Update u = lr::ApplyResult(m, pl, false, teamAvg, oppAvg);
+    SaveLocalProfile();
+    lr::Rank after{m.tier, m.division};
+    char hb[700]; snprintf(hb, sizeof hb, "{\"ts\":%lld,\"playlist\":%d,\"won\":false,\"abandoned\":true,\"mmr_before\":%.1f,\"mmr_after\":%.1f,\"delta\":%.1f,\"rank_before\":\"%s\",\"rank_after\":\"%s\",\"team_avg\":%.1f,\"opp_avg\":%.1f,\"opp0\":\"%s\"}",
+        (long long)time(nullptr), pl, u.prev, u.next, u.delta, lr::RankString(before).c_str(), lr::RankString(after).c_str(), teamAvg, oppAvg, kv.count("opp0") ? kv["opp0"].c_str() : "");
+    lr::AppendHistory(root_ + "/data/match_history.jsonl", hb);
+    Log(std::string("ABANDON (left to ") + where + "): LOSS mmr " + std::to_string((int)std::lround(u.prev)) + " -> " + std::to_string((int)std::lround(u.next)) + " (" + std::to_string(u.delta) + ") " + lr::RankString(before) + " -> " + lr::RankString(after));
+    CacheLocalSkill(); UpdateRowSkill();
 }
 
 void LocalRankedPlugin::OnMatchEnd(uintptr_t ge, const char* via) {
@@ -1006,6 +1028,7 @@ void LocalRankedPlugin::HookRankedInit() {
         // 5B online-style pause: GameInfo.AllowPausing = `bPauseable || NetMode == Standalone` (script, decoded 2026-12-07) lets an
         // offline match freeze when the menu opens. Online ranked never pauses -> patch it to `return false` while a local ranked match
         // is loaded; restore on any other match type (freeplay/exhibition keep pausing) and in onUnload.
+        if (mt && mtc == "MatchType_PublicRanked_TA" && local_match_active_ && !match_end_done_) ranked_loaded_ = true;   // abandon rule: the match was really entered
         if (mt && mtc == "MatchType_PublicRanked_TA" && local_match_active_ && !pause_patch_addr_) {
             uintptr_t fn = FindFunction(FindClass("GameInfo"), "AllowPausing"); uintptr_t sp = fn ? Rd<uintptr_t>(fn + 0x98) : 0;
             if (sp && Rd<int>(fn + 0xA0) >= 2) { pause_patch_addr_ = sp; memcpy(pause_patch_orig_, (void*)sp, 2); uint8_t pb[2] = { 0x04, 0x28 }; WrRaw(sp, pb, 2); LogT("ranked_init: patched GameInfo.AllowPausing -> return false (no pause in ranked)"); }
@@ -1020,7 +1043,7 @@ void LocalRankedPlugin::HookRankedInit() {
             LogT(chat_patch_addr_ ? "ranked_init: patched GFxHUD_TA.CanOpenChatByFilter NetMode check (chat offline)" : "ranked_init: CanOpenChatByFilter pattern NOT found");
         } else if (mt && mtc != "MatchType_PublicRanked_TA" && chat_patch_addr_) { uint8_t z = 0; WrRaw(chat_patch_addr_, &z, 1); chat_patch_addr_ = 0; LogT("ranked_init: restored CanOpenChatByFilter (" + mtc + ")"); }
         if (mt && mtc == "MatchType_PublicRanked_TA") ChatSkipOld();   // a new ranked match never replays old bot chat lines
-        if (mt && mtc == "MatchType_Freeplay_TA" && local_match_active_ && !q_active_) { local_match_active_ = false; LogT("online_ui: freeplay loaded -> local_match_active_ = false"); }
+        if (mt && mtc == "MatchType_Freeplay_TA" && local_match_active_ && !q_active_) { AbandonLoss("freeplay"); local_match_active_ = false; LogT("online_ui: freeplay loaded -> local_match_active_ = false"); }
         if (mt && mtc != "MatchType_PublicRanked_TA" && (rq_patch_addr_ || fin_patch_addr_)) { ++fin_gen_; RequeuePatch(false); FinishPatch(false); rq_pl_ = 0; LogT("post_match: left the ranked post-match for " + mtc + " -> Play Again / 60 s handling disarmed"); }
         if (mt && mtc == "MatchType_PublicRanked_TA" && !forfeit_patch_addr_) {
             // Instant WIN at kickoff (user report 2026-12-06; every ranked match ended ~4 s after ForceMatchStart): Countdown.EndState,

@@ -14,7 +14,7 @@ from meta_agent.child_host import ChildHost
 from meta_agent.mux import Mux, MuxConfig
 from meta_agent.quirks import QuirkConfig
 from meta_agent.router import RouterConfig
-from meta_agent.skill_limits import SkillLimits
+from meta_agent.skill_limits import SkillLimits, equiv_2s
 from meta_agent.roster import load_archetype_roster, load_roster, pick_for_bot
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,14 +97,14 @@ def mux_config_from_tuning(tuning, archetype=None, tier=None, lockstep=False, se
                      obs_delay_ticks=int(tuning.get("obs_delay_ticks", 0)), lockstep=lockstep)
 
 
-def build_limits(pick, roster, index, field_info, path=SKILL_LIMITS, seed=None):
+def build_limits(pick, roster, index, field_info, path=SKILL_LIMITS, seed=None, mode="2v2"):
     """Boost / challenge-jump corrections for this car; off for SSL+ ladder steps, unknown tiers and META_LIMITS=0."""
     arch = str((pick or {}).get("archetype") or "")
     try:
         cfg = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         cfg = {}
-    tier = None if arch.startswith("L") or os.environ.get("META_LIMITS") == "0" else (pick or {}).get("tier")
+    tier = None if arch.startswith("L") or os.environ.get("META_LIMITS") == "0" else equiv_2s((pick or {}).get("tier"), mode)
     kilobyte = {r.name for r, spec in roster.items() if "kilobyte" in " ".join(map(str, spec.command)).lower()
                 or "kilobyte" in str(spec.cwd).lower()}
     return SkillLimits(cfg, tier, index, field_info, kilobyte, seed=seed)
@@ -135,9 +135,9 @@ class MetaBot(Bot):
         cfg = mux_config_from_tuning(tuning, (pick or {}).get("archetype"), (pick or {}).get("tier"),
                                      lockstep=os.environ.get("META_SIM") == "1", mode=mode)
         self.mux = Mux(self.hosts, cfg, self.index)
-        self.limits = build_limits(pick, roster, self.index, self.field_info)
+        self.limits = build_limits(pick, roster, self.index, self.field_info, mode=mode)
         arch = str((pick or {}).get("archetype") or "")
-        self.demo = DemoSense(None if arch.startswith("L") else (pick or {}).get("tier"), self.index,
+        self.demo = DemoSense(None if arch.startswith("L") else equiv_2s((pick or {}).get("tier"), mode), self.index,
                               enabled=os.environ.get("META_DEMO") != "0")
         self._archetype = pick["archetype"] if pick else "phase1"
         self._step_ms = []

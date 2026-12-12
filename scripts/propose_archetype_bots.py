@@ -124,7 +124,7 @@ def children(a, bots, mode, rot):
     order = pref + [r for r, _ in sorted(roles.items(), key=lambda x: -x[1]) if r not in pref]
     if a["tier"] in EXTRA_GROUND:
         order = [r for r in order if r != "GROUND"]     # Silver: GROUND is Party Cannon (above)
-    if mode == "1v1" and t >= SHIFT_FROM:               # user 2026-12-12 "more aerials / wall setups": P3+ always gets an AERIAL child first
+    if mode == "1v1" and t + 3 >= SHIFT_FROM:           # rule tier = 2s equivalent (1s rank + 1 group, user 2026-12-12)               # user 2026-12-12 "more aerials / wall setups": P3+ always gets an AERIAL child first
         order = ["AERIAL"] + [r for r in order if r != "AERIAL"]
     for r in order:
         if len(kids) >= (3 if mode == "1v1" else 2):

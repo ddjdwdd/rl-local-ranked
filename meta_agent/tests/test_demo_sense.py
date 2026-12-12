@@ -74,3 +74,9 @@ def test_no_dodge_below_d1():
     d = DemoSense("P3", 0, seed=1)
     out = d.apply(flat.ControllerState(), packet([car((0, 0), (0, 0), 0), car((-500, 0), (2300, 0), 1)]))
     assert not out.jump and d.stats["dodges"] == 0
+
+
+def test_rules_use_2s_equivalent_in_1v1():
+    from meta_agent.skill_limits import equiv_2s
+    assert equiv_2s("P1", "1v1") == "D1" and equiv_2s("P1", "2v2") == "P1" and equiv_2s("GC2", "1v1") == "SSL"
+    assert tier_prob(equiv_2s("P1", "1v1")) > 0 and tier_prob(equiv_2s("P1", "2v2")) == 0

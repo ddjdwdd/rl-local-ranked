@@ -139,7 +139,8 @@ def apply_cosmetics(m, cos, rng, loadout_dir):
     for team, group in (("blue", m["teammates"]), ("orange", m["opponents"])):
         for i, p in enumerate(group):
             tier = p.get("tier") if p.get("tier") in TIERS else "SSL"      # SSL+ ladder steps
-            c = cos.roll(tier, team, rng)
+            from meta_agent.skill_limits import equiv_2s
+            c = cos.roll(tier, team, rng, equiv_2s(tier, m.get("mode")))
             f = loadout_dir / f"{team}{i}.toml"
             f.write_text(render_loadout_toml(c["loadout"]), encoding="utf-8", newline="\n")
             p["cosmetics"] = c

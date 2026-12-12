@@ -16,6 +16,14 @@ import random
 
 from rlbot import flat
 
+def equiv_2s(tier, mode):
+    """User 2026-12-12: every tier rule (limits, demo awareness, cosmetics probabilities, aerial child) uses the 2s
+    equivalent rank; a 1s rank is one rank group (3 sub-ranks) higher in 2s. 2v2 and unknown tiers unchanged."""
+    if mode == "1v1" and tier in TIERS:
+        return TIERS[min(len(TIERS) - 1, TIERS.index(tier) + 3)]
+    return tier
+
+
 TIERS = ["B1", "B2", "B3", "S1", "S2", "S3", "G1", "G2", "G3", "P1", "P2", "P3",
          "D1", "D2", "D3", "C1", "C2", "C3", "GC1", "GC2", "GC3", "SSL"]
 SUPERSONIC = 2200.0

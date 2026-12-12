@@ -148,11 +148,11 @@ class Cosmetics:
                 out.append(t)
         return out
 
-    def title(self, tier: str, rng: random.Random) -> dict:
+    def title(self, tier: str, rng: random.Random, rule_tier: str | None = None) -> dict:
         c = self.cfg["titles"]
         seasons = c["f2p_seasons"]
         if rng.random() < c["ranked_prob"]:
-            if rng.random() < c["gc_title_prob"].get(tier, 0.0):
+            if rng.random() < c["gc_title_prob"].get(rule_tier or tier, 0.0):
                 t = rng.choice(self._gc_titles(seasons))
                 return {"title_id": t["ID"], "text": t["Text"], "kind": "gc"}
             t = rng.choice(self._tournament_titles(family(tier), seasons))
@@ -163,8 +163,10 @@ class Cosmetics:
         t = rng.choice(pool)
         return {"title_id": t["ID"], "text": t["Text"], "kind": "random"}
 
-    def roll(self, tier: str, team: str, rng: random.Random) -> dict:
-        return {"loadout": self.car(tier, team, rng), "banner": self.banner(tier, rng), "title": self.title(tier, rng)}
+    def roll(self, tier: str, team: str, rng: random.Random, rule_tier: str | None = None) -> dict:
+        """rule_tier (2s equivalent, user 2026-12-12) drives the probabilities; banner and tournament title show `tier`."""
+        rt = rule_tier or tier
+        return {"loadout": self.car(rt, team, rng), "banner": self.banner(tier, rng), "title": self.title(tier, rng, rt)}
 
 
 def render_loadout_toml(lo: dict) -> str:

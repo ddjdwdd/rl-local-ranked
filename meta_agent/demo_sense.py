@@ -21,9 +21,12 @@ SUPERSONIC = 2200.0
 
 
 def tier_prob(tier):
-    """B1 0.15 -> SSL 0.75, linear; unknown tier (SSL+ ladder) 0.75."""
+    """User 2026-12-12 'demo awareness D1 and up': 0 below D1; D1 0.47 -> SSL 0.75 (same line as before); unknown tier
+    (SSL+ ladder) 0.75. Respawn-side choice is not affected (all tiers)."""
     if tier not in TIERS:
         return 0.75
+    if TIERS.index(tier) < TIERS.index("D1"):
+        return 0.0
     return 0.15 + 0.60 * TIERS.index(tier) / (len(TIERS) - 1)
 
 

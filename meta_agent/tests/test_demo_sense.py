@@ -28,7 +28,7 @@ def sure(tier="SSL"):
 
 
 def test_equal_probability_rises_with_tier():
-    assert tier_prob("B1") == 0.15 and abs(tier_prob("SSL") - 0.75) < 1e-9 and tier_prob("D1") < tier_prob("C1")
+    assert tier_prob("B1") == 0.0 and tier_prob("P3") == 0.0 and tier_prob("D1") > 0.4 and abs(tier_prob("SSL") - 0.75) < 1e-9 and tier_prob("D1") < tier_prob("C1")
 
 
 def test_hops_over_incoming_supersonic_car():
@@ -68,3 +68,9 @@ def test_respawn_side_steers_and_self_corrects():
         assert out.steer == -1.0 * d.steer_sign
         d.apply(flat.ControllerState(), packet([car((-2000, -4600), (0, 0), 0)], ball=(2000, 0, 93)))
     assert d.steer_sign == -1.0 and d.stats["respawn_choices"] == 2
+
+
+def test_no_dodge_below_d1():
+    d = DemoSense("P3", 0, seed=1)
+    out = d.apply(flat.ControllerState(), packet([car((0, 0), (0, 0), 0), car((-500, 0), (2300, 0), 1)]))
+    assert not out.jump and d.stats["dodges"] == 0

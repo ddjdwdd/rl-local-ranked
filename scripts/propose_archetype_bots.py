@@ -40,7 +40,7 @@ REPLACE = {"v4_Kamael": "v5_Element"}
 # user 2026-12-12 "bots too easy" + "they randomly pause": Kilobyte Reduced weakens itself by deciding only every 18-23 ticks
 # and taking a non-best action 55-70% of the time at skill 13-17 (src/SkillSettings.cpp, SubparN0va/ByteBotpack) - a held
 # random action reads as a pause. Now --skill T+1 (was T-1): faster decisions, fewer random actions, harder.
-KB_SHIFT = -3   # user 2026-12-12: won 7-1 by mercy rule vs a bot one sub-rank above -> T+3 (was T+1 for minutes, T-1 before)
+KB_SHIFT = 1   # user 2026-12-12: T+3 was too hard ("losing by mercy") -> reverted to original T-1 from P3
 LADDER_IDS = {s["bot_id"] for s in json.loads((ROOT / "config" / "ssl_plus_ladder.json").read_text(encoding="utf-8"))["steps"]}
 BOT_SHIFT = 1   # same shift for every other bot's ladder rank (user 2026-12-08: "bots that beat GC3 ... are SSL now")
 LEVEL_ADJUST = {"v5_PartyCannonV2": -3}   # user 2026-12-08: Party Cannon one full rank lower (ladder G2 -> S2)

@@ -376,3 +376,4 @@ Pause cause (from source SubparN0va/ByteBotpack src/SkillSettings.cpp): Kilobyte
 Fix + harder: Kilobyte --skill = tier below P1, P1 +1, P2 +2, P3+ +3 (max 22) (was T-1 from P3). Now P1 11, P2 13, P3 15, D1 16,
 D2 17, D3 18, C1 19, C2 20, C3 21, GC1-SSL 22 (GC+ share full Kilobyte BASE; they differ by other children). No sims (user asked).
 install_manifest regenerated, test updated. pytest 380 passed.
+User 2026-12-12: pause log check -> child logs show 'enrich FAILED ... PlayerNotConfigured {player_index 1}' (human player_id in packets != id in the MatchConfiguration children got) in Necto/Justin/Element children from ~frame 2000 -> they dropped frames. Fix: child_host.fix_player_ids rewrites packet player ids to config ids by index (tests added). User: T+3 Kilobyte too hard ("losing by mercy") -> Kilobyte skill reverted to original (T-1 from P3). pytest 382 passed. Fix active from the next match (running match started before it).

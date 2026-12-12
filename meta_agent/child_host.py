@@ -99,7 +99,13 @@ class ChildHost:
             self._send(ball_prediction)
 
     def send_packet(self, packet):
-        self._send(packet)
+        self._send(fix_player_ids(packet, self._config_ids()))
+
+    def _config_ids(self):
+        ids = getattr(self, "_cfg_ids", None)
+        if ids is None:
+            ids = self._cfg_ids = [pc.player_id for pc in (self.match_config.player_configurations or [])]
+        return ids
 
     def wait_replies(self, count, timeout=1.0):
         """Block until the child has sent `count` inputs in total; False on timeout."""
@@ -139,3 +145,22 @@ class ChildHost:
             except OSError:
                 pass
             self._log_fp = None
+
+def fix_player_ids(packet, cfg_ids):
+    """Live bug 2026-12-12: the human's player_id in GamePackets differs from the one in the MatchConfiguration the
+    children got at start (child logs: 'enrich FAILED ... PlayerNotConfigured { player_index: 1 }' from ~frame 2000 on),
+    so ML children (Necto/Justin/Element = buta_ppo_bot) dropped those frames and stood still. Children look players up
+    by index and check the id, so give packet player i the config's id i. ~5 us, only when ids differ."""
+    players = packet.players
+    if all(i >= len(cfg_ids) or p.player_id == cfg_ids[i] for i, p in enumerate(players)):
+        return packet
+    new_players = []
+    for i, p in enumerate(players):
+        if i < len(cfg_ids) and p.player_id != cfg_ids[i]:
+            a = {k: getattr(p, k) for k in flat.PlayerInfo.__match_args__}
+            a["player_id"] = cfg_ids[i]
+            p = flat.PlayerInfo(**a)
+        new_players.append(p)
+    a = {k: getattr(packet, k) for k in flat.GamePacket.__match_args__}
+    a["players"] = new_players
+    return flat.GamePacket(**a)

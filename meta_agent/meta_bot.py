@@ -9,6 +9,7 @@ from rlbot import flat
 from rlbot.managers import Bot
 
 from meta_agent.chat_brain import ChatBrain
+from meta_agent.demo_sense import DemoSense
 from meta_agent.child_host import ChildHost
 from meta_agent.mux import Mux, MuxConfig
 from meta_agent.quirks import QuirkConfig
@@ -135,6 +136,9 @@ class MetaBot(Bot):
                                      lockstep=os.environ.get("META_SIM") == "1", mode=mode)
         self.mux = Mux(self.hosts, cfg, self.index)
         self.limits = build_limits(pick, roster, self.index, self.field_info)
+        arch = str((pick or {}).get("archetype") or "")
+        self.demo = DemoSense(None if arch.startswith("L") else (pick or {}).get("tier"), self.index,
+                              enabled=os.environ.get("META_DEMO") != "0")
         self._archetype = pick["archetype"] if pick else "phase1"
         self._step_ms = []
         self._over_ms = []        # step time minus time waiting for child answers = MetaBot's own overhead
@@ -165,6 +169,7 @@ class MetaBot(Bot):
             bp = getattr(self, "ball_prediction", None)
             out = self.mux.step(packet, ball_prediction=bp)
             out = self.limits.apply(out, packet, self.mux.driver.name)
+            out = self.demo.apply(out, packet)
         except Exception as e:
             self._log_error(f"mux.step: {e!r}")
             return getattr(self, "_last_out", flat.ControllerState())
@@ -275,6 +280,7 @@ class MetaBot(Bot):
                "p99": q(.99), "max": ms[-1], "roles": self._roles, "drivers": getattr(self, "_drivers", {}),
                "boost_by_driver": self._boost_summary(),
                "idle_events": getattr(self, "_idle_events", []),
+               "demo": dict(getattr(getattr(self, "demo", None), "stats", {})),
                "limits": {"boost_strength": round(self.limits.strength, 2), "cancel_prob": self.limits.cancel_prob,
                           "delay_ticks": self.limits.delay_range, "reaction_ticks": self.limits.reaction, **self.limits.stats},
                "overhead_ms": _quant(getattr(self, "_over_ms", [])),

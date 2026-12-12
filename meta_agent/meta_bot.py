@@ -180,12 +180,46 @@ class MetaBot(Bot):
             self._boost_stats(packet, out, d)
         except Exception:
             pass
+        try:
+            self._idle_watch(packet, out, d)
+        except Exception:
+            pass
         if len(self._step_ms) % LIVE_STATS_EVERY == 0:
             try:
                 self._write_stats(live=True)
             except Exception as e:
                 self._log_error(f"live stats: {e!r}")
         return out
+
+    def _idle_watch(self, packet, out, driver):
+        """User 2026-12-12 'bots randomly pause': record every stretch of >= 90 ticks (0.75 s) in Active play where this
+        car sits on the ground at < 150 uu/s, with who drove and what the controls were (zero controls = no input)."""
+        if not hasattr(self, "_idle"):
+            self._idle, self._idle_events = None, []
+        me = packet.players[self.index]
+        v = me.physics.velocity
+        still = (packet.match_info.match_phase == flat.MatchPhase.Active and me.air_state == flat.AirState.OnGround
+                 and (v.x * v.x + v.y * v.y) ** 0.5 < 150 and not me.demolished_timeout > 0)
+        zero = not (out.throttle or out.steer or out.boost or out.jump or out.handbrake)
+        if still:
+            if self._idle is None:
+                b = packet.balls[0].physics.location
+                self._idle = {"start_tick": len(self._step_ms), "game_time": round(packet.match_info.seconds_elapsed, 1),
+                              "drivers": {}, "zero_ticks": 0, "ticks": 0, "throttle_sum": 0.0,
+                              "ball_dist": round(((b.x - me.physics.location.x) ** 2 + (b.y - me.physics.location.y) ** 2) ** 0.5),
+                              "replies_at_start": {r.name: h.replies for r, h in self.hosts.items()}}
+            i = self._idle
+            i["ticks"] += 1
+            i["drivers"][driver] = i["drivers"].get(driver, 0) + 1
+            i["zero_ticks"] += zero
+            i["throttle_sum"] += out.throttle
+            return
+        i, self._idle = self._idle, None
+        if i and i["ticks"] >= 90 and len(self._idle_events) < 100:
+            i["throttle_avg"] = round(i.pop("throttle_sum") / i["ticks"], 2)
+            i["replies_during"] = {r.name: h.replies - i["replies_at_start"].get(r.name, 0) for r, h in self.hosts.items()}
+            del i["replies_at_start"]
+            self._idle_events.append(i)
 
     def _boost_stats(self, packet, out, driver):
         """Per-driver boost habits (user 2026-12-09: 'terrible boost management' at D3): only in Active play."""
@@ -240,6 +274,7 @@ class MetaBot(Bot):
         out = {"live": live, "time": time.strftime("%H:%M:%S"), "ticks": len(ms), "p50": q(.5), "p95": q(.95),
                "p99": q(.99), "max": ms[-1], "roles": self._roles, "drivers": getattr(self, "_drivers", {}),
                "boost_by_driver": self._boost_summary(),
+               "idle_events": getattr(self, "_idle_events", []),
                "limits": {"boost_strength": round(self.limits.strength, 2), "cancel_prob": self.limits.cancel_prob,
                           "delay_ticks": self.limits.delay_range, "reaction_ticks": self.limits.reaction, **self.limits.stats},
                "overhead_ms": _quant(getattr(self, "_over_ms", [])),

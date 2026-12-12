@@ -55,6 +55,8 @@ class RouterConfig:
     possession_exit_dist: float = 460.0  # wider exit so a carry/flick setup is not cut off
     wall_x: float = 3700.0              # car on a side wall: |x| > wall_x and z > wall_z
     wall_z: float = 250.0
+    wall_ball_x: float = 3300.0         # wall setup: ball near a side wall (|x| > this) and off the floor (z > wall_ball_z)
+    wall_ball_z: float = 150.0
     kickoff_role: str | None = None     # role NAME that takes kickoffs when there is no KICKOFF child (None -> BASE)
     priority: tuple = field(default_factory=lambda: TRIGGERS)
 
@@ -67,11 +69,23 @@ class RouterConfig:
             r.setdefault("hysteresis_ticks", int(t["switch_hysteresis_ticks"]))
         if "priority" in r:
             r["priority"] = tuple(r["priority"])
+        # user 2026-12-12 "add more aerials so more wall setups, its too ground focused": every archetype's aerial
+        # trigger fires lower and with less boost, and AERIAL is checked before GROUND.
+        r["aerial_ball_z"] = r.get("aerial_ball_z", cls.aerial_ball_z) * AERIAL_Z_SCALE
+        r["aerial_min_boost"] = max(10.0, r.get("aerial_min_boost", cls.aerial_min_boost) - AERIAL_BOOST_CUT)
+        pr = list(r.get("priority", TRIGGERS))
+        if "AERIAL" in pr and "GROUND" in pr and pr.index("AERIAL") > pr.index("GROUND"):
+            pr.remove("AERIAL"); pr.insert(pr.index("GROUND"), "AERIAL")
+        r["priority"] = tuple(pr)
         known = set(cls.__dataclass_fields__)
         unknown = set(r) - known
         if unknown:
             raise KeyError(f"unknown router tuning keys: {sorted(unknown)}")
         return cls(**r)
+
+
+AERIAL_Z_SCALE = 0.6      # 500 -> 300 uu
+AERIAL_BOOST_CUT = 15.0   # 30 -> 15 boost (floor 10)
 
 
 def _dist(a, b):
@@ -107,7 +121,8 @@ class Router:
 
     def _aerial(self, car, ball, ctx) -> bool:
         on_wall = abs(car.pos[0]) > self.cfg.wall_x and car.pos[2] > self.cfg.wall_z
-        if not (ball.pos[2] > self.cfg.aerial_ball_z or on_wall) or car.boost < self.cfg.aerial_min_boost:
+        wall_ball = abs(ball.pos[0]) > self.cfg.wall_ball_x and ball.pos[2] > self.cfg.wall_ball_z   # wall setup / wall shot
+        if not (ball.pos[2] > self.cfg.aerial_ball_z or on_wall or wall_ball) or car.boost < self.cfg.aerial_min_boost:
             return False
         if not ctx.opponents:
             return True

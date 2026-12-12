@@ -199,9 +199,22 @@ def test_from_tuning_reads_router_block_and_hysteresis():
     cfg = RouterConfig.from_tuning({"switch_hysteresis_ticks": 20,
                                     "router": {"aerial_ball_z": 350, "priority": ["AERIAL", "GROUND", "DEFENSE"],
                                                "kickoff_role": "GROUND"}})
-    assert cfg.hysteresis_ticks == 20 and cfg.aerial_ball_z == 350 and cfg.priority == ("AERIAL", "GROUND", "DEFENSE")
-    assert RouterConfig.from_tuning(None) == RouterConfig()
+    # aerial bias (user 2026-12-12): ball height x0.6, min boost -15 (floor 10), AERIAL before GROUND
+    assert cfg.hysteresis_ticks == 20 and cfg.aerial_ball_z == 350 * 0.6 and cfg.priority == ("AERIAL", "GROUND", "DEFENSE")
+    d = RouterConfig.from_tuning(None)
+    assert d.aerial_ball_z == 300 and d.aerial_min_boost == 15 and d.priority == ("DEFENSE", "AERIAL", "GROUND")
+    g = RouterConfig.from_tuning({"router": {"priority": ["GROUND", "DEFENSE", "AERIAL"], "aerial_min_boost": 20}})
+    assert g.priority == ("AERIAL", "GROUND", "DEFENSE") and g.aerial_min_boost == 10
     with pytest.raises(KeyError):
         RouterConfig.from_tuning({"router": {"aerial_z": 1}})
     with pytest.raises(ValueError):
         Router(RouterConfig(priority=("FLY",)), ALL)
+
+
+def test_ball_on_side_wall_triggers_aerial_for_wall_setups():
+    r = Router(RouterConfig(), ALL)
+    car = CarView(pos=(3000.0, 0.0, 17.0), vel=(0.0, 0.0, 0.0), boost=50.0, has_wheel_contact=True, team=0)
+    ball = BallView(pos=(3600.0, 200.0, 300.0), vel=(0.0, 0.0, 0.0))
+    assert r.desired(car, ball, RouterContext(opponents=[(-3000.0, 0.0, 17.0)])) == Role.AERIAL
+    mid = BallView(pos=(0.0, 200.0, 200.0), vel=(0.0, 0.0, 0.0))
+    assert r.desired(car, mid, RouterContext(opponents=[(-3000.0, 0.0, 17.0)])) != Role.AERIAL

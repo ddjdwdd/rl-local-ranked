@@ -1,0 +1,40 @@
+{
+ "archetype": "A38",
+ "ruler": "[[child]]\nrole = \"BASE\"\nbot_toml = 'D:/ranked mode/botpack/KilobyteReduced/bot.toml'\nargs = [\"--skill\", \"17\", \"--no-ui\"]\n",
+ "matches": [
+  {
+   "side": "blue",
+   "for": 3,
+   "against": 4,
+   "timeouts": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "drivers": {
+    "BASE": 30360,
+    "DEFENSE": 18582
+   },
+   "overhead_p95": 1.664
+  },
+  {
+   "side": "orange",
+   "for": 3,
+   "against": 4,
+   "timeouts": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "drivers": {
+    "BASE": 26963,
+    "DEFENSE": 16025
+   },
+   "overhead_p95": 1.1035
+  }
+ ],
+ "goal_diff": -2,
+ "mode": "2v2"
+}

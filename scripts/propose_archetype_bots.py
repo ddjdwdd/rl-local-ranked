@@ -27,7 +27,8 @@ import sim_ladder as s  # noqa: E402
 
 KB = "D:/ranked mode/botpack/KilobyteReduced/bot.toml"
 ROLE_OF = {"GROUND_FLICK": "GROUND", "AERIAL_ALLROUND": "AERIAL", "AERIAL_RESET": "AERIAL", "DEFENSE_WALL": "DEFENSE"}
-EXCLUDE = {"v5_PhoenixCS", "v5_GalactusV2", "v5_ChronosV2", "v5_Bowie_Knife_99", "v5_CaYaHeatSeekerBot", "v5_Willo24k"}
+EXCLUDE = {"v5_PhoenixCS", "v5_GalactusV2", "v5_ChronosV2", "v5_Bowie_Knife_99", "v5_CaYaHeatSeekerBot", "v5_Willo24k",
+           "v5_NoobBlack"}   # 2026-12-09: Noob Black like Willo - no 1v1 tag ("mainly designed for 3s"), scripted/ML UNVERIFIED
 # head-to-head vs Kilobyte SSL (level 22): above it -> 22.5, below it -> 21.5 (logs/bench/sim/round_robin.txt)
 SSL_GROUP = {"v5_Rain": 22.5, "v5_Megabyte": 22.5, "v5_Kira": 22.5, "v5_Dice": 22.5, "v5_Fury": 21.5}
 TWO_V_TWO_DOCUMENTED = {"v5_Necto", "v5_Nexto", "v5_PartyCannonV2"}
@@ -43,9 +44,12 @@ LEVEL_ADJUST = {"v5_PartyCannonV2": -3}   # user 2026-12-08: Party Cannon one fu
 EXTRA_GROUND = {t: "v5_PartyCannonV2" for t in ("S1", "S2")}   # user 2026-12-08: Party Cannon in Silver, S1-S2 only
 # user 2026-12-08: scripted (hand-coded, no ML model) bots only at S2 and below. Party Cannon = RedUtils (scripted);
 # every other mapped bot ships a trained model / says it is trained (Ducky: POLICY.lt).
-SCRIPTED = {"v5_PartyCannonV2"}
+SCRIPTED = {"v5_PartyCannonV2", "v5_Beast"}   # Beast: "utility system" (bot.toml description, checked 2026-12-09) = hand-coded
 SCRIPTED_MAX_TIER = 5   # S2
 FORCE_TIER = {"P3": "v5_Element"}   # user 2026-12-08: P3 archetypes use Element (else they equal P2: both Kilobyte P2)
+# user 2026-12-09 "swap to Justin": A39 2v2 (BASE + AERIAL Necto) was -8 vs 2 C3 rulers over 4 matches; Necto (level 17)
+# is below C3 -> its 2v2 AERIAL child is Justin (level 19, 2v2-capable, already A38's 2v2 DEFENSE child)
+CHILD_OVERRIDE = {("A39", "2v2", "AERIAL"): "v5_Justin_The_Ball_Destroyer_GCO"}
 SHIFT_FROM = 12  # user 2026-12-08: no shift below P3 (B1..P2), shift only at P3 (level 12) and higher
 
 
@@ -106,7 +110,14 @@ def children(a, bots, mode, rot):
             used.add(c["id"])
             kids.append({"role": "GROUND", "bot": c["name"], "bot_toml": c["toml"], "args": [], "level": c["level"],
                          "v4": c["v4"], "ms": c["ms"]})
-    for r, _ in sorted(roles.items(), key=lambda x: -x[1]):
+    # 2026-12-09 playstyle families: the archetype's preferred roles come first (added even if its rank group has no such
+    # slot), then the slot-weight order. The bots are the same measured, level-matched ones; only their role label (the
+    # tactical situation meta_agent/router.py hands them) changes.
+    pref = [r for r in a.get("preferred_roles", []) if r in ("GROUND", "AERIAL", "DEFENSE")]
+    order = pref + [r for r, _ in sorted(roles.items(), key=lambda x: -x[1]) if r not in pref]
+    if a["tier"] in EXTRA_GROUND:
+        order = [r for r in order if r != "GROUND"]     # Silver: GROUND is Party Cannon (above)
+    for r in order:
         if len(kids) >= (3 if mode == "1v1" else 2):
             break
         cands = [c for c in bots if c["id"] not in used and (mode == "1v1" or c["two"])
@@ -114,6 +125,9 @@ def children(a, bots, mode, rot):
         c = pick(cands, t, rot)
         if not c and a["tier"] in FORCE_TIER:          # user: P3 differs from P2 by using Element (D2 after the shift)
             c = next((x for x in cands if x["id"] == FORCE_TIER[a["tier"]]), None)
+        forced = CHILD_OVERRIDE.get((a["id"], mode, r))
+        if forced:
+            c = next((x for x in cands if x["id"] == forced), c)
         if c and c["id"] in REPLACE:
             c = next((x for x in cands if x["id"] == REPLACE[c["id"]]), None)   # already used in this archetype -> drop role
         if c:

@@ -1,0 +1,4 @@
+[[child]]
+role = "BASE"
+bot_toml = 'D:/ranked mode/botpack/KilobyteReduced/bot.toml'
+args = ["--skill", "17", "--no-ui"]

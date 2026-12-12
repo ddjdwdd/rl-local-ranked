@@ -162,3 +162,23 @@ Full approved plan (5A/5B/5C, review notes, new requirement: bot chat incl. toxi
 - 2026-12-08: 1v1 division-aware bot range (config/bot_range_1v1.json, enabled) in meta_agent/roll_match.py: below 1382 the archetype tier comes from a per-division window (e.g. G3 Div I -> G3/P1, P3 Div IV -> C1, D1 Div I -> C1/C2, GC1+ -> SSL A47-A50); opponent MMR stays player MMR +-25; 2v2 and 1382+ unchanged. pytest 203. Not yet played live. Next (waits for user): Installer + Launcher, release reset.
 - 2026-12-08: 1v1 SSL+ ladder moved into 1v1 GC2..SSL (Fury 1224 ... GalactusV2 1432+, labels now "SSL X"); 1v1 shift ends at 1224; Fury zone 1224-1253 = Fury + A47-A50, opponent MMR anchored to the player. 2v2 ladder unchanged. pytest 208. Not played live.
 - 2026-12-08: Installer (Install_/Uninstall_RL_Local_Ranked.bat -> installer/setup.py) and pywebview launcher (launcher/app.py, desktop shortcut 'RL Local Ranked') built; config/install_manifest.json (19 bots, sources + sha256). Rank import: local logs (format UNVERIFIED: no rating in 34 offline logs), TRN (layout verified), manual; backups first. Toggles: bot range (off -> 1v1 ladder from 1342), bot chat, auto-FF (data/settings.json). pytest 250, mmr_test pass. Live launcher test + real installer run: by the user (pending). Then pre5a restore + GEMINI_HANDOFF_FINAL.
+
+## 2026-12-09 proxy lock-down (NOT committed, waiting for the user's live test)
+- Fixed: child MatchConfiguration agent_id patch (deepcopy raised -> unpatched), ball prediction forwarded before each packet when the child asks, same-tick controls live (5 ms budget, 20 ms warm-up) and headless, single-child passthrough (all SSL ladder steps; 1-child archetypes only when obs_delay 0).
+- Router: tactical triggers in the own attacking frame, per-archetype priority/thresholds/kickoff role; default role BASE.
+- Playstyles: 7 families (scripts/gen_configs.py FAMILIES), C1+ obs_delay 0, quirks opt-in (launcher style_quirks, default off, < GC1 only). New low-tier children TensorBot (B1-B2), Beast (B2-B3); Noob Black excluded. 1v1 no immediate archetype repeat.
+- Open: A38 beat A39 8-1 / 8-2 at C3 (same bots, other roles) -> same-tier strength spread; G2..P2 archetypes are single Kilobyte -> identical unless style_quirks on.
+- 2026-12-09 calibration: A37/A39 1v1 raised to the C3 ruler (router_1v1 overrides). Open: A39 2v2 (BASE + AERIAL Necto) -8 vs 2 rulers over 4 matches, with or without overrides.
+
+### 2026-12-11 — bot cosmetics, launcher rank icon, equalizer (uncommitted)
+- Bot loadouts: meta_agent/cosmetics.py + config/cosmetics.json; roll_match writes runtime/loadouts/<team><i>.toml and `loadout_file` per car (RLBotServer key verified in binary). Data: data/rl_data (items/palettes from rlbotgui.exe, titles from RL WebCache).
+- Banner + title rolled into runtime/current_match.json (`cosmetics`); NOT shown in game yet (plugin PRI work, names UNVERIFIED).
+- Launcher: rank icon slot launcher/ranks/<0..22>.png (EMPTY, no local image source) + "Unranked" during placements.
+- skill_limits: widened challenge window = the equalizer (A/B about even); reaction delay code present, set to 0.
+
+### 2026-12-12 — v1.0 (first public push)
+- VERSION file = 1.0 (launcher title + header show it). Git tag v1.0. GitHub: public repo ddjdwdd/rl-local-ranked (user request "public repo").
+- Steam: shortcut 'RL Local Ranked' fixed via scripts/steam_shortcut.py (launcher\app.py, StartDir project root). Launcher light "Steam (Shift+Tab, Input)" = gameoverlayrenderer64.dll in RocketLeague.exe. Steam was restarted via explorer (outside the Claude container). Steam Input/overlay in game UNVERIFIED (needs a Steam-started run).
+- Bot buffs (user: "still too easy", no sims): challenge cancel 0.25 -> 0.15 -> 0.08, Kilobyte jump delay 3-8 -> 2-6 -> 1-4 ticks.
+- OPEN: "bots randomly pause" - live stats of last match (A32/A29/A30, 27600 ticks) show 0-1 live wait timeouts, 1 stale fallback, no dead children: cause not found yet.
+- Plugin: unchanged this session; deployed DLL sha256 eabcf82c... = plugin/build/Release (hot reload skipped: RL not running 18:06).

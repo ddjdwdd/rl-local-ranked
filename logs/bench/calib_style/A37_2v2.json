@@ -1,0 +1,76 @@
+{
+ "archetype": "A37",
+ "ruler": "[[child]]\nrole = \"BASE\"\nbot_toml = 'D:/ranked mode/botpack/KilobyteReduced/bot.toml'\nargs = [\"--skill\", \"17\", \"--no-ui\"]\n",
+ "matches": [
+  {
+   "side": "blue",
+   "seed": 31,
+   "for": 3,
+   "against": 2,
+   "timeouts": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "drivers": {
+    "GROUND": 6213,
+    "BASE": 33501
+   },
+   "overhead_p95": 0.776
+  },
+  {
+   "side": "orange",
+   "seed": 32,
+   "for": 4,
+   "against": 3,
+   "timeouts": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "drivers": {
+    "GROUND": 9737,
+    "BASE": 74801
+   },
+   "overhead_p95": 0.8892
+  },
+  {
+   "side": "blue",
+   "seed": 33,
+   "for": 3,
+   "against": 2,
+   "timeouts": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "drivers": {
+    "GROUND": 5650,
+    "BASE": 35590
+   },
+   "overhead_p95": 0.951
+  },
+  {
+   "side": "orange",
+   "seed": 34,
+   "for": 3,
+   "against": 2,
+   "timeouts": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "drivers": {
+    "GROUND": 7541,
+    "BASE": 32111
+   },
+   "overhead_p95": 0.7858
+  }
+ ],
+ "goal_diff": 4,
+ "mode": "2v2"
+}

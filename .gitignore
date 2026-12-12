@@ -49,3 +49,8 @@ data/online_mmr_cache.json
 runtime/*.bat
 logs/install.log
 logs/launcher.log
+
+# runtime output
+runtime/child_logs/
+runtime/loadouts/
+/bridge_*.bin

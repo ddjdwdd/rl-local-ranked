@@ -14,6 +14,7 @@ from collections import deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip() if (ROOT / "VERSION").exists() else "?"
 sys.path.insert(0, str(ROOT))
 from installer import core  # noqa: E402
 from launcher import rank_import  # noqa: E402
@@ -59,7 +60,8 @@ class Api:
         return {"modes": modes, "status": self._status(), "busy": self._life.busy, "phase": self._life.phase,
                 "log": list(self._log)[-40:],
                 "settings": {"bot_range": bool(br.get("enabled", True)), "bot_chat": bool(st.get("bot_chat", True)),
-                             "auto_ff": bool(st.get("auto_ff", True))}}
+                             "auto_ff": bool(st.get("auto_ff", True)),
+                             "style_quirks": bool(st.get("style_quirks", False))}}
 
     def _status(self):
         bm_dir = core.bakkesmod_data_dir()
@@ -80,7 +82,27 @@ class Api:
                 "RLBotServer": [srv, "running" if srv == "ok" else ("not running" if srv == "idle" else "not found")],
                 "Bots Ready": ["ok" if cached["ok"] else "bad",
                                "all present" if cached["ok"] else f"missing {cached['missing'] + cached['runtimes_missing']}"],
-                "Rocket League": [rl, {"rlbot": "running (-rlbot)", "normal": "running WITHOUT -rlbot", None: "not running"}[mode]]}
+                "Rocket League": [rl, {"rlbot": "running (-rlbot)", "normal": "running WITHOUT -rlbot", None: "not running"}[mode]],
+                "Steam (Shift+Tab, Input)": self._steam_input()}
+
+    def _steam_input(self):
+        """Steam Input reaches the game only if Steam's overlay/input DLL got into RocketLeague.exe (game started from the
+        Steam shortcut 'RL Local Ranked' -> launcher -> start_rl.py). Checked every 10 s."""
+        t, cached = getattr(self, "_si_cache", (0.0, None))
+        if cached is None or time.time() - t > 10:
+            cached = ["idle", "game not running"]
+            try:
+                import psutil
+                for p in psutil.process_iter(["name"]):
+                    if (p.info["name"] or "").lower() == "rocketleague.exe":
+                        mods = {m.path.rsplit("\\", 1)[-1].lower() for m in p.memory_maps()}
+                        cached = (["ok", "active (Steam hook loaded)"] if "gameoverlayrenderer64.dll" in mods
+                                  else ["warn", "off - start the launcher from the Steam shortcut 'RL Local Ranked'"])
+                        break
+            except Exception as e:             # access denied etc.: say so, never guess
+                cached = ["idle", f"unknown ({type(e).__name__})"]
+            self._si_cache = (time.time(), cached)
+        return cached
 
     # ------------------------------------------------ PLAY
     def play(self):
@@ -96,7 +118,7 @@ class Api:
             br = core.load_json(BOT_RANGE)
             br["enabled"] = value
             core.save_json(BOT_RANGE, br)
-        elif name in ("bot_chat", "auto_ff"):
+        elif name in ("bot_chat", "auto_ff", "style_quirks"):
             st = core.load_json(SETTINGS, {}) or {}
             st[name] = value
             core.save_json(SETTINGS, st)
@@ -211,7 +233,7 @@ def main():
     import webview
     api = Api()
     api.log("launcher started")
-    api._window = webview.create_window("RL Local Ranked", str(ROOT / "launcher" / "ui.html"), js_api=api,
+    api._window = webview.create_window(f"RL Local Ranked {VERSION}", str(ROOT / "launcher" / "ui.html"), js_api=api,
                                        width=900, height=680, min_size=(760, 560), background_color="#0e1014")
     webview.start()
     return 0

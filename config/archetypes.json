@@ -1,6 +1,6 @@
 {
   "count": 50,
-  "note": "role-slot placeholders only; softmax_T / obs_delay_ticks are uncalibrated starting guesses for Phase 6.",
+  "note": "role-slot placeholders only; softmax_T / obs_delay_ticks are uncalibrated starting guesses for Phase 6. playstyle / tuning.router / tuning.quirks: style families (scripts/gen_configs.py FAMILIES, 2026-12-09); C1+ obs_delay_ticks 0.",
   "archetypes": [
     {
       "id": "A01",
@@ -9,6 +9,10 @@
       "tier": "B1",
       "mmr_1v1": 100,
       "mmr_2v2": 100,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "LOW_RANK_SCRIPT": 1.0
       },
@@ -16,8 +20,25 @@
       "tuning": {
         "softmax_T": 1.9,
         "obs_delay_ticks": 14,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -28,6 +49,11 @@
       "tier": "B2",
       "mmr_1v1": 155,
       "mmr_2v2": 175,
+      "playstyle": "counter_attacker",
+      "preferred_roles": [
+        "DEFENSE",
+        "GROUND"
+      ],
       "slot_weights": {
         "LOW_RANK_SCRIPT": 1.0
       },
@@ -35,8 +61,24 @@
       "tuning": {
         "softmax_T": 1.86,
         "obs_delay_ticks": 13,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 550,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 2000,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -47,6 +89,10 @@
       "tier": "B3",
       "mmr_1v1": 215,
       "mmr_2v2": 235,
+      "playstyle": "aerial_mechanical",
+      "preferred_roles": [
+        "AERIAL"
+      ],
       "slot_weights": {
         "LOW_RANK_SCRIPT": 1.0
       },
@@ -54,8 +100,21 @@
       "tuning": {
         "softmax_T": 1.81,
         "obs_delay_ticks": 13,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 300,
+          "aerial_min_boost": 25,
+          "defense_depth_y": 3000,
+          "possession_dist": 280,
+          "possession_exit_dist": 420,
+          "priority": [
+            "AERIAL",
+            "DEFENSE",
+            "GROUND"
+          ],
+          "kickoff_role": "AERIAL"
+        },
         "calibrated": false
       }
     },
@@ -66,6 +125,8 @@
       "tier": "B3",
       "mmr_1v1": 215,
       "mmr_2v2": 235,
+      "playstyle": "balanced_allrounder",
+      "preferred_roles": [],
       "slot_weights": {
         "LOW_RANK_SCRIPT": 1.0
       },
@@ -75,6 +136,13 @@
         "obs_delay_ticks": 13,
         "switch_hysteresis_ticks": 28,
         "airborne_lock": true,
+        "router": {
+          "priority": [
+            "DEFENSE",
+            "AERIAL",
+            "GROUND"
+          ]
+        },
         "calibrated": false
       }
     },
@@ -85,6 +153,10 @@
       "tier": "S1",
       "mmr_1v1": 275,
       "mmr_2v2": 295,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "LOW_RANK_SCRIPT": 0.51,
         "BASE_SUBRANK": 0.49
@@ -93,8 +165,25 @@
       "tuning": {
         "softmax_T": 1.77,
         "obs_delay_ticks": 12,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -105,6 +194,10 @@
       "tier": "S1",
       "mmr_1v1": 275,
       "mmr_2v2": 295,
+      "playstyle": "aerial_mechanical",
+      "preferred_roles": [
+        "AERIAL"
+      ],
       "slot_weights": {
         "LOW_RANK_SCRIPT": 0.674,
         "BASE_SUBRANK": 0.326
@@ -113,8 +206,21 @@
       "tuning": {
         "softmax_T": 1.77,
         "obs_delay_ticks": 12,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 300,
+          "aerial_min_boost": 25,
+          "defense_depth_y": 3000,
+          "possession_dist": 280,
+          "possession_exit_dist": 420,
+          "priority": [
+            "AERIAL",
+            "DEFENSE",
+            "GROUND"
+          ],
+          "kickoff_role": "AERIAL"
+        },
         "calibrated": false
       }
     },
@@ -125,6 +231,11 @@
       "tier": "S2",
       "mmr_1v1": 335,
       "mmr_2v2": 355,
+      "playstyle": "aggressive_ballchaser",
+      "preferred_roles": [
+        "GROUND",
+        "AERIAL"
+      ],
       "slot_weights": {
         "LOW_RANK_SCRIPT": 0.413,
         "BASE_SUBRANK": 0.587
@@ -133,8 +244,24 @@
       "tuning": {
         "softmax_T": 1.73,
         "obs_delay_ticks": 11,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 20,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 420,
+          "aerial_min_boost": 20,
+          "defense_depth_y": 3800,
+          "possession_dist": 360,
+          "possession_exit_dist": 500,
+          "priority": [
+            "GROUND",
+            "AERIAL",
+            "DEFENSE"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -145,6 +272,10 @@
       "tier": "S3",
       "mmr_1v1": 395,
       "mmr_2v2": 415,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "LOW_RANK_SCRIPT": 0.578,
         "BASE_SUBRANK": 0.422
@@ -153,8 +284,25 @@
       "tuning": {
         "softmax_T": 1.69,
         "obs_delay_ticks": 11,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -165,6 +313,10 @@
       "tier": "S3",
       "mmr_1v1": 395,
       "mmr_2v2": 415,
+      "playstyle": "flick_dribble",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "LOW_RANK_SCRIPT": 0.516,
         "BASE_SUBRANK": 0.484
@@ -173,8 +325,21 @@
       "tuning": {
         "softmax_T": 1.69,
         "obs_delay_ticks": 11,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 700,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 3000,
+          "possession_dist": 420,
+          "possession_exit_dist": 600,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
         "calibrated": false
       }
     },
@@ -185,6 +350,11 @@
       "tier": "G1",
       "mmr_1v1": 440,
       "mmr_2v2": 475,
+      "playstyle": "counter_attacker",
+      "preferred_roles": [
+        "DEFENSE",
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.296,
         "LOW_RANK_SCRIPT": 0.704
@@ -193,8 +363,24 @@
       "tuning": {
         "softmax_T": 1.64,
         "obs_delay_ticks": 10,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 550,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 2000,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -205,6 +391,10 @@
       "tier": "G1",
       "mmr_1v1": 440,
       "mmr_2v2": 475,
+      "playstyle": "shadow_defender",
+      "preferred_roles": [
+        "DEFENSE"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.622,
         "LOW_RANK_SCRIPT": 0.378
@@ -213,8 +403,24 @@
       "tuning": {
         "softmax_T": 1.64,
         "obs_delay_ticks": 10,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 36,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 600,
+          "aerial_min_boost": 50,
+          "defense_depth_y": 1500,
+          "defense_ball_nvy": -700,
+          "possession_dist": 260,
+          "possession_exit_dist": 400,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
+        "quirks": {
+          "boost_conservation": true
+        },
         "calibrated": false
       }
     },
@@ -225,6 +431,11 @@
       "tier": "G2",
       "mmr_1v1": 500,
       "mmr_2v2": 535,
+      "playstyle": "aggressive_ballchaser",
+      "preferred_roles": [
+        "GROUND",
+        "AERIAL"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.322,
         "LOW_RANK_SCRIPT": 0.678
@@ -233,8 +444,24 @@
       "tuning": {
         "softmax_T": 1.6,
         "obs_delay_ticks": 9,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 20,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 420,
+          "aerial_min_boost": 20,
+          "defense_depth_y": 3800,
+          "possession_dist": 360,
+          "possession_exit_dist": 500,
+          "priority": [
+            "GROUND",
+            "AERIAL",
+            "DEFENSE"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -245,6 +472,10 @@
       "tier": "G2",
       "mmr_1v1": 500,
       "mmr_2v2": 535,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.603,
         "LOW_RANK_SCRIPT": 0.397
@@ -253,8 +484,25 @@
       "tuning": {
         "softmax_T": 1.6,
         "obs_delay_ticks": 9,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -265,6 +513,11 @@
       "tier": "G3",
       "mmr_1v1": 560,
       "mmr_2v2": 595,
+      "playstyle": "counter_attacker",
+      "preferred_roles": [
+        "DEFENSE",
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.603,
         "LOW_RANK_SCRIPT": 0.397
@@ -273,8 +526,24 @@
       "tuning": {
         "softmax_T": 1.56,
         "obs_delay_ticks": 9,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 550,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 2000,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -285,6 +554,10 @@
       "tier": "G3",
       "mmr_1v1": 560,
       "mmr_2v2": 595,
+      "playstyle": "aerial_mechanical",
+      "preferred_roles": [
+        "AERIAL"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.36,
         "LOW_RANK_SCRIPT": 0.64
@@ -293,8 +566,21 @@
       "tuning": {
         "softmax_T": 1.56,
         "obs_delay_ticks": 9,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 300,
+          "aerial_min_boost": 25,
+          "defense_depth_y": 3000,
+          "possession_dist": 280,
+          "possession_exit_dist": 420,
+          "priority": [
+            "AERIAL",
+            "DEFENSE",
+            "GROUND"
+          ],
+          "kickoff_role": "AERIAL"
+        },
         "calibrated": false
       }
     },
@@ -305,6 +591,8 @@
       "tier": "P1",
       "mmr_1v1": 620,
       "mmr_2v2": 655,
+      "playstyle": "balanced_allrounder",
+      "preferred_roles": [],
       "slot_weights": {
         "BASE_SUBRANK": 0.475,
         "GROUND_FLICK": 0.525
@@ -315,6 +603,13 @@
         "obs_delay_ticks": 8,
         "switch_hysteresis_ticks": 28,
         "airborne_lock": true,
+        "router": {
+          "priority": [
+            "DEFENSE",
+            "AERIAL",
+            "GROUND"
+          ]
+        },
         "calibrated": false
       }
     },
@@ -325,6 +620,10 @@
       "tier": "P1",
       "mmr_1v1": 620,
       "mmr_2v2": 655,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.522,
         "GROUND_FLICK": 0.478
@@ -333,8 +632,25 @@
       "tuning": {
         "softmax_T": 1.51,
         "obs_delay_ticks": 8,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -345,6 +661,10 @@
       "tier": "P2",
       "mmr_1v1": 680,
       "mmr_2v2": 715,
+      "playstyle": "aerial_mechanical",
+      "preferred_roles": [
+        "AERIAL"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.529,
         "GROUND_FLICK": 0.471
@@ -353,8 +673,21 @@
       "tuning": {
         "softmax_T": 1.47,
         "obs_delay_ticks": 7,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 300,
+          "aerial_min_boost": 25,
+          "defense_depth_y": 3000,
+          "possession_dist": 280,
+          "possession_exit_dist": 420,
+          "priority": [
+            "AERIAL",
+            "DEFENSE",
+            "GROUND"
+          ],
+          "kickoff_role": "AERIAL"
+        },
         "calibrated": false
       }
     },
@@ -365,6 +698,11 @@
       "tier": "P2",
       "mmr_1v1": 680,
       "mmr_2v2": 715,
+      "playstyle": "aggressive_ballchaser",
+      "preferred_roles": [
+        "GROUND",
+        "AERIAL"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.58,
         "GROUND_FLICK": 0.42
@@ -373,8 +711,24 @@
       "tuning": {
         "softmax_T": 1.47,
         "obs_delay_ticks": 7,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 20,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 420,
+          "aerial_min_boost": 20,
+          "defense_depth_y": 3800,
+          "possession_dist": 360,
+          "possession_exit_dist": 500,
+          "priority": [
+            "GROUND",
+            "AERIAL",
+            "DEFENSE"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -385,6 +739,10 @@
       "tier": "P3",
       "mmr_1v1": 740,
       "mmr_2v2": 775,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.559,
         "GROUND_FLICK": 0.441
@@ -393,8 +751,25 @@
       "tuning": {
         "softmax_T": 1.43,
         "obs_delay_ticks": 7,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -405,6 +780,10 @@
       "tier": "P3",
       "mmr_1v1": 740,
       "mmr_2v2": 775,
+      "playstyle": "flick_dribble",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.327,
         "GROUND_FLICK": 0.673
@@ -413,8 +792,21 @@
       "tuning": {
         "softmax_T": 1.43,
         "obs_delay_ticks": 7,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 700,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 3000,
+          "possession_dist": 420,
+          "possession_exit_dist": 600,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
         "calibrated": false
       }
     },
@@ -425,6 +817,11 @@
       "tier": "P3",
       "mmr_1v1": 740,
       "mmr_2v2": 775,
+      "playstyle": "counter_attacker",
+      "preferred_roles": [
+        "DEFENSE",
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.413,
         "GROUND_FLICK": 0.587
@@ -433,8 +830,24 @@
       "tuning": {
         "softmax_T": 1.43,
         "obs_delay_ticks": 7,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 550,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 2000,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -445,6 +858,10 @@
       "tier": "D1",
       "mmr_1v1": 800,
       "mmr_2v2": 835,
+      "playstyle": "shadow_defender",
+      "preferred_roles": [
+        "DEFENSE"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.206,
         "GROUND_FLICK": 0.278,
@@ -454,8 +871,24 @@
       "tuning": {
         "softmax_T": 1.39,
         "obs_delay_ticks": 6,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 36,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 600,
+          "aerial_min_boost": 50,
+          "defense_depth_y": 1500,
+          "defense_ball_nvy": -700,
+          "possession_dist": 260,
+          "possession_exit_dist": 400,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
+        "quirks": {
+          "boost_conservation": true
+        },
         "calibrated": false
       }
     },
@@ -466,6 +899,11 @@
       "tier": "D1",
       "mmr_1v1": 800,
       "mmr_2v2": 835,
+      "playstyle": "aggressive_ballchaser",
+      "preferred_roles": [
+        "GROUND",
+        "AERIAL"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.479,
         "GROUND_FLICK": 0.266,
@@ -475,8 +913,24 @@
       "tuning": {
         "softmax_T": 1.39,
         "obs_delay_ticks": 6,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 20,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 420,
+          "aerial_min_boost": 20,
+          "defense_depth_y": 3800,
+          "possession_dist": 360,
+          "possession_exit_dist": 500,
+          "priority": [
+            "GROUND",
+            "AERIAL",
+            "DEFENSE"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -487,6 +941,10 @@
       "tier": "D1",
       "mmr_1v1": 800,
       "mmr_2v2": 835,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.35,
         "GROUND_FLICK": 0.328,
@@ -496,8 +954,25 @@
       "tuning": {
         "softmax_T": 1.39,
         "obs_delay_ticks": 6,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -508,6 +983,11 @@
       "tier": "D2",
       "mmr_1v1": 875,
       "mmr_2v2": 915,
+      "playstyle": "counter_attacker",
+      "preferred_roles": [
+        "DEFENSE",
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.476,
         "GROUND_FLICK": 0.236,
@@ -517,8 +997,24 @@
       "tuning": {
         "softmax_T": 1.34,
         "obs_delay_ticks": 5,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 550,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 2000,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -529,6 +1025,10 @@
       "tier": "D2",
       "mmr_1v1": 875,
       "mmr_2v2": 915,
+      "playstyle": "aerial_mechanical",
+      "preferred_roles": [
+        "AERIAL"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.508,
         "GROUND_FLICK": 0.238,
@@ -538,8 +1038,21 @@
       "tuning": {
         "softmax_T": 1.34,
         "obs_delay_ticks": 5,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 300,
+          "aerial_min_boost": 25,
+          "defense_depth_y": 3000,
+          "possession_dist": 280,
+          "possession_exit_dist": 420,
+          "priority": [
+            "AERIAL",
+            "DEFENSE",
+            "GROUND"
+          ],
+          "kickoff_role": "AERIAL"
+        },
         "calibrated": false
       }
     },
@@ -550,6 +1063,8 @@
       "tier": "D3",
       "mmr_1v1": 920,
       "mmr_2v2": 995,
+      "playstyle": "balanced_allrounder",
+      "preferred_roles": [],
       "slot_weights": {
         "BASE_SUBRANK": 0.476,
         "GROUND_FLICK": 0.327,
@@ -561,6 +1076,13 @@
         "obs_delay_ticks": 5,
         "switch_hysteresis_ticks": 28,
         "airborne_lock": true,
+        "router": {
+          "priority": [
+            "DEFENSE",
+            "AERIAL",
+            "GROUND"
+          ]
+        },
         "calibrated": false
       }
     },
@@ -571,6 +1093,10 @@
       "tier": "D3",
       "mmr_1v1": 920,
       "mmr_2v2": 995,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.255,
         "GROUND_FLICK": 0.363,
@@ -580,8 +1106,25 @@
       "tuning": {
         "softmax_T": 1.3,
         "obs_delay_ticks": 5,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -592,6 +1135,10 @@
       "tier": "D3",
       "mmr_1v1": 920,
       "mmr_2v2": 995,
+      "playstyle": "aerial_mechanical",
+      "preferred_roles": [
+        "AERIAL"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.296,
         "GROUND_FLICK": 0.444,
@@ -601,8 +1148,21 @@
       "tuning": {
         "softmax_T": 1.3,
         "obs_delay_ticks": 5,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 300,
+          "aerial_min_boost": 25,
+          "defense_depth_y": 3000,
+          "possession_dist": 280,
+          "possession_exit_dist": 420,
+          "priority": [
+            "AERIAL",
+            "DEFENSE",
+            "GROUND"
+          ],
+          "kickoff_role": "AERIAL"
+        },
         "calibrated": false
       }
     },
@@ -613,6 +1173,11 @@
       "tier": "C1",
       "mmr_1v1": 995,
       "mmr_2v2": 1075,
+      "playstyle": "aggressive_ballchaser",
+      "preferred_roles": [
+        "GROUND",
+        "AERIAL"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.212,
         "GROUND_FLICK": 0.344,
@@ -622,9 +1187,25 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.26,
-        "obs_delay_ticks": 4,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 20,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 420,
+          "aerial_min_boost": 20,
+          "defense_depth_y": 3800,
+          "possession_dist": 360,
+          "possession_exit_dist": 500,
+          "priority": [
+            "GROUND",
+            "AERIAL",
+            "DEFENSE"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -635,6 +1216,10 @@
       "tier": "C1",
       "mmr_1v1": 995,
       "mmr_2v2": 1075,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.252,
         "GROUND_FLICK": 0.192,
@@ -644,9 +1229,26 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.26,
-        "obs_delay_ticks": 4,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -657,6 +1259,10 @@
       "tier": "C1",
       "mmr_1v1": 995,
       "mmr_2v2": 1075,
+      "playstyle": "flick_dribble",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.304,
         "GROUND_FLICK": 0.331,
@@ -666,9 +1272,22 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.26,
-        "obs_delay_ticks": 4,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 700,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 3000,
+          "possession_dist": 420,
+          "possession_exit_dist": 600,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
         "calibrated": false
       }
     },
@@ -679,6 +1298,11 @@
       "tier": "C2",
       "mmr_1v1": 1054,
       "mmr_2v2": 1195,
+      "playstyle": "counter_attacker",
+      "preferred_roles": [
+        "DEFENSE",
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.277,
         "GROUND_FLICK": 0.255,
@@ -688,9 +1312,25 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.21,
-        "obs_delay_ticks": 3,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 550,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 2000,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -701,6 +1341,10 @@
       "tier": "C2",
       "mmr_1v1": 1054,
       "mmr_2v2": 1195,
+      "playstyle": "shadow_defender",
+      "preferred_roles": [
+        "DEFENSE"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.289,
         "GROUND_FLICK": 0.209,
@@ -710,9 +1354,25 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.21,
-        "obs_delay_ticks": 3,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 36,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 600,
+          "aerial_min_boost": 50,
+          "defense_depth_y": 1500,
+          "defense_ball_nvy": -700,
+          "possession_dist": 260,
+          "possession_exit_dist": 400,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
+        "quirks": {
+          "boost_conservation": true
+        },
         "calibrated": false
       }
     },
@@ -723,6 +1383,11 @@
       "tier": "C2",
       "mmr_1v1": 1054,
       "mmr_2v2": 1195,
+      "playstyle": "aggressive_ballchaser",
+      "preferred_roles": [
+        "GROUND",
+        "AERIAL"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.184,
         "GROUND_FLICK": 0.237,
@@ -732,9 +1397,25 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.21,
-        "obs_delay_ticks": 3,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 20,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 420,
+          "aerial_min_boost": 20,
+          "defense_depth_y": 3800,
+          "possession_dist": 360,
+          "possession_exit_dist": 500,
+          "priority": [
+            "GROUND",
+            "AERIAL",
+            "DEFENSE"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "quirks": {
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -745,6 +1426,10 @@
       "tier": "C3",
       "mmr_1v1": 1100,
       "mmr_2v2": 1315,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.211,
         "GROUND_FLICK": 0.273,
@@ -754,9 +1439,31 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.17,
-        "obs_delay_ticks": 3,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
+        "router_1v1": {
+          "possession_dist": 180,
+          "possession_exit_dist": 260,
+          "kickoff_role": null
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -767,6 +1474,11 @@
       "tier": "C3",
       "mmr_1v1": 1100,
       "mmr_2v2": 1315,
+      "playstyle": "counter_attacker",
+      "preferred_roles": [
+        "DEFENSE",
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.17,
         "GROUND_FLICK": 0.277,
@@ -776,9 +1488,25 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.17,
-        "obs_delay_ticks": 3,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 550,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 2000,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
+        "quirks": {
+          "boost_conservation": true,
+          "aggression_boost_bias": true
+        },
         "calibrated": false
       }
     },
@@ -789,6 +1517,10 @@
       "tier": "C3",
       "mmr_1v1": 1100,
       "mmr_2v2": 1315,
+      "playstyle": "aerial_mechanical",
+      "preferred_roles": [
+        "AERIAL"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.218,
         "GROUND_FLICK": 0.403,
@@ -798,9 +1530,27 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.17,
-        "obs_delay_ticks": 3,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 300,
+          "aerial_min_boost": 25,
+          "defense_depth_y": 3000,
+          "possession_dist": 280,
+          "possession_exit_dist": 420,
+          "priority": [
+            "AERIAL",
+            "DEFENSE",
+            "GROUND"
+          ],
+          "kickoff_role": "AERIAL"
+        },
+        "router_1v1": {
+          "aerial_ball_z": 650,
+          "aerial_min_boost": 45,
+          "kickoff_role": null
+        },
         "calibrated": false
       }
     },
@@ -811,6 +1561,8 @@
       "tier": "GC1",
       "mmr_1v1": 1175,
       "mmr_2v2": 1435,
+      "playstyle": "balanced_allrounder",
+      "preferred_roles": [],
       "slot_weights": {
         "BASE_SUBRANK": 0.243,
         "GROUND_FLICK": 0.182,
@@ -821,9 +1573,16 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.13,
-        "obs_delay_ticks": 2,
+        "obs_delay_ticks": 0,
         "switch_hysteresis_ticks": 28,
         "airborne_lock": true,
+        "router": {
+          "priority": [
+            "DEFENSE",
+            "AERIAL",
+            "GROUND"
+          ]
+        },
         "calibrated": false
       }
     },
@@ -834,6 +1593,10 @@
       "tier": "GC1",
       "mmr_1v1": 1175,
       "mmr_2v2": 1435,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.237,
         "GROUND_FLICK": 0.156,
@@ -844,9 +1607,22 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.13,
-        "obs_delay_ticks": 2,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
         "calibrated": false
       }
     },
@@ -857,6 +1633,10 @@
       "tier": "GC1",
       "mmr_1v1": 1175,
       "mmr_2v2": 1435,
+      "playstyle": "aerial_mechanical",
+      "preferred_roles": [
+        "AERIAL"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.201,
         "GROUND_FLICK": 0.28,
@@ -867,9 +1647,22 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.13,
-        "obs_delay_ticks": 2,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 300,
+          "aerial_min_boost": 25,
+          "defense_depth_y": 3000,
+          "possession_dist": 280,
+          "possession_exit_dist": 420,
+          "priority": [
+            "AERIAL",
+            "DEFENSE",
+            "GROUND"
+          ],
+          "kickoff_role": "AERIAL"
+        },
         "calibrated": false
       }
     },
@@ -880,6 +1673,11 @@
       "tier": "GC2",
       "mmr_1v1": 1224,
       "mmr_2v2": 1575,
+      "playstyle": "aggressive_ballchaser",
+      "preferred_roles": [
+        "GROUND",
+        "AERIAL"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.27,
         "GROUND_FLICK": 0.146,
@@ -890,9 +1688,22 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.09,
-        "obs_delay_ticks": 1,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 20,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 420,
+          "aerial_min_boost": 20,
+          "defense_depth_y": 3800,
+          "possession_dist": 360,
+          "possession_exit_dist": 500,
+          "priority": [
+            "GROUND",
+            "AERIAL",
+            "DEFENSE"
+          ],
+          "kickoff_role": "GROUND"
+        },
         "calibrated": false
       }
     },
@@ -903,6 +1714,10 @@
       "tier": "GC2",
       "mmr_1v1": 1224,
       "mmr_2v2": 1575,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.111,
         "GROUND_FLICK": 0.266,
@@ -913,9 +1728,22 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.09,
-        "obs_delay_ticks": 1,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
         "calibrated": false
       }
     },
@@ -926,6 +1754,10 @@
       "tier": "GC3",
       "mmr_1v1": 1284,
       "mmr_2v2": 1715,
+      "playstyle": "flick_dribble",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.118,
         "GROUND_FLICK": 0.226,
@@ -936,9 +1768,22 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.04,
-        "obs_delay_ticks": 1,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 700,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 3000,
+          "possession_dist": 420,
+          "possession_exit_dist": 600,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
         "calibrated": false
       }
     },
@@ -949,6 +1794,11 @@
       "tier": "GC3",
       "mmr_1v1": 1284,
       "mmr_2v2": 1715,
+      "playstyle": "counter_attacker",
+      "preferred_roles": [
+        "DEFENSE",
+        "GROUND"
+      ],
       "slot_weights": {
         "BASE_SUBRANK": 0.215,
         "GROUND_FLICK": 0.123,
@@ -959,9 +1809,21 @@
       "bot_binding": null,
       "tuning": {
         "softmax_T": 1.04,
-        "obs_delay_ticks": 1,
-        "switch_hysteresis_ticks": 28,
+        "obs_delay_ticks": 0,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 550,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 2000,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
         "calibrated": false
       }
     },
@@ -972,6 +1834,10 @@
       "tier": "SSL",
       "mmr_1v1": 1342,
       "mmr_2v2": 1863,
+      "playstyle": "shadow_defender",
+      "preferred_roles": [
+        "DEFENSE"
+      ],
       "slot_weights": {
         "GROUND_FLICK": 0.22,
         "AERIAL_RESET": 0.145,
@@ -982,8 +1848,21 @@
       "tuning": {
         "softmax_T": 1.0,
         "obs_delay_ticks": 0,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 36,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 600,
+          "aerial_min_boost": 50,
+          "defense_depth_y": 1500,
+          "defense_ball_nvy": -700,
+          "possession_dist": 260,
+          "possession_exit_dist": 400,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
         "calibrated": false
       }
     },
@@ -994,6 +1873,11 @@
       "tier": "SSL",
       "mmr_1v1": 1342,
       "mmr_2v2": 1863,
+      "playstyle": "aggressive_ballchaser",
+      "preferred_roles": [
+        "GROUND",
+        "AERIAL"
+      ],
       "slot_weights": {
         "GROUND_FLICK": 0.365,
         "AERIAL_RESET": 0.125,
@@ -1004,8 +1888,21 @@
       "tuning": {
         "softmax_T": 1.0,
         "obs_delay_ticks": 0,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 20,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 420,
+          "aerial_min_boost": 20,
+          "defense_depth_y": 3800,
+          "possession_dist": 360,
+          "possession_exit_dist": 500,
+          "priority": [
+            "GROUND",
+            "AERIAL",
+            "DEFENSE"
+          ],
+          "kickoff_role": "GROUND"
+        },
         "calibrated": false
       }
     },
@@ -1016,6 +1913,10 @@
       "tier": "SSL",
       "mmr_1v1": 1342,
       "mmr_2v2": 1863,
+      "playstyle": "demo_disruptor",
+      "preferred_roles": [
+        "GROUND"
+      ],
       "slot_weights": {
         "GROUND_FLICK": 0.309,
         "AERIAL_RESET": 0.259,
@@ -1026,8 +1927,21 @@
       "tuning": {
         "softmax_T": 1.0,
         "obs_delay_ticks": 0,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 24,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 500,
+          "aerial_min_boost": 30,
+          "defense_depth_y": 2800,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "GROUND",
+            "DEFENSE",
+            "AERIAL"
+          ],
+          "kickoff_role": "GROUND"
+        },
         "calibrated": false
       }
     },
@@ -1038,6 +1952,11 @@
       "tier": "SSL",
       "mmr_1v1": 1342,
       "mmr_2v2": 1863,
+      "playstyle": "counter_attacker",
+      "preferred_roles": [
+        "DEFENSE",
+        "GROUND"
+      ],
       "slot_weights": {
         "GROUND_FLICK": 0.289,
         "AERIAL_RESET": 0.129,
@@ -1048,8 +1967,20 @@
       "tuning": {
         "softmax_T": 1.0,
         "obs_delay_ticks": 0,
-        "switch_hysteresis_ticks": 28,
+        "switch_hysteresis_ticks": 32,
         "airborne_lock": true,
+        "router": {
+          "aerial_ball_z": 550,
+          "aerial_min_boost": 45,
+          "defense_depth_y": 2000,
+          "possession_dist": 300,
+          "possession_exit_dist": 440,
+          "priority": [
+            "DEFENSE",
+            "GROUND",
+            "AERIAL"
+          ]
+        },
         "calibrated": false
       }
     }

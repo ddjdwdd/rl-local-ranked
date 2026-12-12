@@ -1,0 +1,49 @@
+{
+ "_doc": "Bot cosmetics (user 2026-12-11). Item ids: data/rl_data/items.csv. Pro-style picks = common pattern of pro Octane/Fennec presets (TW/black body, clean decal, painted wheels, plain boost, no topper/antenna/flag, standard trail); exact per-pro presets are only published as videos, not text.",
+ "presets": {
+  "random_until": "P2", "random_prob": 0.20, "random_prob_ssl": 0.05,
+  "octane_share": 0.30, "fennec_share": 0.50
+ },
+ "octane_hitbox_bodies": {
+  "_source": "Epic support 'Rocket League Car Hitboxes', Octane section, read 2026-12-11; console exclusives (Armadillo, Hogsticker, Sweet Tooth, Mario/Luigi NSR) left out (PC game); Dark Knight Tumbler not in items.csv",
+  "ids": [5547, 21, 10896, 10897, 1623, 12104, 5361, 2949, 4284, 11603, 5713, 6939, 26, 607, 4906, 5039, 7947, 7948, 5951, 2919, 11314, 1172, 4318, 4319, 4320, 23, 1568, 5020, 5837, 12105, 1475, 25, 1300, 404, 10900, 10901, 402, 1295, 1478, 2853, 8806, 8807, 1533, 8383, 523]
+ },
+ "pro": {
+  "body": {"octane": 23, "fennec": 4284},
+  "decals": {
+   "octane": [0, 306, 303, 1062, 7079, 1532],
+   "fennec": [0, 4286, 4292, 4382, 4997],
+   "universal": [1684, 2854, 4989, 3854, 5953, 2966]
+  },
+  "universal_decal_prob": 0.35,
+  "wheels": [1580, 363, 386, 1661, 376, 1423, 1656, 5304, 2819, 1627, 359],
+  "boosts": [63, 53, 45, 62, 32, 1542, 1736, 52],
+  "body_paints": [12, 12, 3, 3, 0, 11],
+  "_paints": "0 none, 3 Black, 11 Grey, 12 Titanium White (rlbotgui paint table)",
+  "schemes": ["black_accent", "white_accent", "grey_accent", "team_dark_accent"]
+ },
+ "accent_colors": {"white": 0, "grey": 75, "black": 90,
+                   "team_dark": {"blue": [98, 99, 100], "orange": [91, 92, 93]}},
+ "banners": {
+  "rank_prob": 0.5, "f2p_share": 0.75,
+  "_doc": "rank banners that exist in items.csv; pre-F2P S5/S7/S14, F2P S8/S15/S21 (asset s22 is named 'S21'). SSL only F2P.",
+  "pre_f2p": {
+   "Bronze": [2566, 2631, 3002, 5277], "Silver": [2572, 2637, 3008, 5283], "Gold": [2569, 2634, 3005, 5280],
+   "Platinum": [2571, 2636, 3007, 5282], "Diamond": [2568, 2633, 3004, 5279], "Champion": [2567, 2632, 3003, 5278],
+   "GrandChampion": [2583, 2635, 3006, 5281]
+  },
+  "f2p": {
+   "Bronze": [8506, 10866, 12460], "Silver": [8512, 10872, 12466], "Gold": [8509, 10869, 12463],
+   "Platinum": [8511, 10871, 12465], "Diamond": [8508, 10868, 12462], "Champion": [8507, 10867, 12461],
+   "GrandChampion": [8510, 10870, 12464], "SupersonicLegend": [8513, 10873, 12467]
+  }
+ },
+ "titles": {
+  "ranked_prob": 0.75, "f2p_seasons": [1, 23],
+  "gc_title_prob": {"C1": 0.0, "C2": 0.03, "C3": 0.06, "GC1": 0.09, "GC2": 0.12, "GC3": 0.15, "SSL": 0.15},
+  "random_exclude_categories": ["Developer", "Helper", "RLCS_Champion", "RLCS_Challenger", "Champion", "World_Cup_Gold",
+                                "Community_Spotlight", "Community_Spotlight_Creator", "TopRank_Purple", "TopRank_YellowAndPurple",
+                                "SZN_1_Red", "SZN_1_White", "AutoTour_Completed", "AutoTour_CompletedGC",
+                                "AutoTour_CompletedSuperSonicLegend_1", "AutoTour_CompletedSuperSonicLegend_2"]
+ }
+}

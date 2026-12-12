@@ -1,0 +1,7326 @@
+{
+"source": "RL WebCache /v2/Config/BattleCars (PlayerTitleConfig), copied 2026-12-11",
+"Titles": [
+{
+"ID": "CRL_Analyst",
+"Category": "Helper",
+"Text": "CRL Analyst"
+},
+{
+"ID": "CRL_Season_1_Champion",
+"Category": "Champion",
+"Text": "CRL Season 1 Champion"
+},
+{
+"ID": "CRL_Season_1_Elite",
+"Category": "Champion",
+"Text": "CRL Season 1 Elite"
+},
+{
+"ID": "Developer",
+"Category": "Developer",
+"Text": "Developer"
+},
+{
+"ID": "DreamHack_Champion",
+"Category": "Champion",
+"Text": "DreamHack Champion"
+},
+{
+"ID": "Eleague_Cup_Champion",
+"Category": "Champion",
+"Text": "ELEAGUE Cup Champion"
+},
+{
+"ID": "ESLMonthlyChampion",
+"Category": "Champion",
+"Text": "ESL Monthly Champion"
+},
+{
+"ID": "ESLMonthlyElite",
+"Category": "Champion",
+"Text": "ESL Monthly Elite"
+},
+{
+"ID": "FirstRocketeer",
+"Category": "Champion",
+"Text": "First Rocketeer"
+},
+{
+"ID": "MLGSeason1Champion",
+"Category": "Champion",
+"Text": "MLG Season 1 Champion"
+},
+{
+"ID": "MLGSeason1Elite",
+"Category": "Champion",
+"Text": "MLG Season 1 Elite"
+},
+{
+"ID": "Moderator",
+"Category": "Helper",
+"Text": "Moderator"
+},
+{
+"ID": "PaxChampion",
+"Category": "Champion",
+"Text": "PAX Champion"
+},
+{
+"ID": "RLCS_01_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 1 Contender"
+},
+{
+"ID": "RLCS_01_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 1 Elite"
+},
+{
+"ID": "RLCS_01_Grand_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 1 Grand Finalist"
+},
+{
+"ID": "RLCS_01_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 1 World Champion"
+},
+{
+"ID": "RLCS_02_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 2 Contender"
+},
+{
+"ID": "RLCS_02_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 2 Elite"
+},
+{
+"ID": "RLCS_02_Grand_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 2 Grand Finalist"
+},
+{
+"ID": "RLCS_02_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 2 World Champion"
+},
+{
+"ID": "RLCS_03_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 3 Contender"
+},
+{
+"ID": "RLCS_03_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 3 Elite"
+},
+{
+"ID": "RLCS_03_Grand_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 3 Grand Finalist"
+},
+{
+"ID": "RLCS_03_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 3 World Champion"
+},
+{
+"ID": "RLCS_04_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 4 Contender"
+},
+{
+"ID": "RLCS_04_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 4 Elite"
+},
+{
+"ID": "RLCS_04_Grand_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 4 Grand Finalist"
+},
+{
+"ID": "RLCS_04_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 4 World Champion"
+},
+{
+"ID": "RLCS_05_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 5 Contender"
+},
+{
+"ID": "RLCS_05_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 5 Elite"
+},
+{
+"ID": "RLCS_05_Grand_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 5 Grand Finalist"
+},
+{
+"ID": "RLCS_05_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 5 World Champion"
+},
+{
+"ID": "RLCS_Analyst",
+"Category": "Helper",
+"Text": "RLCS Analyst"
+},
+{
+"ID": "RLRS_01_Challenger",
+"Category": "RLCS_Champion",
+"Text": "Rival Series Season 1 Challenger"
+},
+{
+"ID": "RLRS_02_Challenger",
+"Category": "RLCS_Champion",
+"Text": "Rival Series Season 2 Challenger"
+},
+{
+"ID": "Season2GrandChampion",
+"Category": "Champion",
+"Text": "Season 2 Grand Champion"
+},
+{
+"ID": "Season3GrandChampion",
+"Category": "Champion",
+"Text": "Season 3 Grand Champion"
+},
+{
+"ID": "Season4GrandChampion",
+"Category": "Champion",
+"Text": "Season 4 Grand Champion"
+},
+{
+"ID": "Season5GrandChampion",
+"Category": "Champion",
+"Text": "Season 5 Grand Champion"
+},
+{
+"ID": "Season6GrandChampion",
+"Category": "Champion",
+"Text": "Season 6 Grand Champion"
+},
+{
+"ID": "Season7GrandChampion",
+"Category": "Champion",
+"Text": "Season 7 Grand Champion"
+},
+{
+"ID": "Season8GrandChampion",
+"Category": "Champion",
+"Text": "Season 8 Grand Champion"
+},
+{
+"ID": "The_Pigeon_Man",
+"Category": "Helper",
+"Text": "The Pigeon Man"
+},
+{
+"ID": "Wet_Art_Man",
+"Category": "Helper",
+"Text": "Wet Art Man"
+},
+{
+"ID": "Throwdown_ANZ_Champion",
+"Category": "Champion",
+"Text": "Throwdown ANZ Champion"
+},
+{
+"ID": "UORL_Champion",
+"Category": "Champion",
+"Text": "Universal Open Champion"
+},
+{
+"ID": "X_Games_Champion",
+"Category": "Champion",
+"Text": "X GAMES Champion"
+},
+{
+"ID": "XP_Veteran",
+"Text": "Veteran"
+},
+{
+"ID": "XP_Expert",
+"Text": "Expert"
+},
+{
+"ID": "XP_Master",
+"Text": "Master"
+},
+{
+"ID": "XP_Legend",
+"Text": "Legend"
+},
+{
+"ID": "XP_Rocketeer",
+"Text": "Rocketeer"
+},
+{
+"ID": "XP_EliteChallenger",
+"Text": "Elite Challenger"
+},
+{
+"ID": "XP_AllStar",
+"Text": "All-Star"
+},
+{
+"ID": "XP_Superstar",
+"Text": "Superstar"
+},
+{
+"ID": "XP_SupremeRival",
+"Text": "Supreme Rival"
+},
+{
+"ID": "XP_TranscendentMaster",
+"Text": "Transcendent Master"
+},
+{
+"ID": "XP_SupersonicLegend",
+"Text": "Legendary Nemesis"
+},
+{
+"ID": "XP_UltimateBaller",
+"Text": "Ultimate Baller"
+},
+{
+"ID": "XP_RocketeerElite",
+"Text": "Rocketeer Elite"
+},
+{
+"ID": "XP_RocketDemigod",
+"Text": "Rocket Demigod"
+},
+{
+"ID": "RP1_CrossbarHero",
+"Text": "Crossbar Hero"
+},
+{
+"ID": "RP1_SaltMiner",
+"Text": "Salt Miner"
+},
+{
+"ID": "RP1_TheFabulous",
+"Text": "The Fabulous"
+},
+{
+"ID": "RP1_TradeMinister",
+"Text": "Trade Minister"
+},
+{
+"ID": "RP1_TheCalculator",
+"Text": "The Calculator"
+},
+{
+"ID": "RP1_CaptainClutch",
+"Text": "Captain Clutch"
+},
+{
+"ID": "RP1_BallChaser",
+"Text": "Ball Chaser"
+},
+{
+"ID": "RP1_QuickChatChampion",
+"Text": "Quick Chat Champion"
+},
+{
+"ID": "RP1_Sherpa",
+"Text": "Sherpa"
+},
+{
+"ID": "RP1_AbsoluteMadman",
+"Text": "Absolute Madman"
+},
+{
+"ID": "RP1_TacticalWhiffer",
+"Text": "Tactical Whiffer"
+},
+{
+"ID": "RP1_Skylord",
+"Text": "Skylord"
+},
+{
+"ID": "SE_DemolitionDemon",
+"Text": "Demolition Demon"
+},
+{
+"ID": "RLCS_06_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 6 Contender"
+},
+{
+"ID": "RLCS_06_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 6 Elite"
+},
+{
+"ID": "RLCS_06_Grand_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 6 Grand Finalist"
+},
+{
+"ID": "RLCS_06_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 6 World Champion"
+},
+{
+"ID": "Renegade_Cup_Champion",
+"Category": "Champion",
+"Text": "Renegade Cup Champion"
+},
+{
+"ID": "Renegade_Cup_Elite",
+"Category": "Champion",
+"Text": "Renegade Cup Elite"
+},
+{
+"ID": "Renegade_Cup_Monthly_Winner",
+"Category": "Champion",
+"Text": "Renegade Cup Monthly Winner"
+},
+{
+"ID": "RLRS_03_Challenger",
+"Category": "RLCS_Champion",
+"Text": "Rival Series Season 3 Challenger"
+},
+{
+"ID": "Rival_Series_Analyst",
+"Category": "Helper",
+"Text": "Rival Series Analyst"
+},
+{
+"ID": "CRL_Season_2_Champion",
+"Category": "Champion",
+"Text": "CRL Season 2 Champion"
+},
+{
+"ID": "CRL_Season_2_Elite",
+"Category": "Champion",
+"Text": "CRL Season 2 Elite"
+},
+{
+"ID": "CRL_02_Contender",
+"Category": "Champion",
+"Text": "CRL Season 2 Contender"
+},
+{
+"ID": "Rockets_Engaged",
+"Category": "Helper",
+"Text": "Rockets Engaged"
+},
+{
+"ID": "SE_PeppermintPowerhouse",
+"Text": "Peppermint Powerhouse"
+},
+{
+"ID": "RP2_WallCrawler",
+"Text": "Wall-Crawler"
+},
+{
+"ID": "RP2_BoostHog",
+"Text": "Boost Hog"
+},
+{
+"ID": "RP2_Leadfoot",
+"Text": "Leadfoot"
+},
+{
+"ID": "RP2_ReliableRotator",
+"Text": "Reliable Rotator"
+},
+{
+"ID": "RP2_BackseatDriver",
+"Text": "Backseat Driver"
+},
+{
+"ID": "RP2_MotorManiac",
+"Text": "Motor Maniac"
+},
+{
+"ID": "RP2_SpeedDemon",
+"Text": "Speed Demon"
+},
+{
+"ID": "RP2_BlastJockey",
+"Text": "Blast Jockey"
+},
+{
+"ID": "RP2_TheCollector",
+"Text": "The Collector"
+},
+{
+"ID": "RP2_ProfessorOfPhysics",
+"Text": "Professor of Physics"
+},
+{
+"ID": "RP2_SpinningCarWizard",
+"Text": "Spinning Car Wizard"
+},
+{
+"ID": "RP2_TheInsane",
+"Text": "The Insane"
+},
+{
+"ID": "S9_Grand_Champion_Rumble",
+"Category": "Champion",
+"Text": "Season 9 RNG Champ"
+},
+{
+"ID": "S9_Grand_Champion_Dropshot",
+"Category": "Champion",
+"Text": "Season 9 Floor Destroyer"
+},
+{
+"ID": "S9_Grand_Champion_SnowDay",
+"Category": "Champion",
+"Text": "Season 9 Blizzard Wizard"
+},
+{
+"ID": "S9_Grand_Champion_Hoops",
+"Category": "Champion",
+"Text": "Season 9 Dunk Master"
+},
+{
+"ID": "Season9GrandChampion",
+"Category": "Champion",
+"Text": "Season 9 Grand Champion"
+},
+{
+"ID": "RP3_Floater",
+"Text": "Floater"
+},
+{
+"ID": "RP3_Goaltender",
+"Text": "Goaltender"
+},
+{
+"ID": "RP3_WildCard",
+"Text": "Wild Card"
+},
+{
+"ID": "RP3_Wheeler",
+"Text": "Wheeler"
+},
+{
+"ID": "RP3_TheAccelerator",
+"Text": "The Accelerator"
+},
+{
+"ID": "RP3_TheFearless",
+"Text": "The Fearless"
+},
+{
+"ID": "RP3_Reckless",
+"Text": "Reckless"
+},
+{
+"ID": "RP3_SundayDriver",
+"Text": "Sunday Driver"
+},
+{
+"ID": "RP3_Ballistic",
+"Text": "Ballistic"
+},
+{
+"ID": "RP3_Steamroller",
+"Text": "Steamroller"
+},
+{
+"ID": "RP3_Showboat",
+"Text": "Showboat"
+},
+{
+"ID": "FR_4DChessmaster",
+"Text": "4D Chess Master"
+},
+{
+"ID": "FR_TiltDetector",
+"Text": "Tilt Detector"
+},
+{
+"ID": "Season10GrandChampion",
+"Category": "Champion",
+"Text": "Season 10 Grand Champion"
+},
+{
+"ID": "S10_Grand_Champion_Rumble",
+"Category": "Champion",
+"Text": "Season 10 RNG Champ"
+},
+{
+"ID": "S10_Grand_Champion_Dropshot",
+"Category": "Champion",
+"Text": "Season 10 Floor Destroyer"
+},
+{
+"ID": "S10_Grand_Champion_SnowDay",
+"Category": "Champion",
+"Text": "Season 10 Blizzard Wizard"
+},
+{
+"ID": "S10_Grand_Champion_Hoops",
+"Category": "Champion",
+"Text": "Season 10 Dunk Master"
+},
+{
+"ID": "SE_CouchPotato",
+"Text": "Couch Potato"
+},
+{
+"ID": "CRL_03_SpringChampion",
+"Category": "Champion",
+"Text": "CRL Spring Champion"
+},
+{
+"ID": "CRL_03_SpringElite",
+"Category": "Champion",
+"Text": "CRL Spring Elite"
+},
+{
+"ID": "CRL_03_SpringContender",
+"Category": "Champion",
+"Text": "CRL Spring Contender"
+},
+{
+"ID": "CRL_03_FallChampion",
+"Category": "Champion",
+"Text": "CRL Fall Champion"
+},
+{
+"ID": "CRL_03_FallElite",
+"Category": "Champion",
+"Text": "CRL Fall Elite"
+},
+{
+"ID": "CRL_03_FallContender",
+"Category": "Champion",
+"Text": "CRL Fall Contender"
+},
+{
+"ID": "RLRS_04_Challenger",
+"Category": "RLCS_Champion",
+"Text": "Rival Series Season 4 Challenger"
+},
+{
+"ID": "RLCS_07_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 7 Contender"
+},
+{
+"ID": "RLCS_07_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 7 Elite"
+},
+{
+"ID": "RLCS_07_Grand_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 7 Grand Finalist"
+},
+{
+"ID": "RLCS_07_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 7 World Champion"
+},
+{
+"ID": "Season11GrandChampion",
+"Category": "Champion",
+"Text": "Season 11 Grand Champion"
+},
+{
+"ID": "S11_Grand_Champion_Rumble",
+"Category": "Champion",
+"Text": "Season 11 RNG Champ"
+},
+{
+"ID": "S11_Grand_Champion_Dropshot",
+"Category": "Champion",
+"Text": "Season 11 Floor Destroyer"
+},
+{
+"ID": "S11_Grand_Champion_SnowDay",
+"Category": "Champion",
+"Text": "Season 11 Blizzard Wizard"
+},
+{
+"ID": "S11_Grand_Champion_Hoops",
+"Category": "Champion",
+"Text": "Season 11 Dunk Master"
+},
+{
+"ID": "RP4_QuickStudy",
+"Text": "Quick Study"
+},
+{
+"ID": "RP4_TheMagnificent",
+"Text": "The Magnificent"
+},
+{
+"ID": "RP4_DriftKing",
+"Text": "Drift King"
+},
+{
+"ID": "RP4_RankAmateur",
+"Text": "Rank Amateur"
+},
+{
+"ID": "RP4_SonicChaser",
+"Text": "Sonic Chaser"
+},
+{
+"ID": "RP4_FlipLord",
+"Text": "Flip Lord"
+},
+{
+"ID": "RP4_Trailblazer",
+"Text": "Trailblazer"
+},
+{
+"ID": "RP4_DeftDefender",
+"Text": "Deft Defender"
+},
+{
+"ID": "RP4_SureStriker",
+"Text": "Sure Striker"
+},
+{
+"ID": "BTS_Champion",
+"Category": "Champion",
+"Text": "Rocket League Summit Champion"
+},
+{
+"ID": "Rocket_Husband",
+"Category": "Helper",
+"Text": "Rocket Husband"
+},
+{
+"ID": "Rocket_Wife",
+"Category": "Helper",
+"Text": "Rocket Wife"
+},
+{
+"ID": "FR_BackboardBaller",
+"Text": "Backboard Baller"
+},
+{
+"ID": "FR_MidfieldMagician",
+"Text": "Midfield Magician"
+},
+{
+"ID": "SE_DEMOgorgon",
+"Text": "DEMOgorgon"
+},
+{
+"ID": "SE_SilentKnight",
+"Text": "Silent Knight"
+},
+{
+"ID": "SE_RatRace",
+"Text": "Rat Racer"
+},
+{
+"ID": "RP5_Animator",
+"Text": "Animator"
+},
+{
+"ID": "RP5_SpeedChaser",
+"Text": "Speed Chaser"
+},
+{
+"ID": "RP5_ShotNinja",
+"Text": "Shot Ninja"
+},
+{
+"ID": "RP5_SoccerSenpai",
+"Text": "Soccer Senpai"
+},
+{
+"ID": "RP5_DriftQueen",
+"Text": "Drift Queen"
+},
+{
+"ID": "RP5_TheFantastic",
+"Text": "The Fantastic"
+},
+{
+"ID": "RP5_Juggler",
+"Text": "Juggler"
+},
+{
+"ID": "RP5_ChipChamp",
+"Text": "Chip Champ"
+},
+{
+"ID": "RP5_OGPlayer",
+"Text": "OG Player"
+},
+{
+"ID": "RP5_Committed",
+"Text": "Committed"
+},
+{
+"ID": "SE_DiscJockey",
+"Text": "Disc Jockey"
+},
+{
+"ID": "Season12GrandChampion",
+"Category": "Champion",
+"Text": "Season 12 Grand Champion"
+},
+{
+"ID": "S12_Grand_Champion_Rumble",
+"Category": "Champion",
+"Text": "Season 12 RNG Champ"
+},
+{
+"ID": "S12_Grand_Champion_Dropshot",
+"Category": "Champion",
+"Text": "Season 12 Floor Destroyer"
+},
+{
+"ID": "S12_Grand_Champion_SnowDay",
+"Category": "Champion",
+"Text": "Season 12 Blizzard Wizard"
+},
+{
+"ID": "S12_Grand_Champion_Hoops",
+"Category": "Champion",
+"Text": "Season 12 Dunk Master"
+},
+{
+"ID": "Helping_Hand",
+"Text": "Helping Hand"
+},
+{
+"ID": "RLRS_05_Challenger",
+"Category": "RLCS_Champion",
+"Text": "Rival Series Season 5 Challenger"
+},
+{
+"ID": "RLCS_08_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 8 Contender"
+},
+{
+"ID": "RLCS_08_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 8 Elite"
+},
+{
+"ID": "RLCS_08_Grand_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 8 Grand Finalist"
+},
+{
+"ID": "RLCS_08_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 8 World Champion"
+},
+{
+"ID": "Season13GrandChampion",
+"Category": "Champion",
+"Text": "Season 13 Grand Champion"
+},
+{
+"ID": "S13_Grand_Champion_Rumble",
+"Category": "Champion",
+"Text": "Season 13 RNG Champ"
+},
+{
+"ID": "S13_Grand_Champion_Dropshot",
+"Category": "Champion",
+"Text": "Season 13 Floor Destroyer"
+},
+{
+"ID": "S13_Grand_Champion_SnowDay",
+"Category": "Champion",
+"Text": "Season 13 Blizzard Wizard"
+},
+{
+"ID": "S13_Grand_Champion_Hoops",
+"Category": "Champion",
+"Text": "Season 13 Dunk Master"
+},
+{
+"ID": "Est_2015",
+"Text": "EST. 2015"
+},
+{
+"ID": "Est_2016",
+"Text": "EST. 2016"
+},
+{
+"ID": "Est_2017",
+"Text": "EST. 2017"
+},
+{
+"ID": "Est_2018",
+"Text": "EST. 2018"
+},
+{
+"ID": "Est_2019",
+"Text": "EST. 2019"
+},
+{
+"ID": "Est_2020",
+"Text": "EST. 2020"
+},
+{
+"ID": "AutoTour_01_Bronze_1",
+"Text": "S1 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S1 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_Silver_1",
+"Text": "S1 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S1 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_Gold_1",
+"Text": "S1 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S1 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_Platinum_1",
+"Text": "S1 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S1 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_Diamond_1",
+"Text": "S1 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S1 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_Champion_1",
+"Text": "S1 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S1 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_GrandChampion_1",
+"Text": "S1 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S1 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S1 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_01_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S1 {Legend} Tournament Winner"
+},
+{
+"ID": "RP6_Technician",
+"Text": "Technician"
+},
+{
+"ID": "RP6_Thriller",
+"Text": "Thriller"
+},
+{
+"ID": "RP6_TroubleShooter",
+"Text": "Trouble Shooter"
+},
+{
+"ID": "RP6_TheMercurial",
+"Text": "The Mercurial"
+},
+{
+"ID": "RP6_VirtualRealist",
+"Text": "Virtual Realist"
+},
+{
+"ID": "RP6_Soloist",
+"Text": "Soloist"
+},
+{
+"ID": "RP6_NetWorker",
+"Text": "Net Worker"
+},
+{
+"ID": "RP6_StreetSamurai",
+"Text": "Dirtsider"
+},
+{
+"ID": "RP6_Duelist",
+"Text": "Duelist"
+},
+{
+"ID": "RP6_Fliptastic",
+"Text": "Fliptastic"
+},
+{
+"ID": "RP6_Maestro",
+"Text": "Maestro"
+},
+{
+"ID": "FR_Airhead",
+"Text": "Airhead"
+},
+{
+"ID": "2Time_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "2-Time World Champion"
+},
+{
+"ID": "3Time_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "3-Time World Champion"
+},
+{
+"ID": "4Time_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "4-Time World Champion"
+},
+{
+"ID": "5Time_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "5-Time World Champion"
+},
+{
+"ID": "RP7_FifthWheel",
+"Text": "Fifth Wheel"
+},
+{
+"ID": "RP7_Gearshifter",
+"Text": "Gearshifter"
+},
+{
+"ID": "RP7_Throwback",
+"Text": "Throwback"
+},
+{
+"ID": "RP7_Cross_Platformer",
+"Text": "Cross-Platformer"
+},
+{
+"ID": "RP7_SupersonicAcrobat",
+"Text": "Supersonic Acrobat"
+},
+{
+"ID": "RP7_Renegade",
+"Text": "Renegade"
+},
+{
+"ID": "RP7_FreeSpirit",
+"Text": "Free Spirit"
+},
+{
+"ID": "RP7_RocketRookie",
+"Text": "Rocket Rookie"
+},
+{
+"ID": "RP7_Carpooler",
+"Text": "Carpooler"
+},
+{
+"ID": "RP8_ProspectElite",
+"Text": "Prospect Elite"
+},
+{
+"ID": "RP7_Passtronaut",
+"Text": "Passtronaut"
+},
+{
+"ID": "RLRS_06_Challenger",
+"Category": "RLCS_Champion",
+"Text": "Rival Series Season 6 Challenger"
+},
+{
+"ID": "RLCS_09_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 9 Contender"
+},
+{
+"ID": "RLCS_09_NA_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 9 NA Champion"
+},
+{
+"ID": "RLCS_09_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 9 Elite"
+},
+{
+"ID": "RLCS_09_EU_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Season 9 EU Champion"
+},
+{
+"ID": "SE_Long_Time_Fan",
+"Text": "Longtime Fan"
+},
+{
+"ID": "Season14GrandChampion",
+"Category": "Champion",
+"Text": "Season 14 Grand Champion"
+},
+{
+"ID": "S14_Grand_Champion_Rumble",
+"Category": "Champion",
+"Text": "Season 14 RNG Champ"
+},
+{
+"ID": "S14_Grand_Champion_Dropshot",
+"Category": "Champion",
+"Text": "Season 14 Floor Destroyer"
+},
+{
+"ID": "S14_Grand_Champion_SnowDay",
+"Category": "Champion",
+"Text": "Season 14 Blizzard Wizard"
+},
+{
+"ID": "S14_Grand_Champion_Hoops",
+"Category": "Champion",
+"Text": "Season 14 Dunk Master"
+},
+{
+"ID": "KickOff_AsiaElite",
+"Category": "Champion",
+"Text": "The Kickoff - Asia Elite"
+},
+{
+"ID": "KickOff_AsiaGrandFinalist",
+"Category": "Champion",
+"Text": "The Kickoff - Asia Grand Finalist"
+},
+{
+"ID": "KickOff_AsiaChampion",
+"Category": "Champion",
+"Text": "The Kickoff - Asia Champion"
+},
+{
+"ID": "KickOff_MiddleEastElite",
+"Category": "Champion",
+"Text": "The KickOff - Middle East Elite"
+},
+{
+"ID": "KickOff_MiddleEastGrandFinalist",
+"Category": "Champion",
+"Text": "The KickOff - Middle East Grand Finalist"
+},
+{
+"ID": "KickOff_MiddleEastChampion",
+"Category": "Champion",
+"Text": "The KickOff - Middle East Champion"
+},
+{
+"ID": "FR_Hardstuck",
+"Text": "Hardstuck"
+},
+{
+"ID": "GrandSeries_09_Champion",
+"Category": "RLCS_Champion",
+"Text": "Grand Series Season 9 Champion"
+},
+{
+"ID": "GrandSeries_09_Elite",
+"Category": "RLCS_Champion",
+"Text": "Grand Series Season 9 Elite"
+},
+{
+"ID": "RP8_Diva",
+"Text": "Diva"
+},
+{
+"ID": "RP8_The_Conductor",
+"Text": "The Conductor"
+},
+{
+"ID": "RP8_Beatseeker",
+"Text": "Beatseeker"
+},
+{
+"ID": "RP8_The_Entertainer",
+"Text": "The Entertainer"
+},
+{
+"ID": "RP8_Headliner",
+"Text": "Headliner"
+},
+{
+"ID": "RP8_Rockin_Roller",
+"Text": "Rockin' Roller"
+},
+{
+"ID": "SE_SleighQueen",
+"Text": "Sleigh Queen"
+},
+{
+"ID": "S15_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S1 RNG Champ"
+},
+{
+"ID": "S15_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S1 Floor Destroyer"
+},
+{
+"ID": "S15_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S1 Blizzard Wizard"
+},
+{
+"ID": "S15_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S1 Dunk Master"
+},
+{
+"ID": "Season15GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S1 Grand Champion"
+},
+{
+"ID": "AutoTour_02_Bronze_1",
+"Text": "S2 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S2 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_Silver_1",
+"Text": "S2 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S2 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_Gold_1",
+"Text": "S2 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S2 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_Platinum_1",
+"Text": "S2 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S2 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_Diamond_1",
+"Text": "S2 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S2 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_Champion_1",
+"Text": "S2 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S2 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_GrandChampion_1",
+"Text": "S2 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S2 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "S15_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S1 Supersonic Legend"
+},
+{
+"ID": "S15_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S1 RNGenius"
+},
+{
+"ID": "S15_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S1 Tile Annihilator"
+},
+{
+"ID": "S15_SSL_SnowDay",
+"Category": "SZN_1_White",
+"Text": "S1 Ice Titan"
+},
+{
+"ID": "S15_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S1 Legendary Baller"
+},
+{
+"ID": "AutoTour_02_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S2 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_02_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S2 {Legend} Tournament Winner"
+},
+{
+"ID": "RLCS_X_Major_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS X Major Champion"
+},
+{
+"ID": "RLCS_X_Major_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS X Major Finalist"
+},
+{
+"ID": "RLCS_X_Major_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS X Major Elite"
+},
+{
+"ID": "RLCS_X_Regional_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS X Regional Champion"
+},
+{
+"ID": "RLCS_X_Regional_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS X Regional Finalist"
+},
+{
+"ID": "SE_LuckyDevil",
+"Text": "Lucky Devil"
+},
+{
+"ID": "SE_GridironGuru",
+"Text": "Gridiron Guru"
+},
+{
+"ID": "RP9_Hairpin_Hero",
+"Text": "Hairpin Hero"
+},
+{
+"ID": "RP9_Victory_Lapper",
+"Text": "Victory Lapper"
+},
+{
+"ID": "RP9_Slipstreamer",
+"Text": "Slipstreamer"
+},
+{
+"ID": "RP9_Downforcer",
+"Text": "Downforcer"
+},
+{
+"ID": "RP9_Crew_Chief",
+"Text": "Crew Chief"
+},
+{
+"ID": "RP9_Apex_Predator",
+"Text": "Apex Predator"
+},
+{
+"ID": "RP9_Tire_Changer",
+"Text": "Tire Changer"
+},
+{
+"ID": "RP9_Granny_Shifter",
+"Text": "Granny Shifter"
+},
+{
+"ID": "RP9_Powertrainer",
+"Text": "Powertrainer"
+},
+{
+"ID": "SE_ExtraOrdinary",
+"Text": "Extra Ordinary"
+},
+{
+"ID": "CRL_Spring_2020_Champion",
+"Category": "Champion",
+"Text": "CRL Spring 2020 Champion"
+},
+{
+"ID": "CRL_Spring_2020_Elite",
+"Category": "Champion",
+"Text": "CRL Spring 2020 Elite"
+},
+{
+"ID": "CRL_Spring_2020_Contender",
+"Category": "Champion",
+"Text": "CRL Spring 2020 Contender"
+},
+{
+"ID": "CRL_Spring_Showdown_Champ",
+"Category": "Champion",
+"Text": "Spring Showdown Champ"
+},
+{
+"ID": "CRL_Spring_Showdown_Elite",
+"Category": "Champion",
+"Text": "Spring Showdown Elite"
+},
+{
+"ID": "Summer_Series_Champion",
+"Category": "Champion",
+"Text": "Summer Series Champion"
+},
+{
+"ID": "Summer_Series_Elite",
+"Category": "Champion",
+"Text": "Summer Series Elite"
+},
+{
+"ID": "CRL_Fall_2020_Champion",
+"Category": "Champion",
+"Text": "CRL Fall 2020 Champion"
+},
+{
+"ID": "CRL_Fall_2020_Elite",
+"Category": "Champion",
+"Text": "CRL Fall 2020 Elite"
+},
+{
+"ID": "CRL_Fall_2020_Contender",
+"Category": "Champion",
+"Text": "CRL Fall 2020 Contender"
+},
+{
+"ID": "SE_Gridiron_Games_Champion",
+"Category": "RLCS_Champion",
+"Text": "Gridiron Games Champion"
+},
+{
+"ID": "SE_FordFreestyler",
+"Category": "RLCS_Champion",
+"Text": "Ford Freestyler"
+},
+{
+"ID": "SE_FordFreestyleFinalist",
+"Category": "RLCS_Champion",
+"Text": "Ford Freestyle Finalist"
+},
+{
+"ID": "SE_FordFreestyleChampion",
+"Category": "RLCS_Champion",
+"Text": "Ford Freestyle Champion"
+},
+{
+"ID": "S16_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S2 RNG Champ"
+},
+{
+"ID": "S16_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S2 Floor Destroyer"
+},
+{
+"ID": "S16_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S2 Blizzard Wizard"
+},
+{
+"ID": "S16_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S2 Dunk Master"
+},
+{
+"ID": "Season16GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S2 Grand Champion"
+},
+{
+"ID": "AutoTour_03_Bronze_1",
+"Text": "S3 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S3 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_Silver_1",
+"Text": "S3 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S3 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_Gold_1",
+"Text": "S3 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S3 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_Platinum_1",
+"Text": "S3 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S3 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_Diamond_1",
+"Text": "S3 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S3 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_Champion_1",
+"Text": "S3 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S3 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_GrandChampion_1",
+"Text": "S3 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S3 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "S16_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S2 Supersonic Legend"
+},
+{
+"ID": "S16_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S2 RNGenius"
+},
+{
+"ID": "S16_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S2 Tile Annihilator"
+},
+{
+"ID": "S16_SSL_SnowDay",
+"Category": "SZN_1_White",
+"Text": "S2 Ice Titan"
+},
+{
+"ID": "S16_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S2 Legendary Baller"
+},
+{
+"ID": "AutoTour_03_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S3 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_03_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S3 {Legend} Tournament Winner"
+},
+{
+"ID": "RLOC_Season_9_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLOC Season 9 Elite"
+},
+{
+"ID": "White_Hat_Legend",
+"Category": "Helper",
+"Text": "White Hat Legend"
+},
+{
+"ID": "FF_TunaNoCrust",
+"Text": "Tuna, No Crust"
+},
+{
+"ID": "Monstercat_OG",
+"Text": "Monstercat OG"
+},
+{
+"ID": "S17_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S3 RNG Champ"
+},
+{
+"ID": "S17_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S3 Floor Destroyer"
+},
+{
+"ID": "S17_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S3 Blizzard Wizard"
+},
+{
+"ID": "S17_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S3 Dunk Master"
+},
+{
+"ID": "Season17GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S3 Grand Champion"
+},
+{
+"ID": "S17_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S3 Supersonic Legend"
+},
+{
+"ID": "S17_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S3 RNGenius"
+},
+{
+"ID": "S17_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S3 Tile Annihilator"
+},
+{
+"ID": "S17_SSL_SnowDay",
+"Category": "SZN_1_White",
+"Text": "S3 Ice Titan"
+},
+{
+"ID": "S17_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S3 Legendary Baller"
+},
+{
+"ID": "RLCS_X_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS X Champion"
+},
+{
+"ID": "RLCS_X_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS X Finalist"
+},
+{
+"ID": "RLCS_X_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS X Contender"
+},
+{
+"ID": "RLCS_X_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS X Elite"
+},
+{
+"ID": "CRL_Spring_21_Champion",
+"Category": "Champion",
+"Text": "CRL Spring 2021 Champion"
+},
+{
+"ID": "CRL_Spring_21_Elite",
+"Category": "Champion",
+"Text": "CRL Spring 2021 Elite"
+},
+{
+"ID": "CRL_Spring_21_Contender",
+"Category": "Champion",
+"Text": "CRL Spring 2021 Contender"
+},
+{
+"ID": "RP10_Boost_Bandit",
+"Text": "Boost Bandit"
+},
+{
+"ID": "RP10_The_Sheriff",
+"Text": "The Sheriff"
+},
+{
+"ID": "RP10_Outrider",
+"Text": "Outrider"
+},
+{
+"ID": "RP10_Yellowbelly",
+"Text": "Yellowbelly"
+},
+{
+"ID": "RP10_Sawbones",
+"Text": "Sawbones"
+},
+{
+"ID": "RP10_Wanted",
+"Text": "Wanted"
+},
+{
+"ID": "RP10_Lunkhead",
+"Text": "Lunkhead"
+},
+{
+"ID": "RP10_Car_Cowboy",
+"Text": "Car Cowboy"
+},
+{
+"ID": "RP10_Ace_In_The_Hole",
+"Text": "Ace In The Hole"
+},
+{
+"ID": "AutoTour_04_Bronze_1",
+"Text": "S4 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S4 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_Silver_1",
+"Text": "S4 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S4 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_Gold_1",
+"Text": "S4 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S4 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_Platinum_1",
+"Text": "S4 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S4 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_Diamond_1",
+"Text": "S4 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S4 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_Champion_1",
+"Text": "S4 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S4 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_GrandChampion_1",
+"Text": "S4 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S4 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S4 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_04_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S4 {Legend} Tournament Winner"
+},
+{
+"ID": "SE_DarkKnight",
+"Text": "Dark Knight"
+},
+{
+"ID": "SE_Agent007",
+"Text": "00 Agent"
+},
+{
+"ID": "FR_Onliner",
+"Text": "Onliner"
+},
+{
+"ID": "RP11_Zero_G",
+"Text": "Zero-G"
+},
+{
+"ID": "RP11_Rocket_Scientist",
+"Text": "Rocket Scientist"
+},
+{
+"ID": "RP11_Lightspeed_Lunatic",
+"Text": "Lightspeed Lunatic"
+},
+{
+"ID": "RP11_Rover",
+"Text": "Rover"
+},
+{
+"ID": "RP11_Star_Shooter",
+"Text": "Star Shooter"
+},
+{
+"ID": "RP11_Axial_Tilted",
+"Text": "Axial Tilted"
+},
+{
+"ID": "RP11_Spaced_Out",
+"Text": "Spaced Out"
+},
+{
+"ID": "SE_AbominableThrowman",
+"Text": "Abominable Throwman"
+},
+{
+"ID": "AutoTour_05_Bronze_1",
+"Text": "S5 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S5 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_Silver_1",
+"Text": "S5 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S5 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_Gold_1",
+"Text": "S5 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S5 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_Platinum_1",
+"Text": "S5 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S5 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_Diamond_1",
+"Text": "S5 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S5 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_Champion_1",
+"Text": "S5 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S5 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_GrandChampion_1",
+"Text": "S5 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S5 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S5 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_05_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S5 {Legend} Tournament Winner"
+},
+{
+"ID": "S18_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S4 RNG Champ"
+},
+{
+"ID": "S18_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S4 Floor Destroyer"
+},
+{
+"ID": "S18_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S4 Blizzard Wizard"
+},
+{
+"ID": "S18_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S4 Dunk Master"
+},
+{
+"ID": "Season18GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S4 Grand Champion"
+},
+{
+"ID": "S18_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S4 RNGenius"
+},
+{
+"ID": "S18_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S4 Tile Annihilator"
+},
+{
+"ID": "S18_SSL_SnowDay",
+"Category": "SZN_1_White",
+"Text": "S4 Ice Titan"
+},
+{
+"ID": "S18_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S4 Legendary Baller"
+},
+{
+"ID": "S18_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S4 Supersonic Legend"
+},
+{
+"ID": "BMW_Freestyle_Champion",
+"Category": "RLCS_Champion",
+"Text": "BMW Freestyle Champion"
+},
+{
+"ID": "BMW_Freestyle_Finalist",
+"Category": "RLCS_Champion",
+"Text": "BMW Freestyle Finalist"
+},
+{
+"ID": "BMW_Freestyle_Elite",
+"Category": "RLCS_Champion",
+"Text": "BMW Freestyle Elite"
+},
+{
+"ID": "BMW_Freestyler",
+"Category": "RLCS_Champion",
+"Text": "BMW Freestyler"
+},
+{
+"ID": "PsyonixHackathonWinner",
+"Category": "Developer",
+"Text": "Psyonix Hackathon Winner"
+},
+{
+"ID": "SE_FieldGeneral",
+"Text": "Field General"
+},
+{
+"ID": "SE_PlayerOfGames",
+"Text": "Player of Games"
+},
+{
+"ID": "SE_Instigator",
+"Text": "Instigator"
+},
+{
+"ID": "DiscordLegend",
+"Category": "Helper",
+"Text": "Discord Legend"
+},
+{
+"ID": "CRL_Fall_2021_Champion",
+"Category": "Champion",
+"Text": "CRL Fall 2021 Champion"
+},
+{
+"ID": "CRL_Fall_2021_Elite",
+"Category": "Champion",
+"Text": "CRL Fall 2021 Elite"
+},
+{
+"ID": "CRL_Fall_2021_Contender",
+"Category": "Champion",
+"Text": "CRL Fall 2021 Contender"
+},
+{
+"ID": "RLCS_21_22_Regional_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Regional Champion"
+},
+{
+"ID": "RLCS_21_22_Regional_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS Regional Finalist"
+},
+{
+"ID": "RLCS_21_22_Major_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Fall Major Champion"
+},
+{
+"ID": "RLCS_21_22_Major_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS Fall Major Finalist"
+},
+{
+"ID": "RLCS_21_22_Major_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS Fall Major Elite"
+},
+{
+"ID": "RLCS_21_22_Major_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Fall Major Contender"
+},
+{
+"ID": "RP12_Super_Sketchy",
+"Text": "Super Sketchy"
+},
+{
+"ID": "RP12_Tilted_Perspective",
+"Text": "Tilted Perspective"
+},
+{
+"ID": "RP12_Artful_Dodger",
+"Text": "Artful Dodger"
+},
+{
+"ID": "RP12_Flat_Washed",
+"Text": "Flat Washed"
+},
+{
+"ID": "RP12_Major_Creator",
+"Text": "Master Crafter"
+},
+{
+"ID": "RP12_The_Muse",
+"Text": "The Muse"
+},
+{
+"ID": "RP12_Human_Highlight",
+"Text": "Human Highlight"
+},
+{
+"ID": "SE_MechanicalMenace",
+"Text": "Mechanical Menace"
+},
+{
+"ID": "S19_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S5 RNGenius"
+},
+{
+"ID": "S19_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S5 Tile Annihilator"
+},
+{
+"ID": "S19_SSL_SnowDay",
+"Category": "SZN_1_White",
+"Text": "S5 Ice Titan"
+},
+{
+"ID": "S19_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S5 Legendary Baller"
+},
+{
+"ID": "S19_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S5 Supersonic Legend"
+},
+{
+"ID": "S19_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S5 RNG Champ"
+},
+{
+"ID": "S19_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S5 Floor Destroyer"
+},
+{
+"ID": "S19_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S5 Blizzard Wizard"
+},
+{
+"ID": "S19_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S5 Dunk Master"
+},
+{
+"ID": "Season19GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S5 Grand Champion"
+},
+{
+"ID": "AutoTour_06_Bronze_1",
+"Text": "S6 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S6 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_Silver_1",
+"Text": "S6 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S6 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_Gold_1",
+"Text": "S6 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S6 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_Platinum_1",
+"Text": "S6 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S6 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_Diamond_1",
+"Text": "S6 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S6 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_Champion_1",
+"Text": "S6 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S6 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_GrandChampion_1",
+"Text": "S6 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S6 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S6 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_06_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S6 {Legend} Tournament Winner"
+},
+{
+"ID": "PostPartier",
+"Text": "Postpartier"
+},
+{
+"ID": "SE_KnockoutArtist",
+"Text": "Knockout Artist"
+},
+{
+"ID": "RLCS_WinterMajor_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Winter Major Champion"
+},
+{
+"ID": "RLCS_WinterMajor_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS Winter Major Finalist"
+},
+{
+"ID": "RLCS_WinterMajor_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS Winter Major Elite"
+},
+{
+"ID": "RLCS_WinterMajor_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Winter Major Contender"
+},
+{
+"ID": "CRL_Spring_22_Champion",
+"Category": "Champion",
+"Text": "CRL Spring 2022 Champion"
+},
+{
+"ID": "CRL_Spring_22_Elite",
+"Category": "Champion",
+"Text": "CRL Spring 2022 Elite"
+},
+{
+"ID": "CRL_Spring_22_Contender",
+"Category": "Champion",
+"Text": "CRL Spring 2022 Contender"
+},
+{
+"ID": "CRL_Spring_22_WorldChampion",
+"Category": "Champion",
+"Text": "CRL 2022 World Champion"
+},
+{
+"ID": "SE_Full_Throttle",
+"Text": "Full Throttle"
+},
+{
+"ID": "SE_FreePlayerTitle",
+"Text": "Free Player Title"
+},
+{
+"ID": "SE_OnlyTheBest",
+"Text": "Golden Goat"
+},
+{
+"ID": "RP13_Chic_Geek",
+"Text": "Chic Geek"
+},
+{
+"ID": "RP13_Credit_Hoarder",
+"Text": "Credit Hoarder"
+},
+{
+"ID": "RP13_Kinda_Big_Deal",
+"Text": "Kinda Big Deal"
+},
+{
+"ID": "RP13_Aspiring_Influencer",
+"Text": "Aspiring Influencer"
+},
+{
+"ID": "RP13_A_Lister",
+"Text": "A-Lister"
+},
+{
+"ID": "RP13_Red_Carpet_Ready",
+"Text": "Red Carpet Ready"
+},
+{
+"ID": "RP13_Golden_Goalkeeper",
+"Text": "Golden Goalkeeper"
+},
+{
+"ID": "AutoTour_07_Bronze_1",
+"Text": "S7 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S7 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_Silver_1",
+"Text": "S7 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S7 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_Gold_1",
+"Text": "S7 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S7 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_Platinum_1",
+"Text": "S7 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S7 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_Diamond_1",
+"Text": "S7 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S7 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_Champion_1",
+"Text": "S7 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S7 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_GrandChampion_1",
+"Text": "S7 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S7 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S7 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_07_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S7 {Legend} Tournament Winner"
+},
+{
+"ID": "S20_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S6 RNGenius"
+},
+{
+"ID": "S20_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S6 Tile Annihilator"
+},
+{
+"ID": "S20_SSL_SnowDay",
+"Category": "SZN_1_White",
+"Text": "S6 Ice Titan"
+},
+{
+"ID": "S20_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S6 Legendary Baller"
+},
+{
+"ID": "S20_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S6 Supersonic Legend"
+},
+{
+"ID": "S20_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S6 RNG Champ"
+},
+{
+"ID": "S20_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S6 Floor Destroyer"
+},
+{
+"ID": "S20_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S6 Blizzard Wizard"
+},
+{
+"ID": "S20_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S6 Dunk Master"
+},
+{
+"ID": "Season20GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S6 Grand Champion"
+},
+{
+"ID": "CRL_22_Worlds_Finalist",
+"Category": "Champion",
+"Text": "CRL 2022 Worlds Finalist"
+},
+{
+"ID": "CRL_22_Worlds_Elite",
+"Category": "Champion",
+"Text": "CRL 2022 Worlds Elite"
+},
+{
+"ID": "CRL_22_Worlds_Contender",
+"Category": "Champion",
+"Text": "CRL 2022 Worlds Contender"
+},
+{
+"ID": "RLCS_Spring_Major_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Spring Major Champion"
+},
+{
+"ID": "RLCS_Spring_Major_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS Spring Major Finalist"
+},
+{
+"ID": "RLCS_Spring_Major_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS Spring Major Elite"
+},
+{
+"ID": "RLCS_Spring_Major_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Spring Major Contender"
+},
+{
+"ID": "RLCS_21_22_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2021-22 World Champion"
+},
+{
+"ID": "RLCS_World_Champion_Finalist",
+"Category": "RLCS_Champion",
+"Text": "RLCS World Championship Finalist"
+},
+{
+"ID": "RLCS_World_Champion_Elite",
+"Category": "RLCS_Champion",
+"Text": "RLCS World Championship Elite"
+},
+{
+"ID": "RLCS_World_Champion_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS World Championship Contender"
+},
+{
+"ID": "RLCS_Wildcard_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Wildcard Contender"
+},
+{
+"ID": "SE_TeamTitan",
+"Text": "Team Titan"
+},
+{
+"ID": "SE_TeamPlayer",
+"Text": "Team Player"
+},
+{
+"ID": "S21_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S7 RNGenius"
+},
+{
+"ID": "S21_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S7 Tile Annihilator"
+},
+{
+"ID": "S21_SSL_SnowDay",
+"Category": "SZN_1_White",
+"Text": "S7 Ice Titan"
+},
+{
+"ID": "S21_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S7 Legendary Baller"
+},
+{
+"ID": "S21_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S7 Supersonic Legend"
+},
+{
+"ID": "S21_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S7 RNG Champ"
+},
+{
+"ID": "S21_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S7 Floor Destroyer"
+},
+{
+"ID": "S21_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S7 Blizzard Wizard"
+},
+{
+"ID": "S21_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S7 Dunk Master"
+},
+{
+"ID": "Season21GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S7 Grand Champion"
+},
+{
+"ID": "AutoTour_08_Bronze_1",
+"Text": "S8 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S8 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_Silver_1",
+"Text": "S8 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S8 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_Gold_1",
+"Text": "S8 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S8 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_Platinum_1",
+"Text": "S8 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S8 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_Diamond_1",
+"Text": "S8 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S8 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_Champion_1",
+"Text": "S8 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S8 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_GrandChampion_1",
+"Text": "S8 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S8 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S8 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_08_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S8 {Legend} Tournament Winner"
+},
+{
+"ID": "RP14_Block_Partier",
+"Text": "Block Partier"
+},
+{
+"ID": "RP14_Big_City_Baller",
+"Text": "Big City Baller"
+},
+{
+"ID": "RP14_Street_Genius",
+"Text": "Street Genius"
+},
+{
+"ID": "RP14_Sky_Scraper",
+"Text": "Sky Scraper"
+},
+{
+"ID": "RP14_Urbanite",
+"Text": "Urbanite"
+},
+{
+"ID": "RP14_Finely_Tuned",
+"Text": "Finely Tuned"
+},
+{
+"ID": "RP14_Cosmopolitan",
+"Text": "Cosmopolitan"
+},
+{
+"ID": "SE_Vocal_Local",
+"Text": "Vocal Local"
+},
+{
+"ID": "SE_Sole_Survivor",
+"Text": "Sole Survivor"
+},
+{
+"ID": "SE_Footy_Fanatic",
+"Text": "Footy Fanatic"
+},
+{
+"ID": "SE_Jump_Starter",
+"Text": "Jump-Starter"
+},
+{
+"ID": "AutoTour_09_Bronze_1",
+"Text": "S9 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S9 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_Silver_1",
+"Text": "S9 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S9 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_Gold_1",
+"Text": "S9 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S9 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_Platinum_1",
+"Text": "S9 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S9 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_Diamond_1",
+"Text": "S9 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S9 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_Champion_1",
+"Text": "S9 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S9 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_GrandChampion_1",
+"Text": "S9 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S9 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S9 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_09_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S9 {Legend} Tournament Winner"
+},
+{
+"ID": "RP15_Whiff_Wizard",
+"Text": "Whiff Wizard"
+},
+{
+"ID": "RP15_Dungeon_Master",
+"Text": "Dungeon Master"
+},
+{
+"ID": "RP15_Dragon_Rider",
+"Text": "Dragon Rider"
+},
+{
+"ID": "RP15_5050_Magician",
+"Text": "50/50 Magician"
+},
+{
+"ID": "RP15_Fire_Flier",
+"Text": "Fire Flier"
+},
+{
+"ID": "RP15_Crit_Hitter",
+"Text": "Crit Hitter"
+},
+{
+"ID": "RP15_Frostbitten",
+"Text": "Frostbitten"
+},
+{
+"ID": "S22_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S8 RNGenius"
+},
+{
+"ID": "S22_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S8 Tile Annihilator"
+},
+{
+"ID": "S22_SSL_SnowDay",
+"Category": "SZN_1_White",
+"Text": "S8 Ice Titan"
+},
+{
+"ID": "S22_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S8 Legendary Baller"
+},
+{
+"ID": "S22_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S8 Supersonic Legend"
+},
+{
+"ID": "S22_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S8 RNG Champ"
+},
+{
+"ID": "S22_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S8 Floor Destroyer"
+},
+{
+"ID": "S22_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S8 Blizzard Wizard"
+},
+{
+"ID": "S22_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S8 Dunk Master"
+},
+{
+"ID": "Season22GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S8 Grand Champion"
+},
+{
+"ID": "SE_Frost_Boss",
+"Text": "Frost Boss"
+},
+{
+"ID": "SE_Nike_FC_Cup_MVP",
+"Text": "Nike FC Cup MVP"
+},
+{
+"ID": "SE_Style_Icon",
+"Category": "Helper",
+"Text": "Style Icon"
+},
+{
+"ID": "SE_TheInspector",
+"Text": "The Inspector"
+},
+{
+"ID": "CRL_Fall_22_Contender",
+"Category": "Champion",
+"Text": "CRL Fall 2022 Contender"
+},
+{
+"ID": "CRL_Fall_22_Elite",
+"Category": "Champion",
+"Text": "CRL Fall 2022 Elite"
+},
+{
+"ID": "CRL_Fall_22_Champion",
+"Category": "Champion",
+"Text": "CRL Fall 2022 Champion"
+},
+{
+"ID": "CRL_Spring_23_Contender",
+"Category": "Champion",
+"Text": "CRL Spring 2023 Contender"
+},
+{
+"ID": "CRL_Spring_23_Elite",
+"Category": "Champion",
+"Text": "CRL Spring 2023 Elite"
+},
+{
+"ID": "CRL_Spring_23_Champion",
+"Category": "Champion",
+"Text": "CRL Spring 2023 Champion"
+},
+{
+"ID": "CRL_23_WorldChampion",
+"Category": "Champion",
+"Text": "CRL 2023 World Champion"
+},
+{
+"ID": "CRL_23_Worlds_Finalist",
+"Category": "Champion",
+"Text": "CRL 2023 Worlds Finalist"
+},
+{
+"ID": "CRL_23_Worlds_Elite",
+"Category": "Champion",
+"Text": "CRL 2023 Worlds Elite"
+},
+{
+"ID": "CRL_23_Worlds_Contender",
+"Category": "Champion",
+"Text": "CRL 2023 Worlds Contender"
+},
+{
+"ID": "RLCS_22_23_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2022-23 World Champion"
+},
+{
+"ID": "RLCS_Referee",
+"Category": "Helper",
+"Text": "RLCS Referee"
+},
+{
+"ID": "RLSS_PocketLeagueMaster",
+"Category": "PocketLeague",
+"Text": "Pocket League Master"
+},
+{
+"ID": "AutoTour_10_Bronze_1",
+"Text": "S10 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S10 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_Silver_1",
+"Text": "S10 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S10 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_Gold_1",
+"Text": "S10 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S10 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_Platinum_1",
+"Text": "S10 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S10 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_Diamond_1",
+"Text": "S10 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S10 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_Champion_1",
+"Text": "S10 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S10 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_GrandChampion_1",
+"Text": "S10 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S10 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S10 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_10_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S10 {Legend} Tournament Winner"
+},
+{
+"ID": "S23_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S9 RNGenius"
+},
+{
+"ID": "S23_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S9 Tile Annihilator"
+},
+{
+"ID": "S23_SSL_SnowDay",
+"Category": "SZN_1_White",
+"Text": "S9 Ice Titan"
+},
+{
+"ID": "S23_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S9 Legendary Baller"
+},
+{
+"ID": "S23_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S9 Supersonic Legend"
+},
+{
+"ID": "S23_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S9 RNG Champ"
+},
+{
+"ID": "S23_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S9 Floor Destroyer"
+},
+{
+"ID": "S23_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S9 Blizzard Wizard"
+},
+{
+"ID": "S23_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S9 Dunk Master"
+},
+{
+"ID": "Season23GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S9 Grand Champion"
+},
+{
+"ID": "RP16_Dusty_Dunker",
+"Text": "Dusty Dunker"
+},
+{
+"ID": "RP16_Comeback_Kid",
+"Text": "Comeback Kid"
+},
+{
+"ID": "RP16_Blossoming_Bud",
+"Text": "Blossoming Bud"
+},
+{
+"ID": "RP16_Recovery_Whiz",
+"Text": "Recovery Whiz"
+},
+{
+"ID": "RP16_Fully_Flourished",
+"Text": "Fully Flourished"
+},
+{
+"ID": "RP16_Revivalist",
+"Text": "Revivalist"
+},
+{
+"ID": "RP16_Twilight_Trainer",
+"Text": "Twilight Trainer"
+},
+{
+"ID": "SE_RustBucket",
+"Text": "Rust Bucket"
+},
+{
+"ID": "SE_Droid",
+"Text": "Droid"
+},
+{
+"ID": "SE_Sleeper_Build",
+"Category": "Helper",
+"Text": "Sleeper Build"
+},
+{
+"ID": "RP17_Party_Planner",
+"Text": "Party Planner"
+},
+{
+"ID": "RP17_Hot_Hoonigan",
+"Text": "Hot Hoonigan"
+},
+{
+"ID": "RP17_Choku_Dori_Chief",
+"Text": "Choku-Dori Chief"
+},
+{
+"ID": "RP17_E_Brake_Expert",
+"Text": "E-Brake Expert"
+},
+{
+"ID": "AutoTour_11_Bronze_1",
+"Text": "S11 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S11 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_Silver_1",
+"Text": "S11 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S11 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_Gold_1",
+"Text": "S11 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S11 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_Platinum_1",
+"Text": "S11 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S11 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_Diamond_1",
+"Text": "S11 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S11 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_Champion_1",
+"Text": "S11 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S11 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_GrandChampion_1",
+"Text": "S11 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S11 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S11 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_11_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S11 {Legend} Tournament Winner"
+},
+{
+"ID": "RAINBOW_ICON",
+"Text": "RAINBOW ICON"
+},
+{
+"ID": "S10_Grand_Champion",
+"Category": "SZN_1_Red",
+"Text": "S10 Grand Champion"
+},
+{
+"ID": "S10_BLIZZARD_WIZARD",
+"Category": "SZN_1_Red",
+"Text": "S10 BLIZZARD WIZARD"
+},
+{
+"ID": "S10_RNG_CHAMP",
+"Category": "SZN_1_Red",
+"Text": "S10 RNG CHAMP"
+},
+{
+"ID": "S10_FLOOR_DESTROYER",
+"Category": "SZN_1_Red",
+"Text": "S10 FLOOR DESTROYER"
+},
+{
+"ID": "S10_DUNK_MASTER",
+"Category": "SZN_1_Red",
+"Text": "S10 DUNK MASTER"
+},
+{
+"ID": "S10_Supersonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S10 Supersonic Legend"
+},
+{
+"ID": "S10_ICE_TITAN",
+"Category": "SZN_1_White",
+"Text": "S10 ICE TITAN"
+},
+{
+"ID": "S10_RNGENIUS",
+"Category": "SZN_1_White",
+"Text": "S10 RNGENIUS"
+},
+{
+"ID": "S10_TILE_ANNIHILATOR",
+"Category": "SZN_1_White",
+"Text": "S10 TILE ANNIHILATOR"
+},
+{
+"ID": "S10_LEGENDARY_BALLER",
+"Category": "SZN_1_White",
+"Text": "S10 LEGENDARY BALLER"
+},
+{
+"ID": "AUTOBOT",
+"Text": "AUTOBOT"
+},
+{
+"ID": "ROBOT_IN_DISGUISE",
+"Text": "ROBOT IN DISGUISE"
+},
+{
+"ID": "SE_Tireless_Tryhard",
+"Text": "Tireless Tryhard"
+},
+{
+"ID": "AutoTour_12_Bronze_1",
+"Text": "S12 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S12 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_Silver_1",
+"Text": "S12 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S12 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_Gold_1",
+"Text": "S12 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S12 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_Platinum_1",
+"Text": "S12 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S12 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_Diamond_1",
+"Text": "S12 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S12 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_Champion_1",
+"Text": "S12 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S12 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_GrandChampion_1",
+"Text": "S12 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S12 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S12 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_12_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S12 {Legend} Tournament Winner"
+},
+{
+"ID": "S25_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S11 RNGenius"
+},
+{
+"ID": "S25_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S11 Tile Annihilator"
+},
+{
+"ID": "S25_SSL_SnowDay",
+"Category": "SZN_1_White",
+"Text": "S11 Ice Titan"
+},
+{
+"ID": "S25_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S11 Legendary Baller"
+},
+{
+"ID": "S25_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S11 Supersonic Legend"
+},
+{
+"ID": "S25_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S11 RNG Champ"
+},
+{
+"ID": "S25_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S11 Floor Destroyer"
+},
+{
+"ID": "S25_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S11 Blizzard Wizard"
+},
+{
+"ID": "S25_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S11 Dunk Master"
+},
+{
+"ID": "Season25GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S11 Grand Champion"
+},
+{
+"ID": "Bundesliga_Baller",
+"Text": "Bundesliga Baller"
+},
+{
+"ID": "Data_Driven",
+"Text": "Data Driven"
+},
+{
+"ID": "Hacktivist",
+"Text": "Hacktivist"
+},
+{
+"ID": "Highly_Technical",
+"Text": "Highly Technical"
+},
+{
+"ID": "Fully_Encrypted",
+"Text": "Fully Encrypted"
+},
+{
+"ID": "Obsolete_Version",
+"Text": "Obsolete Version"
+},
+{
+"ID": "The_Writer",
+"Text": "The Writer"
+},
+{
+"ID": "Gooooal",
+"Text": "Gooooal!"
+},
+{
+"ID": "SE_PumpkinKing",
+"Text": "Pumpkin King"
+},
+{
+"ID": "Ghoulish_Gamer",
+"Text": "Ghoulish Gamer"
+},
+{
+"ID": "Billion_Dollar_Racer",
+"Text": "Sir Supersonic"
+},
+{
+"ID": "Retrofitted",
+"Text": "Retrofitted"
+},
+{
+"ID": "90s_Kid",
+"Text": "90's Kid"
+},
+{
+"ID": "Y2K_Ready",
+"Text": "Y2K Ready"
+},
+{
+"ID": "Mad_Millennial",
+"Text": "Mad Millennial"
+},
+{
+"ID": "S26_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S12 RNGenius"
+},
+{
+"ID": "S26_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S12 Tile Annihilator"
+},
+{
+"ID": "S26_SSL_SnowDay",
+"Category": "SZN_1_White",
+"Text": "S12 Ice Titan"
+},
+{
+"ID": "S26_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S12 Legendary Baller"
+},
+{
+"ID": "S26_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S12 Supersonic Legend"
+},
+{
+"ID": "S26_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S12 RNG Champ"
+},
+{
+"ID": "S26_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S12 Floor Destroyer"
+},
+{
+"ID": "S26_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S12 Blizzard Wizard"
+},
+{
+"ID": "S26Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S12 Dunk Master"
+},
+{
+"ID": "Season26GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S12 Grand Champion"
+},
+{
+"ID": "AutoTour_13_Bronze_1",
+"Text": "S13 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S13 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_Silver_1",
+"Text": "S13 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S13 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_Gold_1",
+"Text": "S13 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S13 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_Platinum_1",
+"Text": "S13 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S13 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_Diamond_1",
+"Text": "S13 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S13 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_Champion_1",
+"Text": "S13 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S13 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_GrandChampion_1",
+"Text": "S13 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S13 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S13 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_13_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S13 {Legend} Tournament Winner"
+},
+{
+"ID": "Cold_As_Ice",
+"Text": "Cold As Ice"
+},
+{
+"ID": "SE_ThisIsTheWay",
+"Text": "This is the Way"
+},
+{
+"ID": "SE_Mandalorian",
+"Text": "Mandalorian"
+},
+{
+"ID": "Cool_Captain",
+"Text": "Cool Captain"
+},
+{
+"ID": "Swag_Surfer",
+"Text": "Swag Surfer"
+},
+{
+"ID": "Beach_Bum",
+"Text": "Beach Bum"
+},
+{
+"ID": "Solid_Swimmer",
+"Text": "Solid Swimmer"
+},
+{
+"ID": "Season27GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S13 Grand Champion"
+},
+{
+"ID": "S27_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S13 DUNK MASTER"
+},
+{
+"ID": "S27_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S13 LEGENDARY BALLER"
+},
+{
+"ID": "S27_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S13 RNG CHAMP"
+},
+{
+"ID": "S27_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S13 RNGENIUS"
+},
+{
+"ID": "S27_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S13 BLIZZARD WIZARD"
+},
+{
+"ID": "S27_SSL_SnowDay",
+"Category": "SZN_1_White",
+"Text": "S13 ICE TITAN"
+},
+{
+"ID": "S27_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S13 Supersonic Legend"
+},
+{
+"ID": "AutoTour_14_Bronze_1",
+"Text": "S14 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S14 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_Silver_1",
+"Text": "S14 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S14 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_Gold_1",
+"Text": "S14 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S14 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_Platinum_1",
+"Text": "S14 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S14 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_Diamond_1",
+"Text": "S14 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S14 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_Champion_1",
+"Text": "S14 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S14 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_GrandChampion_1",
+"Text": "S14 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S14 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S14 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_14_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S14 {Legend} Tournament Winner"
+},
+{
+"ID": "Mutant",
+"Text": "Mutant"
+},
+{
+"ID": "CRL_Fall_2023_Champion",
+"Category": "Champion",
+"Text": "CRL Fall 2023 Champion"
+},
+{
+"ID": "CRL_Fall_2023_Contender",
+"Category": "Champion",
+"Text": "CRL Fall 2023 Contender"
+},
+{
+"ID": "CRL_Fall_2023_Elite",
+"Category": "Champion",
+"Text": "CRL Fall 2023 Elite"
+},
+{
+"ID": "RLCS_2024_Challenger",
+"Category": "RLCS_Challenger",
+"Text": "RLCS 2024 Challenger"
+},
+{
+"ID": "RLCS_2024_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2024 Contender"
+},
+{
+"ID": "RLCS_2024_Regional_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2024 Regional Champion"
+},
+{
+"ID": "RLCS_2024_Major_1_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2024 Copenhagen Major Champion"
+},
+{
+"ID": "RLCS_2024_Major_1_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2024 Copenhagen Major Contender"
+},
+{
+"ID": "RLCS_2024_Major_2_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2024 London Major Champion"
+},
+{
+"ID": "RLCS_2024_Major_2_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2024 London Major Contender"
+},
+{
+"ID": "RLCS_2024_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2024 World Champion"
+},
+{
+"ID": "RLCS_World_Championship_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2024 World Championship Contender"
+},
+{
+"ID": "Mosh_Maniac",
+"Text": "Mosh Maniac"
+},
+{
+"ID": "Elder_Emo",
+"Text": "Elder Emo"
+},
+{
+"ID": "Headliner",
+"Text": "Vocalist"
+},
+{
+"ID": "Indie_Artist",
+"Text": "Indie Artist"
+},
+{
+"ID": "Season28GrandChampion",
+"Category": "SZN_1_Red",
+"Text": "S14 Grand Champion"
+},
+{
+"ID": "S28_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S14 RNG Champ"
+},
+{
+"ID": "S28_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S14 Floor Destroyer"
+},
+{
+"ID": "S28_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S14 Dunk Master"
+},
+{
+"ID": "S28_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S14 Supersonic Legend"
+},
+{
+"ID": "S28_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S14 RNGenius"
+},
+{
+"ID": "S28_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S14 Tile Annihilator"
+},
+{
+"ID": "S28_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S14 Legendary Baller"
+},
+{
+"ID": "AutoTour_15_Bronze_1",
+"Text": "S15 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S15 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_Silver_1",
+"Text": "S15 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S15 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_Gold_1",
+"Text": "S15 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S15 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_Platinum_1",
+"Text": "S15 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S15 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_Diamond_1",
+"Text": "S15 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S15 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_Champion_1",
+"Text": "S15 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S15 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_GrandChampion_1",
+"Text": "S15 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S15 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S15 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_15_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S15 {Legend} Tournament Winner"
+},
+{
+"ID": "Shoobie",
+"Text": "Shoobie"
+},
+{
+"ID": "S29_GRAND_CHAMPION",
+"Category": "SZN_1_Red",
+"Text": "S15 GRAND CHAMPION"
+},
+{
+"ID": "S29_DUNK_MASTER",
+"Category": "SZN_1_Red",
+"Text": "S15 DUNK MASTER"
+},
+{
+"ID": "S29_LEGENDARY_BALLER",
+"Category": "SZN_1_White",
+"Text": "S15 LEGENDARY BALLER"
+},
+{
+"ID": "S29_RNG_CHAMP",
+"Category": "SZN_1_Red",
+"Text": "S15 RNG CHAMP"
+},
+{
+"ID": "S29_RNGENIUS",
+"Category": "SZN_1_White",
+"Text": "S15 RNGENIUS"
+},
+{
+"ID": "S29_BLIZZARD_WIZARD",
+"Category": "SZN_1_Red",
+"Text": "S15 BLIZZARD WIZARD"
+},
+{
+"ID": "S29_ICE_TITAN",
+"Category": "SZN_1_White",
+"Text": "S15 ICE TITAN"
+},
+{
+"ID": "S29_SUPERSONIC_LEGEND",
+"Category": "SZN_1_White",
+"Text": "S15 SUPERSONIC LEGEND"
+},
+{
+"ID": "AutoTour_16_Bronze_1",
+"Text": "S16 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S16 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_Silver_1",
+"Text": "S16 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S16 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_Gold_1",
+"Text": "S16 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S16 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_Platinum_1",
+"Text": "S16 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S16 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_Diamond_1",
+"Text": "S16 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S16 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_Champion_1",
+"Text": "S16 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S16 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_GrandChampion_1",
+"Text": "S16 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S16 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S16 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_16_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S16 {Legend} Tournament Winner"
+},
+{
+"ID": "Outdoorsy",
+"Text": "Outdoorsy"
+},
+{
+"ID": "OffTheGrid",
+"Text": "Off The Grid"
+},
+{
+"ID": "HappyCamper",
+"Text": "Happy Camper"
+},
+{
+"ID": "Cryptozoologist",
+"Text": "Cryptozoologist"
+},
+{
+"ID": "GOAT_IN_TRAINING",
+"Text": "GOAT IN TRAINING"
+},
+{
+"ID": "FOREVER_FASTER",
+"Text": "FOREVER. FASTER."
+},
+{
+"ID": "CompletelyLost",
+"Text": "Completely Lost"
+},
+{
+"ID": "Rocket_Passer",
+"Text": "Rocket Passer"
+},
+{
+"ID": "Next_Level",
+"Text": "Next Level"
+},
+{
+"ID": "S30_Grand_Champion",
+"Category": "SZN_1_Red",
+"Text": "S16 Grand Champion"
+},
+{
+"ID": "S30_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S16 RNG CHAMP"
+},
+{
+"ID": "S30_Grand_Champion_DropShot",
+"Category": "SZN_1_Red",
+"Text": "S16 Floor Destroyer"
+},
+{
+"ID": "S30_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S16 DUNK MASTER"
+},
+{
+"ID": "S30_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S16 SUPERSONIC LEGEND"
+},
+{
+"ID": "S30_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S16 RNGENIUS"
+},
+{
+"ID": "S30_SSL_DropShot",
+"Category": "SZN_1_White",
+"Text": "S16 TILE ANNIHILATOR"
+},
+{
+"ID": "S30_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S16 LEGENDARY BALLER"
+},
+{
+"ID": "ButtonMasher",
+"Text": "Button Masher\t"
+},
+{
+"ID": "IGotNext",
+"Text": "I Got Next"
+},
+{
+"ID": "HighScorer",
+"Text": "High Scorer"
+},
+{
+"ID": "LanPartier",
+"Text": "Lan Partier"
+},
+{
+"ID": "Squishy",
+"Category": "Community_Spotlight_Creator",
+"Text": "Squishy Saver"
+},
+{
+"ID": "Squishy_Community",
+"Category": "Community_Spotlight",
+"Text": "Squishy Saver"
+},
+{
+"ID": "Ice_Cold",
+"Text": "Ice Cold"
+},
+{
+"ID": "Power_of_Friendship",
+"Text": "Power of Friendship"
+},
+{
+"ID": "AutoTour_17_Bronze_1",
+"Text": "S17 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S17 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_Silver_1",
+"Text": "S17 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S17 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_Gold_1",
+"Text": "S17 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S17 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_Platinum_1",
+"Text": "S17 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S17 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_Diamond_1",
+"Text": "S17 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S17 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_Champion_1",
+"Text": "S17 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S17 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_GrandChampion_1",
+"Text": "S17 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S17 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S17 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_17_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S17 {Legend} Tournament Winner"
+},
+{
+"ID": "Aventurine",
+"Text": "Virtual Singer"
+},
+{
+"ID": "U53_MakeGood",
+"Text": "S17 Launch Survivor"
+},
+{
+"ID": "U53_MakeGood_120FPS",
+"Text": "120 FPS or Bust"
+},
+{
+"ID": "S31_Grand_Champion",
+"Category": "SZN_1_Red",
+"Text": "S17 Grand Champion"
+},
+{
+"ID": "S31_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S17 RNG CHAMP"
+},
+{
+"ID": "S31_Grand_Champion_SnowDay",
+"Category": "SZN_1_Red",
+"Text": "S17 BLIZZARD WIZARD"
+},
+{
+"ID": "S31_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S17 DUNK MASTER"
+},
+{
+"ID": "S31_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S17 SUPERSONIC LEGEND"
+},
+{
+"ID": "S31_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S17 RNGENIUS"
+},
+{
+"ID": "S31_SSL_Snowday",
+"Category": "SZN_1_White",
+"Text": "S17 ICE TITAN"
+},
+{
+"ID": "S31_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S17 LEGENDARY BALLER"
+},
+{
+"ID": "AutoTour_18_Bronze_1",
+"Text": "S18 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S18 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_Silver_1",
+"Text": "S18 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S18 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_Gold_1",
+"Text": "S18 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S18 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_Platinum_1",
+"Text": "S18 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S18 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_Diamond_1",
+"Text": "S18 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S18 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_Champion_1",
+"Text": "S18 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S18 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_GrandChampion_1",
+"Text": "S18 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S18 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S18 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_18_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S18 {Legend} Tournament Winner"
+},
+{
+"ID": "Futurist",
+"Text": "Futurist"
+},
+{
+"ID": "Artificially_Intelligent",
+"Text": "Artificially Intelligent"
+},
+{
+"ID": "Telepath",
+"Text": "Telepath"
+},
+{
+"ID": "Time_Traveler",
+"Text": "Time Traveler"
+},
+{
+"ID": "Athena_Crossbar_Queen",
+"Category": "Community_Spotlight_Creator",
+"Text": "Crossbar Queen"
+},
+{
+"ID": "Crossbar_Queen",
+"Category": "Community_Spotlight",
+"Text": "Crossbar Queen"
+},
+{
+"ID": "BackupPlan",
+"Text": "Backup Plan"
+},
+{
+"ID": "PIZZA_TIME",
+"Text": "PIZZA TIME"
+},
+{
+"ID": "Johnnyboi_Creator_Spotlight",
+"Category": "Community_Spotlight_Creator",
+"Text": "Kickoff Merchant"
+},
+{
+"ID": "Johnnyboi_Community_Spotlight",
+"Category": "Community_Spotlight",
+"Text": "Kickoff Merchant"
+},
+{
+"ID": "FORCE_SENSITIVE",
+"Text": "FORCE SENSITIVE"
+},
+{
+"ID": "SITH_LORD",
+"Text": "SITH LORD"
+},
+{
+"ID": "RLCS_2025_Challenger",
+"Category": "RLCS_Challenger",
+"Text": "RLCS 2025 Challenger"
+},
+{
+"ID": "RLCS_2025_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2025 Contender"
+},
+{
+"ID": "RLCS_2025_Regional_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2025 Regional Champion"
+},
+{
+"ID": "RLCS_2025_Major_1_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2025 Birmingham Major Champion"
+},
+{
+"ID": "RLCS_2025_Major_1_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2025 Birmingham Major Contender"
+},
+{
+"ID": "RLCS_2025_Major_2_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2025 Raleigh Major Champion"
+},
+{
+"ID": "RLCS_2025_Major_2_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2025 Raleigh Major Contender"
+},
+{
+"ID": "RLCS_2025_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2025 World Champion"
+},
+{
+"ID": "RLCS_2025_World_Championship_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2025 World Championship Contender"
+},
+{
+"ID": "2024_CRL_Fall_Champion",
+"Category": "Champion",
+"Text": "CRL Fall 2024 Champion"
+},
+{
+"ID": "2024_CRL_Fall_Championship_Contender",
+"Category": "Champion",
+"Text": "CRL Fall 2024 Contender"
+},
+{
+"ID": "2025_CRL_Spring_Champion",
+"Category": "Champion",
+"Text": "CRL Spring 2025 Champion"
+},
+{
+"ID": "2025_CRL_Spring_Championship_Contender",
+"Category": "Champion",
+"Text": "CRL Spring 2025 Contender"
+},
+{
+"ID": "2025_CRL_Fall_Champion",
+"Category": "Champion",
+"Text": "CRL Fall 2025 Champion"
+},
+{
+"ID": "2025_CRL_Fall_Championship_Contender",
+"Category": "Champion",
+"Text": "CRL Fall 2025 Contender"
+},
+{
+"ID": "Maddening_Mutator",
+"Text": "Maddening Mutator"
+},
+{
+"ID": "Hawaiian_Shirt_Connoisseur",
+"Text": "Hawaiian Shirt Connoisseur"
+},
+{
+"ID": "We_Are_Chalked",
+"Category": "Community_Spotlight",
+"Text": "We Are Chalked"
+},
+{
+"ID": "First_Touch_Crew",
+"Category": "Community_Spotlight",
+"Text": "First Touch Crew"
+},
+{
+"ID": "We_Are_Chalked_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "We Are Chalked"
+},
+{
+"ID": "Sunless_Video_Participant",
+"Category": "Community_Spotlight",
+"Text": "Sunless Video Participant"
+},
+{
+"ID": "Sunless_Video_Participant_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "Sunless Video Participant"
+},
+{
+"ID": "First_Touch_Crew_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "First Touch Crew"
+},
+{
+"ID": "AutoTour_19_Bronze_1",
+"Text": "S19 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S19 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_Silver_1",
+"Text": "S19 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S19 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_Gold_1",
+"Text": "S19 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S19 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_Platinum_1",
+"Text": "S19 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S19 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_Diamond_1",
+"Text": "S19 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S19 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_Champion_1",
+"Text": "S19 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S19 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_GrandChampion_1",
+"Text": "S19 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S19 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S19 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_19_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S19 {Legend} Tournament Winner"
+},
+{
+"ID": "Pentathlon_19_Participant",
+"Text": "10th Anniversary Pentathlete"
+},
+{
+"ID": "Pentathlon_19_Bronze_1",
+"Text": "{Bronze} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "{Bronze} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_Silver_1",
+"Text": "{Silver} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "{Silver} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_Gold_1",
+"Text": "{Gold} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "{Gold} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_Platinum_1",
+"Text": "{Platinum} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "{Platinum} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_Diamond_1",
+"Text": "{Diamond} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "{Diamond} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_Champion_1",
+"Text": "{Champion} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "{Champion} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_GrandChampion_1",
+"Text": "{GrandChampion} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "{GrandChampion} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "{Legend} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Pentathlon_19_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "{Legend} 10th Anniversary Pentathlon Winner",
+"SortPriority": 10
+},
+{
+"ID": "Rocket_Boomer",
+"Text": "Rocket Boomer"
+},
+{
+"ID": "Gift_Giver",
+"Text": "Gift Giver"
+},
+{
+"ID": "Rocket_Zoomer",
+"Text": "Rocket Zoomer"
+},
+{
+"ID": "This_Is_Rocket_League",
+"Text": "This Is Rocket League"
+},
+{
+"ID": "S32_Grand_Champion",
+"Category": "SZN_1_Red",
+"Text": "S18 Grand Champion"
+},
+{
+"ID": "S32_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S18 RNG Champ"
+},
+{
+"ID": "S32_Grand_Champion_Dropshot",
+"Category": "SZN_1_Red",
+"Text": "S18 Floor Destroyer"
+},
+{
+"ID": "S32_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S18 Dunk Master"
+},
+{
+"ID": "S32_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S18 Supersonic Legend"
+},
+{
+"ID": "S32_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S18 RNGenius"
+},
+{
+"ID": "S32_SSL_Dropshot",
+"Category": "SZN_1_White",
+"Text": "S18 Tile Annihilator"
+},
+{
+"ID": "S32_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S18 Legendary Baller"
+},
+{
+"ID": "PERSONAL_TRAINER",
+"Text": "PERSONAL TRAINER"
+},
+{
+"ID": "I'm_Zen",
+"Category": "Community_Spotlight",
+"Text": "I'm Zen"
+},
+{
+"ID": "I'm_Zen_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "I'm Zen"
+},
+{
+"ID": "That_Is_Unavailable",
+"Text": "That is unavailable."
+},
+{
+"ID": "Bathroom_Title",
+"Text": "BATHROOM CODE 9914"
+},
+{
+"ID": "You're_Too_Slow",
+"Text": "You're Too Slow"
+},
+{
+"ID": "SE_AndKnuckles",
+"Text": "& Knuckles"
+},
+{
+"ID": "Gotta_Go_Fast",
+"Text": "Gotta Go Fast"
+},
+{
+"ID": "Food_Court_Fiend",
+"Text": "Food Court Fiend"
+},
+{
+"ID": "Mallrat",
+"Text": "Mallrat"
+},
+{
+"ID": "Physical_Media_Collector",
+"Text": "Physical Media Collector"
+},
+{
+"ID": "Retail_Therapist",
+"Text": "Retail Therapist"
+},
+{
+"ID": "AutoTour_20_Bronze_1",
+"Text": "S20 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S20 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_Silver_1",
+"Text": "S20 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S20 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_Gold_1",
+"Text": "S20 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S20 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_Platinum_1",
+"Text": "S20 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S20 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_Diamond_1",
+"Text": "S20 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S20 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_Champion_1",
+"Text": "S20 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S20 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_GrandChampion_1",
+"Text": "S20 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S20 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S20 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_20_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S20 {Legend} Tournament Winner"
+},
+{
+"ID": "Pentathlon_20_Bronze_1",
+"Text": "S20 {Bronze} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S20 {Bronze} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_Silver_1",
+"Text": "S20 {Silver} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S20 {Silver} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_Gold_1",
+"Text": "S20 {Gold} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S20 {Gold} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_Platinum_1",
+"Text": "S20 {Platinum} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S20 {Platinum} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_Diamond_1",
+"Text": "S20 {Diamond} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S20 {Diamond} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_Champion_1",
+"Text": "S20 {Champion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S20 {Champion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_GrandChampion_1",
+"Text": "S20 {GrandChampion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S20 {GrandChampion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S20 {Legend} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_20_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S20 {Legend} Pentathlon Winner"
+},
+{
+"ID": "S33_Grand_Champion",
+"Category": "SZN_1_Red",
+"Text": "S19 Grand Champion"
+},
+{
+"ID": "S33_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S19 RNG Champ"
+},
+{
+"ID": "S33_Grand_Champion_Snowday",
+"Category": "SZN_1_Red",
+"Text": "S19 Blizzard Wizard"
+},
+{
+"ID": "S33_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S19 Dunk Master"
+},
+{
+"ID": "S33_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S19 Supersonic Legend"
+},
+{
+"ID": "S33_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S19 RNGenius"
+},
+{
+"ID": "S33_SSL_Snowday",
+"Category": "SZN_1_White",
+"Text": "S19 Ice Titan"
+},
+{
+"ID": "S33_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S19 Legendary Baller"
+},
+{
+"ID": "CARTOGRAPHER",
+"Category": "Community_Spotlight",
+"Text": "CARTOGRAPHER"
+},
+{
+"ID": "CARTOGRAPHER_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "CARTOGRAPHER"
+},
+{
+"ID": "Meddling_Kid",
+"Text": "Meddling Kid"
+},
+{
+"ID": "Zoinks!",
+"Text": "Zoinks!"
+},
+{
+"ID": "Cancer_Free_Est._2023",
+"Text": "Cancer Free Est. 2023"
+},
+{
+"ID": "SixSeven",
+"Text": "6 7"
+},
+{
+"ID": "S34_Grand_Champion",
+"Category": "SZN_1_Red",
+"Text": "S20 Grand Champion"
+},
+{
+"ID": "S34_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S20 RNG Champ"
+},
+{
+"ID": "S34_Grand_Champion_Dropshot",
+"Category": "SZN_1_Red",
+"Text": "S20 Floor Destroyer"
+},
+{
+"ID": "S34_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S20 Dunk Master"
+},
+{
+"ID": "S34_Grand_Champion_Quads",
+"Category": "SZN_1_Red",
+"Text": "S20 QUAD SQUAD"
+},
+{
+"ID": "S34_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S20 Supersonic Legend"
+},
+{
+"ID": "S34_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S20 RNGenius"
+},
+{
+"ID": "S34_SSL_Dropshot",
+"Category": "SZN_1_White",
+"Text": "S20 Tile Annihilator"
+},
+{
+"ID": "S34_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S20 Legendary Baller"
+},
+{
+"ID": "S34_SSL_Quads",
+"Category": "SZN_1_White",
+"Text": "S20 TOUR DE FOURCE"
+},
+{
+"ID": "AutoTour_21_Bronze_1",
+"Text": "S21 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S21 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_Silver_1",
+"Text": "S21 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S21 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_Gold_1",
+"Text": "S21 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S21 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_Platinum_1",
+"Text": "S21 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S21 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_Diamond_1",
+"Text": "S21 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S21 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_Champion_1",
+"Text": "S21 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S21 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_GrandChampion_1",
+"Text": "S21 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S21 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S21 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_21_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S21 {Legend} Tournament Winner"
+},
+{
+"ID": "Pentathlon_21_Bronze_1",
+"Text": "S21 {Bronze} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S21 {Bronze} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_Silver_1",
+"Text": "S21 {Silver} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S21 {Silver} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_Gold_1",
+"Text": "S21 {Gold} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S21 {Gold} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_Platinum_1",
+"Text": "S21 {Platinum} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S21 {Platinum} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_Diamond_1",
+"Text": "S21 {Diamond} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S21 {Diamond} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_Champion_1",
+"Text": "S21 {Champion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S21 {Champion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_GrandChampion_1",
+"Text": "S21 {GrandChampion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S21 {GrandChampion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S21 {Legend} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_21_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S21 {Legend} Pentathlon Winner"
+},
+{
+"ID": "FF_Thistle_Gryffindor",
+"Category": "Gryffindor",
+"Text": "Gryffindor",
+"SortPriority": 10
+},
+{
+"ID": "FF_Thistle_Hufflepuff",
+"Category": "Hufflepuff",
+"Text": "Hufflepuff",
+"SortPriority": 10
+},
+{
+"ID": "FF_Thistle_Ravenclaw",
+"Category": "Ravenclaw",
+"Text": "Ravenclaw",
+"SortPriority": 10
+},
+{
+"ID": "FF_Thistle_Slytherin",
+"Category": "Slytherin",
+"Text": "Slytherin",
+"SortPriority": 10
+},
+{
+"ID": "FF_Thistle_FinalReward",
+"Text": "GRYFFINDOR WINS!"
+},
+{
+"ID": "Heatseeker_Hero",
+"Text": "Heatseeker Hero"
+},
+{
+"ID": "Cest_La_Vie",
+"Text": "C'est La Vie"
+},
+{
+"ID": "Creme_De_La_Creme",
+"Text": "Cr\u00e8me De La Cr\u00e8me"
+},
+{
+"ID": "Rat",
+"Text": "Rat"
+},
+{
+"ID": "Cat_Burglar",
+"Text": "Cat Burglar"
+},
+{
+"ID": "Shot_Like_The_Dop",
+"Category": "Community_Spotlight",
+"Text": "Shot Like The Dop"
+},
+{
+"ID": "Shot_Like_The_Dop_CREATOR",
+"Category": "Community_Spotlight_Creator",
+"Text": "Shot Like The Dop"
+},
+{
+"ID": "Heartbreaker",
+"Text": "Heartbreaker"
+},
+{
+"ID": "Wicked_Good",
+"Text": "Wicked Good"
+},
+{
+"ID": "NPC",
+"Text": "NPC"
+},
+{
+"ID": "Main_Character",
+"Text": "Main Character"
+},
+{
+"ID": "Aura_Farmer",
+"Category": "AuraFarmer",
+"Text": "Aura Farmer"
+},
+{
+"ID": "Minus_Aura",
+"Category": "MinusAura",
+"Text": "-1000 Aura"
+},
+{
+"ID": "Peak",
+"Text": "Peak"
+},
+{
+"ID": "Cracked",
+"Text": "Cracked"
+},
+{
+"ID": "Lurking_Legend",
+"Text": "Lurking Legend"
+},
+{
+"ID": "Washed",
+"Text": "Washed"
+},
+{
+"ID": "RLCS_BOSTON_2026_ATTENDEE",
+"Category": "Community_Spotlight",
+"Text": "RLCS BOSTON 2026 ATTENDEE"
+},
+{
+"ID": "RLCS_PARIS_2026_ATTENDEE",
+"Category": "Community_Spotlight",
+"Text": "RLCS PARIS 2026 ATTENDEE"
+},
+{
+"ID": "AutoTour_22_Bronze_1",
+"Text": "S22 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S22 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_Silver_1",
+"Text": "S22 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S22 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_Gold_1",
+"Text": "S22 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S22 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_Platinum_1",
+"Text": "S22 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S22 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_Diamond_1",
+"Text": "S22 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S22 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_Champion_1",
+"Text": "S22 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S22 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_GrandChampion_1",
+"Text": "S22 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S22 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S22 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_22_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S22 {Legend} Tournament Winner"
+},
+{
+"ID": "Pentathlon_22_Bronze_1",
+"Text": "S22 {Bronze} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S22 {Bronze} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_Silver_1",
+"Text": "S22 {Silver} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S22 {Silver} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_Gold_1",
+"Text": "S22 {Gold} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S22 {Gold} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_Platinum_1",
+"Text": "S22 {Platinum} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S22 {Platinum} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_Diamond_1",
+"Text": "S22 {Diamond} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S22 {Diamond} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_Champion_1",
+"Text": "S22 {Champion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S22 {Champion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_GrandChampion_1",
+"Text": "S22 {GrandChampion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S22 {GrandChampion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S22 {Legend} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_22_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S22 {Legend} Pentathlon Winner"
+},
+{
+"ID": "S35_Grand_Champion",
+"Category": "SZN_1_Red",
+"Text": "S21 Grand Champion"
+},
+{
+"ID": "S35_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S21 RNG Champ"
+},
+{
+"ID": "S35_Grand_Champion_Snowday",
+"Category": "SZN_1_Red",
+"Text": "S21 Blizzard Wizard"
+},
+{
+"ID": "S35_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S21 Dunk Master"
+},
+{
+"ID": "S35_Grand_Champion_Quads",
+"Category": "SZN_1_Red",
+"Text": "S21 QUAD SQUAD"
+},
+{
+"ID": "S35_Grand_Champion_Heatseeker",
+"Category": "SZN_1_Red",
+"Text": "S21 HEATSEEKER ACE"
+},
+{
+"ID": "S35_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S21 Supersonic Legend"
+},
+{
+"ID": "S35_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S21 RNGenius"
+},
+{
+"ID": "S35_SSL_Snowday",
+"Category": "SZN_1_White",
+"Text": "S21 Ice Titan"
+},
+{
+"ID": "S35_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S21 Legendary Baller"
+},
+{
+"ID": "S35_SSL_Quads",
+"Category": "SZN_1_White",
+"Text": "S21 TOUR DE FOURCE"
+},
+{
+"ID": "S35_SSL_Heetseeker",
+"Category": "SZN_1_White",
+"Text": "S21 SUPER SEEKING LEGEND"
+},
+{
+"ID": "Low_Level",
+"Text": "Low Level"
+},
+{
+"ID": "Mid",
+"Text": "Mid"
+},
+{
+"ID": "Final_Boss",
+"Text": "Final Boss"
+},
+{
+"ID": "Massive_Gains",
+"Text": "Massive Gains"
+},
+{
+"ID": "Arch_Nemesis",
+"Text": "Arch Nemesis"
+},
+{
+"ID": "Rundown_ADFP_Sky_Sentinel",
+"Text": "Sky Sentinel"
+},
+{
+"ID": "Rundown_GDFP_Sweeper_Keeper",
+"Text": "Sweeper Keeper"
+},
+{
+"ID": "Rundown_AOFP_Airborne_Thrillness",
+"Text": "Airborne Thrillness"
+},
+{
+"ID": "Rundown_GOFP_Breakaway_Nine",
+"Text": "Breakaway Nine"
+},
+{
+"ID": "Rundown_ADPP_Flying_Bulwark",
+"Text": "Flying Bulwark"
+},
+{
+"ID": "Rundown_GDPP_Bunker_Manager",
+"Text": "Bunker Manager"
+},
+{
+"ID": "Rundown_AOPP_Ace_Ascendant",
+"Text": "Ace Ascendant"
+},
+{
+"ID": "Rundown_GOPP_Logistics_Royal",
+"Text": "Logistics Royal"
+},
+{
+"ID": "Rundown_ADFD_Lofted_Pivot",
+"Text": "Lofted Pivot"
+},
+{
+"ID": "Rundown_GDFD_Support_Main",
+"Text": "Support Main"
+},
+{
+"ID": "Rundown_AOFD_Delivery_Pilot",
+"Text": "Delivery Pilot"
+},
+{
+"ID": "Rundown_GOFD_Sharpshooter",
+"Text": "Sharpshooter"
+},
+{
+"ID": "Rundown_ADPD_Control_Tower",
+"Text": "Control Tower"
+},
+{
+"ID": "Rundown_GDPD_Anchor_Orchestrator",
+"Text": "Anchor Orchestrator"
+},
+{
+"ID": "Rundown_AOPD_Windborne_Architect",
+"Text": "Windborne Architect"
+},
+{
+"ID": "Rundown_GOPD_Shadow_Catalyst",
+"Text": "Shadow Catalyst"
+},
+{
+"ID": "Season22_Login_Reward",
+"Text": "All Gas, No Brakes"
+},
+{
+"ID": "Bracket_Rivalry_Team8",
+"Category": "Rivalry_Blue",
+"Text": "No Miss Just Fake"
+},
+{
+"ID": "Bracket_Rivalry_Team8_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "No Miss Just Fake"
+},
+{
+"ID": "Bracket_Rivalry_Team7",
+"Text": "Cracked Captain"
+},
+{
+"ID": "Bracket_Rivalry_Team7_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "Cracked Captain"
+},
+{
+"ID": "Bracket_Rivalry_Team6",
+"Category": "Rivalry_Red",
+"Text": "MENA LEGEND"
+},
+{
+"ID": "Bracket_Rivalry_Team6_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "MENA LEGEND"
+},
+{
+"ID": "Bracket_Rivalry_Team5",
+"Text": "Pinch Pro"
+},
+{
+"ID": "Bracket_Rivalry_Team5_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "Pinch Pro"
+},
+{
+"ID": "Bracket_Rivalry_Team4",
+"Category": "Rivalry_Yellow",
+"Text": "Sangre Caliente"
+},
+{
+"ID": "Bracket_Rivalry_Team4_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "Sangre Caliente"
+},
+{
+"ID": "Bracket_Rivalry_Team3",
+"Text": "Goalmaxxing"
+},
+{
+"ID": "Bracket_Rivalry_Team3_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "Goalmaxxing"
+},
+{
+"ID": "Bracket_Rivalry_Team2",
+"Text": "Retirement Home"
+},
+{
+"ID": "Bracket_Rivalry_Team2_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "Retirement Home"
+},
+{
+"ID": "Bracket_Rivalry_Team1",
+"Category": "Rivalry_Red",
+"Text": "Baguettes"
+},
+{
+"ID": "Bracket_Rivalry_Team1_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "Baguettes"
+},
+{
+"ID": "I_KNOW_BALL",
+"Text": "I KNOW BALL"
+},
+{
+"ID": "KNOWLEDGE_DROPPER",
+"Text": "KNOWLEDGE DROPPER"
+},
+{
+"ID": "ELITE_BALL_KNOWLEDGE",
+"Text": "ELITE BALL KNOWLEDGE"
+},
+{
+"ID": "INSANE_PULL",
+"Text": "INSANE PULL"
+},
+{
+"ID": "I_GOT_IT_HABIBI",
+"Text": "I GOT IT, HABIBI!"
+},
+{
+"ID": "Little_Chef",
+"Text": "Little Chef"
+},
+{
+"ID": "Anyone_Can_Cook",
+"Text": "Anyone Can Cook"
+},
+{
+"ID": "DRIPPY",
+"Text": "DRIPPY"
+},
+{
+"ID": "FLOW_STATE",
+"Text": "FLOW STATE"
+},
+{
+"ID": "ITS_CALLED_MOTION",
+"Text": "IT\u2019S CALLED MOTION"
+},
+{
+"ID": "CALL_ME_CLUTCH",
+"Text": "CALL ME CLUTCH"
+},
+{
+"ID": "IN_THE_NET",
+"Category": "Helper",
+"Text": "IN THE NET"
+},
+{
+"ID": "1v3ing",
+"Text": "1v3ing"
+},
+{
+"ID": "I_HEART_RULE_ONE",
+"Text": "I <3 RULE 1"
+},
+{
+"ID": "ABSOLUTE_CINEMA",
+"Text": "ABSOLUTE CINEMA"
+},
+{
+"ID": "CLIP_MACHINE",
+"Text": "CLIP MACHINE"
+},
+{
+"ID": "RLCS_2026_Challenger",
+"Category": "RLCS_Challenger",
+"Text": "RLCS 2026 Challenger"
+},
+{
+"ID": "RLCS_2026_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2026 Contender"
+},
+{
+"ID": "RLCS_2026_Regional_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2026 Regional Champion"
+},
+{
+"ID": "RLCS_2026_Major_1_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2026 Boston Major Champion"
+},
+{
+"ID": "RLCS_2026_Major_1_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2026 Boston Major Contender"
+},
+{
+"ID": "RLCS_2026_Major_2_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2026 Paris Major Champion"
+},
+{
+"ID": "RLCS_2026_Major_2_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2026 Paris Major Contender"
+},
+{
+"ID": "RLCS_2026_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2026 World Champion"
+},
+{
+"ID": "RLCS_2026_World_Championship_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2026 World Championship Contender"
+},
+{
+"ID": "2026_CRL_Fall_Championship_Contender",
+"Category": "Champion",
+"Text": "2026 CRL Fall Championship Contender"
+},
+{
+"ID": "2026_CRL_Fall_Champion",
+"Category": "Champion",
+"Text": "2026 CRL Fall Champion"
+},
+{
+"ID": "2026_CRL_Spring_Championship_Contender",
+"Category": "Champion",
+"Text": "2026 CRL Spring Championship Contender"
+},
+{
+"ID": "2026_CRL_Spring_Champion",
+"Category": "Champion",
+"Text": "2026 CRL Spring Champion"
+},
+{
+"ID": "RLCS_2025_1v1_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2025 1v1 World Champion"
+},
+{
+"ID": "RLCS_2026_1v1_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2026 1v1 World Champion"
+},
+{
+"ID": "RLCS_2026_2v2_World_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS 2026 2v2 World Champion"
+},
+{
+"ID": "AutoTour_23_Bronze_1",
+"Text": "S23 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S23 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_Silver_1",
+"Text": "S23 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S23 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_Gold_1",
+"Text": "S23 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S23 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_Platinum_1",
+"Text": "S23 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S23 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_Diamond_1",
+"Text": "S23 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S23 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_Champion_1",
+"Text": "S23 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S23 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_GrandChampion_1",
+"Text": "S23 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S23 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S23 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_23_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S23 {Legend} Tournament Winner"
+},
+{
+"ID": "Pentathlon_23_Bronze_1",
+"Text": "S23 {Bronze} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S23 {Bronze} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_Silver_1",
+"Text": "S23 {Silver} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S23 {Silver} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_Gold_1",
+"Text": "S23 {Gold} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S23 {Gold} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_Platinum_1",
+"Text": "S23 {Platinum} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S23 {Platinum} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_Diamond_1",
+"Text": "S23 {Diamond} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S23 {Diamond} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_Champion_1",
+"Text": "S23 {Champion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S23 {Champion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_GrandChampion_1",
+"Text": "S23 {GrandChampion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S23 {GrandChampion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S23 {Legend} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_23_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S23 {Legend} Pentathlon Winner"
+},
+{
+"ID": "Mexico_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_mx}"
+},
+{
+"ID": "South_Africa_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_za}"
+},
+{
+"ID": "South_Korea_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_kr}"
+},
+{
+"ID": "Czechia_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_cz}"
+},
+{
+"ID": "Canada_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_ca}"
+},
+{
+"ID": "Switzerland_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_ch}"
+},
+{
+"ID": "Qatar_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_qa}"
+},
+{
+"ID": "Bosnia_&_Herz._World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_ba}"
+},
+{
+"ID": "Brazil_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_br}"
+},
+{
+"ID": "Morocco_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_ma}"
+},
+{
+"ID": "Scotland_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_sc}"
+},
+{
+"ID": "Haiti_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_ht}"
+},
+{
+"ID": "United_States_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_us}"
+},
+{
+"ID": "Paraguay_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_py}"
+},
+{
+"ID": "Australia_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_au}"
+},
+{
+"ID": "Turkiye_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_tr}"
+},
+{
+"ID": "Germany_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_de}"
+},
+{
+"ID": "Curacao_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_cw}"
+},
+{
+"ID": "Ivory_Coast_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_ci}"
+},
+{
+"ID": "Ecuador_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_ec}"
+},
+{
+"ID": "Netherlands_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_nl}"
+},
+{
+"ID": "Japan_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_jp}"
+},
+{
+"ID": "Sweden_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_se}"
+},
+{
+"ID": "Tunisia_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_tn}"
+},
+{
+"ID": "Belgium_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_be}"
+},
+{
+"ID": "Egypt_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_eg}"
+},
+{
+"ID": "Iran_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_ir}"
+},
+{
+"ID": "New_Zealand_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_nz}"
+},
+{
+"ID": "Spain_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_es}"
+},
+{
+"ID": "Uruguay_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_uy}"
+},
+{
+"ID": "Saudi_Arabia_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_sa}"
+},
+{
+"ID": "Cape_Verde_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_cv}"
+},
+{
+"ID": "France_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_fr}"
+},
+{
+"ID": "Senegal_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_sn}"
+},
+{
+"ID": "Norway_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_no}"
+},
+{
+"ID": "Iraq_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_iq}"
+},
+{
+"ID": "Argentina_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_ar}"
+},
+{
+"ID": "Austria_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_at}"
+},
+{
+"ID": "Algeria_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_dz}"
+},
+{
+"ID": "Jordan_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_jo}"
+},
+{
+"ID": "Portugal_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_pt}"
+},
+{
+"ID": "Colombia_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_co}"
+},
+{
+"ID": "Uzbekistan_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_uz}"
+},
+{
+"ID": "DR_Congo_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_cd}"
+},
+{
+"ID": "England_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_en}"
+},
+{
+"ID": "Croatia_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_hr}"
+},
+{
+"ID": "Ghana_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_gh}"
+},
+{
+"ID": "Panama_World_Cup_2026_Champion",
+"Text": "World Cup Champion '26 {flag_pa}"
+},
+{
+"ID": "Mexico_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_mx}"
+},
+{
+"ID": "South_Africa_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_za}"
+},
+{
+"ID": "South_Korea_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_kr}"
+},
+{
+"ID": "Czechia_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_cz}"
+},
+{
+"ID": "Canada_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_ca}"
+},
+{
+"ID": "Switzerland_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_ch}"
+},
+{
+"ID": "Qatar_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_qa}"
+},
+{
+"ID": "Bosnia_&_Herz._World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_ba}"
+},
+{
+"ID": "Brazil_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_br}"
+},
+{
+"ID": "Morocco_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_ma}"
+},
+{
+"ID": "Scotland_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_sc}"
+},
+{
+"ID": "Haiti_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_ht}"
+},
+{
+"ID": "United_States_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_us}"
+},
+{
+"ID": "Paraguay_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_py}"
+},
+{
+"ID": "Australia_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_au}"
+},
+{
+"ID": "Turkiye_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_tr}"
+},
+{
+"ID": "Germany_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_de}"
+},
+{
+"ID": "Curacao_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_cw}"
+},
+{
+"ID": "Ivory_Coast_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_ci}"
+},
+{
+"ID": "Ecuador_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_ec}"
+},
+{
+"ID": "Netherlands_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_nl}"
+},
+{
+"ID": "Japan_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_jp}"
+},
+{
+"ID": "Sweden_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_se}"
+},
+{
+"ID": "Tunisia_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_tn}"
+},
+{
+"ID": "Belgium_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_be}"
+},
+{
+"ID": "Egypt_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_eg}"
+},
+{
+"ID": "Iran_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_ir}"
+},
+{
+"ID": "New_Zealand_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_nz}"
+},
+{
+"ID": "Spain_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_es}"
+},
+{
+"ID": "Uruguay_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_uy}"
+},
+{
+"ID": "Saudi_Arabia_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_sa}"
+},
+{
+"ID": "Cape_Verde_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_cv}"
+},
+{
+"ID": "France_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_fr}"
+},
+{
+"ID": "Senegal_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_sn}"
+},
+{
+"ID": "Norway_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_no}"
+},
+{
+"ID": "Iraq_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_iq}"
+},
+{
+"ID": "Argentina_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_ar}"
+},
+{
+"ID": "Austria_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_at}"
+},
+{
+"ID": "Algeria_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_dz}"
+},
+{
+"ID": "Jordan_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_jo}"
+},
+{
+"ID": "Portugal_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_pt}"
+},
+{
+"ID": "Colombia_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_co}"
+},
+{
+"ID": "Uzbekistan_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_uz}"
+},
+{
+"ID": "DR_Congo_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_cd}"
+},
+{
+"ID": "England_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_en}"
+},
+{
+"ID": "Croatia_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_hr}"
+},
+{
+"ID": "Ghana_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_gh}"
+},
+{
+"ID": "Panama_World_Cup_2026_Champion_Gold",
+"Category": "World_Cup_Gold",
+"Text": "World Cup Champion '26 {flag_pa}"
+},
+{
+"ID": "Team_Mexico_World_Cup_2026",
+"Text": "Team Mexico '26 {flag_mx}"
+},
+{
+"ID": "Team_South_Africa_World_Cup_2026",
+"Text": "Team South Africa '26 {flag_za}"
+},
+{
+"ID": "Team_Korea_Republic_World_Cup_2026",
+"Text": "Team Korea Republic '26 {flag_kr}"
+},
+{
+"ID": "Team_Czechia_World_Cup_2026",
+"Text": "Team Czechia '26 {flag_cz}"
+},
+{
+"ID": "Team_Canada_World_Cup_2026",
+"Text": "Team Canada '26 {flag_ca}"
+},
+{
+"ID": "Team_Switzerland_World_Cup_2026",
+"Text": "Team Switzerland '26 {flag_ch}"
+},
+{
+"ID": "Team_Qatar_World_Cup_2026",
+"Text": "Team Qatar '26 {flag_qa}"
+},
+{
+"ID": "Team_Bosnia-Herzegovina_World_Cup_2026",
+"Text": "Bosnia & Herz. '26 {flag_ba}"
+},
+{
+"ID": "Team_Brazil_World_Cup_2026",
+"Text": "Team Brazil '26 {flag_br}"
+},
+{
+"ID": "Team_Morocco_World_Cup_2026",
+"Text": "Team Morocco '26 {flag_ma}"
+},
+{
+"ID": "Team_Scotland_World_Cup_2026",
+"Text": "Team Scotland '26 {flag_sc}"
+},
+{
+"ID": "Team_Haiti_World_Cup_2026",
+"Text": "Team Haiti '26 {flag_ht}"
+},
+{
+"ID": "Team_USA_World_Cup_2026",
+"Text": "Team USA '26 {flag_us}"
+},
+{
+"ID": "Team_Paraguay_World_Cup_2026",
+"Text": "Team Paraguay '26 {flag_py}"
+},
+{
+"ID": "Team_Australia_World_Cup_2026",
+"Text": "Team Australia '26 {flag_au}"
+},
+{
+"ID": "Team_Turkiye_World_Cup_2026",
+"Text": "Team T\u00fcrkiye '26 {flag_tr}"
+},
+{
+"ID": "Team_Germany_World_Cup_2026",
+"Text": "Team Germany '26 {flag_de}"
+},
+{
+"ID": "Team_Curacao_World_Cup_2026",
+"Text": "Team Cura\u00e7ao '26 {flag_cw}"
+},
+{
+"ID": "Team_Cote_dIvoire_World_Cup_2026",
+"Text": "Team C\u00f4te d'Ivoire '26 {flag_ci}"
+},
+{
+"ID": "Team_Ecuador_World_Cup_2026",
+"Text": "Team Ecuador '26 {flag_ec}"
+},
+{
+"ID": "Team_Netherlands_World_Cup_2026",
+"Text": "Team Netherlands '26 {flag_nl}"
+},
+{
+"ID": "Team_Japan_World_Cup_2026",
+"Text": "Team Japan '26 {flag_jp}"
+},
+{
+"ID": "Team_Sweden_World_Cup_2026",
+"Text": "Team Sweden '26 {flag_se}"
+},
+{
+"ID": "Team_Tunisia_World_Cup_2026",
+"Text": "Team Tunisia '26 {flag_tn}"
+},
+{
+"ID": "Team_Belgium_World_Cup_2026",
+"Text": "Team Belgium '26 {flag_be}"
+},
+{
+"ID": "Team_Egypt_World_Cup_2026",
+"Text": "Team Egypt '26 {flag_eg}"
+},
+{
+"ID": "Team_Iran_World_Cup_2026",
+"Text": "Team Iran '26 {flag_ir}"
+},
+{
+"ID": "Team_New_Zealand_World_Cup_2026",
+"Text": "Team New Zealand '26 {flag_nz}"
+},
+{
+"ID": "Team_Spain_World_Cup_2026",
+"Text": "Team Spain '26 {flag_es}"
+},
+{
+"ID": "Team_Uruguay_World_Cup_2026",
+"Text": "Team Uruguay '26 {flag_uy}"
+},
+{
+"ID": "Team_Saudi_Arabia_World_Cup_2026",
+"Text": "Team Saudi Arabia '26 {flag_sa}"
+},
+{
+"ID": "Team_Cabo_Verde_World_Cup_2026",
+"Text": "Team Cabo Verde '26 {flag_cv}"
+},
+{
+"ID": "Team_France_World_Cup_2026",
+"Text": "Team France '26 {flag_fr}"
+},
+{
+"ID": "Team_Senegal_World_Cup_2026",
+"Text": "Team Senegal '26 {flag_sn}"
+},
+{
+"ID": "Team_Norway_World_Cup_2026",
+"Text": "Team Norway '26 {flag_no}"
+},
+{
+"ID": "Team_Iraq_World_Cup_2026",
+"Text": "Team Iraq '26 {flag_iq}"
+},
+{
+"ID": "Team_Argentina_World_Cup_2026",
+"Text": "Team Argentina '26 {flag_ar}"
+},
+{
+"ID": "Team_Austria_World_Cup_2026",
+"Text": "Team Austria '26 {flag_at}"
+},
+{
+"ID": "Team_Algeria_World_Cup_2026",
+"Text": "Team Algeria '26 {flag_dz}"
+},
+{
+"ID": "Team_Jordan_World_Cup_2026",
+"Text": "Team Jordan '26 {flag_jo}"
+},
+{
+"ID": "Team_Portugal_World_Cup_2026",
+"Text": "Team Portugal '26 {flag_pt}"
+},
+{
+"ID": "Team_Colombia_World_Cup_2026",
+"Text": "Team Colombia '26 {flag_co}"
+},
+{
+"ID": "Team_Uzbekistan_World_Cup_2026",
+"Text": "Team Uzbekistan '26 {flag_uz}"
+},
+{
+"ID": "Team_Congo_DR_World_Cup_2026",
+"Text": "Team Congo DR '26 {flag_cd}"
+},
+{
+"ID": "Team_England_World_Cup_2026",
+"Text": "Team England '26 {flag_en}"
+},
+{
+"ID": "Team_Croatia_World_Cup_2026",
+"Text": "Team Croatia '26 {flag_hr}"
+},
+{
+"ID": "Team_Ghana_World_Cup_2026",
+"Text": "Team Ghana '26 {flag_gh}"
+},
+{
+"ID": "Team_Panama_World_Cup_2026",
+"Text": "Team Panama '26 {flag_pa}"
+},
+{
+"ID": "Jynxzi_BALRIGHT",
+"Category": "Community_Spotlight",
+"Text": "BALRIGHT"
+},
+{
+"ID": "Junko",
+"Category": "Community_Spotlight_Creator",
+"Text": "Junko"
+},
+{
+"ID": "FASHIONABLY_EARLY",
+"Text": "FASHIONABLY EARLY"
+},
+{
+"ID": "FOOTBALL_IS_LIFE",
+"Text": "FOOTBALL IS LIFE"
+},
+{
+"ID": "HOLY_GOALIE",
+"Text": "HOLY GOALIE"
+},
+{
+"ID": "TOP_OF_THE_TABLE",
+"Text": "TOP OF THE TABLE"
+},
+{
+"ID": "POINTS_DONT_MATTER",
+"Text": "POINTS DON'T MATTER"
+},
+{
+"ID": "PLAYING_THE_REAL_GAME",
+"Text": "PLAYING THE REAL GAME"
+},
+{
+"ID": "INTERNATIONAL_ICON",
+"Text": "INTERNATIONAL ICON"
+},
+{
+"ID": "UPPER_90_SPECIALIST",
+"Text": "UPPER 90 SPECIALIST"
+},
+{
+"ID": "LONG_SHOT",
+"Text": "LONG SHOT"
+},
+{
+"ID": "S36_Grand_Champion",
+"Category": "SZN_1_Red",
+"Text": "S22 Grand Champion"
+},
+{
+"ID": "S36_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S22 RNG Champ"
+},
+{
+"ID": "S36_Grand_Champion_Snowday",
+"Category": "SZN_1_Red",
+"Text": "S22 Blizzard Wizard"
+},
+{
+"ID": "S36_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S22 Dunk Master"
+},
+{
+"ID": "S36_Grand_Champion_Dropshot",
+"Category": "SZN_1_Red",
+"Text": "S22 Floor Destroyer"
+},
+{
+"ID": "S36_Grand_Champion_Heatseeker",
+"Category": "SZN_1_Red",
+"Text": "S22 HEATSEEKER ACE"
+},
+{
+"ID": "S36_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S22 Supersonic Legend"
+},
+{
+"ID": "S36_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S22 RNGenius"
+},
+{
+"ID": "S36_SSL_Snowday",
+"Category": "SZN_1_White",
+"Text": "S22 Ice Titan"
+},
+{
+"ID": "S36_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S22 Legendary Baller"
+},
+{
+"ID": "S36_SSL_Dropshot",
+"Category": "SZN_1_White",
+"Text": "S22 Tile Annihilator"
+},
+{
+"ID": "S36_SSL_Heetseeker",
+"Category": "SZN_1_White",
+"Text": "S22 SUPER SEEKING LEGEND"
+},
+{
+"ID": "Mizuista",
+"Category": "Community_Spotlight",
+"Text": "Mizuista"
+},
+{
+"ID": "Mizuista_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "Mizuista"
+},
+{
+"ID": "New_Car_Who_Dis",
+"Text": "New Car, Who Dis?"
+},
+{
+"ID": "AoRL_Gol",
+"Text": "Gol"
+},
+{
+"ID": "AoRL_Tchiki_Tchiki",
+"Text": "Tchiki Tchiki"
+},
+{
+"ID": "AoRL_SAIKO_SAIKO",
+"Text": "SAIKO SAIKO"
+},
+{
+"ID": "KHearts_2026_Title01",
+"Text": "KEYBLADE'S CHOSEN"
+},
+{
+"ID": "RLCSWC_Title_01",
+"Text": "Heartless"
+},
+{
+"ID": "Unity2026_Title_01",
+"Text": "Diva Energy"
+},
+{
+"ID": "ViralBallGame2026_Title01",
+"Text": "FEIK"
+},
+{
+"ID": "ViralBallGame2026_Title02",
+"Text": "PINCH"
+},
+{
+"ID": "ViralBallGame2026_Title03",
+"Text": "Ball Game"
+},
+{
+"ID": "jstncrdbl_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "jstncrdbl"
+},
+{
+"ID": "jstncrdbl",
+"Category": "Community_Spotlight",
+"Text": "jstncrdbl"
+},
+{
+"ID": "Professional_Yapper_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "Professional Yapper"
+},
+{
+"ID": "Professional_Yapper",
+"Category": "Community_Spotlight",
+"Text": "Professional Yapper"
+},
+{
+"ID": "Unstoppable",
+"Category": "AuraFarmer",
+"Text": "UNSTOPPABLE {Train}"
+},
+{
+"ID": "HAT_TRICK",
+"Text": "HAT TRICK"
+},
+{
+"ID": "MAGICIAN",
+"Text": "MAGICIAN"
+},
+{
+"ID": "ILLUSIONIST",
+"Text": "ILLUSIONIST"
+},
+{
+"ID": "MAD_HATTER",
+"Text": "MAD HATTER"
+},
+{
+"ID": "S24_MVP_TRACKER",
+"Category": "StatTitleThreshold0",
+"StatName": "Title_S24_MVPs",
+"Text": "S24 MVPs: {StatValue}"
+},
+{
+"ID": "S24_WINS_TRACKER",
+"Category": "StatTitleThreshold0",
+"StatName": "Title_S24_Wins",
+"Text": "S24 Wins: {StatValue}"
+},
+{
+"ID": "S24_SHOTSONTARGET_TRACKER",
+"Category": "StatTitleThreshold0",
+"StatName": "Title_S24_ShotsOnTarget",
+"Text": "Shots on Target: {StatValue}"
+},
+{
+"ID": "S24_SHOTSALMOSTONTARGET_TRACKER",
+"Category": "StatTitleThreshold0",
+"StatName": "Title_S24_ShotsAlmostOnTarget",
+"Text": "Shots Almost on Target: {StatValue}"
+},
+{
+"ID": "Okay_Boomer",
+"Text": "Okay Boomer"
+},
+{
+"ID": "Triple_Threat",
+"Text": "Triple Threat"
+},
+{
+"ID": "P5_TAKE_YOUR_HEART",
+"Text": "TAKE YOUR HEART"
+},
+{
+"ID": "S23_3v3_TopRank_100",
+"Category": "TopRank_Purple",
+"Text": "S23 3V3 TOP 100",
+"SortPriority": 10
+},
+{
+"ID": "S23_3v3_TopRank_50",
+"Category": "TopRank_Purple",
+"Text": "S23 3V3 TOP 50",
+"SortPriority": 10
+},
+{
+"ID": "S23_3v3_TopRank_25",
+"Category": "TopRank_Purple",
+"Text": "S23 3V3 TOP 25",
+"SortPriority": 10
+},
+{
+"ID": "S23_3v3_TopRank_10",
+"Category": "TopRank_Purple",
+"Text": "S23 3V3 TOP 10",
+"SortPriority": 10
+},
+{
+"ID": "S23_3v3_TopRank_1",
+"Category": "TopRank_YellowAndPurple",
+"Text": "S23 3V3 GLOBAL #1",
+"SortPriority": 10
+},
+{
+"ID": "S23_2v2_TopRank_100",
+"Category": "TopRank_Purple",
+"Text": "S23 2V2 TOP 100",
+"SortPriority": 10
+},
+{
+"ID": "S23_2v2_TopRank_50",
+"Category": "TopRank_Purple",
+"Text": "S23 2V2 TOP 50",
+"SortPriority": 10
+},
+{
+"ID": "S23_2v2_TopRank_25",
+"Category": "TopRank_Purple",
+"Text": "S23 2V2 TOP 25",
+"SortPriority": 10
+},
+{
+"ID": "S23_2v2_TopRank_10",
+"Category": "TopRank_Purple",
+"Text": "S23 2V2 TOP 10",
+"SortPriority": 10
+},
+{
+"ID": "S23_2v2_TopRank_1",
+"Category": "TopRank_YellowAndPurple",
+"Text": "S23 2V2 GLOBAL #1",
+"SortPriority": 10
+},
+{
+"ID": "S23_1v1_TopRank_100",
+"Category": "TopRank_Purple",
+"Text": "S23 1V1 TOP 100",
+"SortPriority": 10
+},
+{
+"ID": "S23_1v1_TopRank_50",
+"Category": "TopRank_Purple",
+"Text": "S23 1V1 TOP 50",
+"SortPriority": 10
+},
+{
+"ID": "S23_1v1_TopRank_25",
+"Category": "TopRank_Purple",
+"Text": "S23 1V1 TOP 25",
+"SortPriority": 10
+},
+{
+"ID": "S23_1v1_TopRank_10",
+"Category": "TopRank_Purple",
+"Text": "S23 1V1 TOP 10",
+"SortPriority": 10
+},
+{
+"ID": "S23_1v1_TopRank_1",
+"Category": "TopRank_YellowAndPurple",
+"Text": "S23 1V1 GLOBAL #1",
+"SortPriority": 10
+},
+{
+"ID": "World_Championship_2026_Attendee",
+"Category": "Community_Spotlight",
+"Text": "RLCS World Championship 2026 Attendee"
+},
+{
+"ID": "ANIMATRONIC",
+"Text": "ANIMATRONIC"
+},
+{
+"ID": "RocketRivalry_S24_Team1",
+"Category": "Community_Spotlight",
+"Text": "FORK IN THE ROAD"
+},
+{
+"ID": "RocketRivalry_S24_Team1_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "FORK IN THE ROAD"
+},
+{
+"ID": "RocketRivalry_S24_Team2",
+"Category": "Community_Spotlight",
+"Text": "TENACIOUS LEGEND"
+},
+{
+"ID": "RocketRivalry_S24_Team2_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "TENACIOUS LEGEND"
+},
+{
+"ID": "RocketRivalry_S24_Team3",
+"Category": "Community_Spotlight",
+"Text": "FENOMENO"
+},
+{
+"ID": "RocketRivalry_S24_Team3_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "FENOMENO"
+},
+{
+"ID": "RocketRivalry_S24_Team4",
+"Category": "Community_Spotlight",
+"Text": "ALMOST IMPOSSIBLE"
+},
+{
+"ID": "RocketRivalry_S24_Team4_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "ALMOST IMPOSSIBLE"
+},
+{
+"ID": "RocketRivalry_S24_Team5",
+"Category": "Community_Spotlight",
+"Text": "FREESTYLER"
+},
+{
+"ID": "RocketRivalry_S24_Team5_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "FREESTYLER"
+},
+{
+"ID": "RocketRivalry_S24_Team6",
+"Category": "Community_Spotlight",
+"Text": "JACK OF ALL TRADES"
+},
+{
+"ID": "RocketRivalry_S24_Team6_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "JACK OF ALL TRADES"
+},
+{
+"ID": "RocketRivalry_S24_Team7",
+"Category": "Community_Spotlight",
+"Text": "MENA AURA"
+},
+{
+"ID": "RocketRivalry_S24_Team7_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "MENA AURA"
+},
+{
+"ID": "RocketRivalry_S24_Team8",
+"Category": "Community_Spotlight",
+"Text": "STAY TWISTY"
+},
+{
+"ID": "RocketRivalry_S24_Team8_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "STAY TWISTY"
+},
+{
+"ID": "RP_S24_FreeTitle01",
+"Text": "Passenger Princess"
+},
+{
+"ID": "RP_S24_PremiumTitle01",
+"Text": "Clip This"
+},
+{
+"ID": "RP_S24_PremiumTitle02",
+"Text": "Thanks for Watching"
+},
+{
+"ID": "RP_S24_PremiumTitle03",
+"Text": "Generational Talent"
+},
+{
+"ID": "S37_SSL_Heetseeker",
+"Category": "SZN_1_White",
+"Text": "S23 SUPER SEEKING LEGEND"
+},
+{
+"ID": "S37_SSL_Dropshot",
+"Category": "SZN_1_White",
+"Text": "S23 Tile Annihilator"
+},
+{
+"ID": "S37_SSL_Hoops",
+"Category": "SZN_1_White",
+"Text": "S23 Legendary Baller"
+},
+{
+"ID": "S37_SSL_Snowday",
+"Category": "SZN_1_White",
+"Text": "S23 Ice Titan"
+},
+{
+"ID": "S37_SSL_Rumble",
+"Category": "SZN_1_White",
+"Text": "S23 RNGenius"
+},
+{
+"ID": "S37_SuperSonic_Legend",
+"Category": "SZN_1_White",
+"Text": "S23 Supersonic Legend"
+},
+{
+"ID": "S37_Grand_Champion_Heatseeker",
+"Category": "SZN_1_Red",
+"Text": "S23 HEATSEEKER ACE"
+},
+{
+"ID": "S37_Grand_Champion_Dropshot",
+"Category": "SZN_1_Red",
+"Text": "S23 Floor Destroyer"
+},
+{
+"ID": "S37_Grand_Champion_Hoops",
+"Category": "SZN_1_Red",
+"Text": "S23 Dunk Master"
+},
+{
+"ID": "S37_Grand_Champion_Snowday",
+"Category": "SZN_1_Red",
+"Text": "S23 Blizzard Wizard"
+},
+{
+"ID": "S37_Grand_Champion_Rumble",
+"Category": "SZN_1_Red",
+"Text": "S23 RNG Champ"
+},
+{
+"ID": "S37_Grand_Champion",
+"Category": "SZN_1_Red",
+"Text": "S23 Grand Champion"
+},
+{
+"ID": "AutoTour_24_Bronze_1",
+"Text": "S24 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S24 {Bronze} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_Silver_1",
+"Text": "S24 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S24 {Silver} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_Gold_1",
+"Text": "S24 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S24 {Gold} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_Platinum_1",
+"Text": "S24 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S24 {Platinum} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_Diamond_1",
+"Text": "S24 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S24 {Diamond} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_Champion_1",
+"Text": "S24 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S24 {Champion} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_GrandChampion_1",
+"Text": "S24 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S24 {GrandChampion} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S24 {Legend} Tournament Winner"
+},
+{
+"ID": "AutoTour_24_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S24 {Legend} Tournament Winner"
+},
+{
+"ID": "Pentathlon_24_Bronze_1",
+"Text": "S24 {Bronze} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_Bronze_2",
+"Category": "AutoTour_Completed",
+"Text": "S24 {Bronze} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_Silver_1",
+"Text": "S24 {Silver} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_Silver_2",
+"Category": "AutoTour_Completed",
+"Text": "S24 {Silver} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_Gold_1",
+"Text": "S24 {Gold} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_Gold_2",
+"Category": "AutoTour_Completed",
+"Text": "S24 {Gold} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_Platinum_1",
+"Text": "S24 {Platinum} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_Platinum_2",
+"Category": "AutoTour_Completed",
+"Text": "S24 {Platinum} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_Diamond_1",
+"Text": "S24 {Diamond} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_Diamond_2",
+"Category": "AutoTour_Completed",
+"Text": "S24 {Diamond} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_Champion_1",
+"Text": "S24 {Champion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_Champion_2",
+"Category": "AutoTour_Completed",
+"Text": "S24 {Champion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_GrandChampion_1",
+"Text": "S24 {GrandChampion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_GrandChampion_2",
+"Category": "AutoTour_CompletedGC",
+"Text": "S24 {GrandChampion} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_SuperSonicLegend_1",
+"Category": "AutoTour_CompletedSuperSonicLegend_1",
+"Text": "S24 {Legend} Pentathlon Winner"
+},
+{
+"ID": "Pentathlon_24_SuperSonicLegend_2",
+"Category": "AutoTour_CompletedSuperSonicLegend_2",
+"Text": "S24 {Legend} Pentathlon Winner"
+},
+{
+"ID": "Champion_Gamer",
+"Category": "Community_Spotlight",
+"Text": "Champion Gamer"
+},
+{
+"ID": "Champion_Gamer_Creator",
+"Category": "Community_Spotlight_Creator",
+"Text": "Champion Gamer"
+},
+{
+"ID": "RLCS_Club_2026_KickOff_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Club Kick-Off Contender '26"
+},
+{
+"ID": "RLCS_Club_2026_KickOff_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Club Kick-Off Champion '26"
+},
+{
+"ID": "RLCS_Club_2027_Championship_Contender",
+"Category": "RLCS_Champion",
+"Text": "RLCS Club Championship Contender '27"
+},
+{
+"ID": "RLCS_Club_2027_Championship_Champion",
+"Category": "RLCS_Champion",
+"Text": "RLCS Club Championship Champion '27"
+},
+{
+"ID": "RLCS_CLUB_KICKOFF_2026_ATTENDEE",
+"Category": "Community_Spotlight",
+"Text": "RLCS Club Kick-Off Attendee '26"
+},
+{
+"ID": "RLCS_CLUB_CHAMPIONSHIP_2027_ATTENDEE",
+"Category": "Community_Spotlight",
+"Text": "RLCS Club Championship Attendee '27"
+}
+],
+"Categories": [
+{
+"ID": "Developer",
+"Color": "00FFAA",
+"GlowColor": "00FFFF"
+},
+{
+"ID": "Helper",
+"Color": "00FFAA"
+},
+{
+"ID": "Participant",
+"Color": "FFEB5C"
+},
+{
+"ID": "Champion",
+"Color": "FFEB5C",
+"GlowColor": "FFA300"
+},
+{
+"ID": "Ranked_Champion",
+"Color": "DBD2FF",
+"GlowColor": "8C50FF"
+},
+{
+"ID": "RLCS_Champion",
+"Color": "AEF7FF",
+"GlowColor": "43AFFF"
+},
+{
+"ID": "RLCS_Challenger",
+"Color": "43CDFF",
+"GlowColor": "9966CC"
+},
+{
+"ID": "AutoTour_Completed",
+"Color": "9BFF00"
+},
+{
+"ID": "AutoTour_CompletedGC",
+"Color": "FF2800",
+"GlowColor": "FF2800"
+},
+{
+"ID": "AutoTour_CompletedSuperSonicLegend_1",
+"Color": "F0FFF9",
+"GlowColor": "F0FFF9"
+},
+{
+"ID": "AutoTour_CompletedSuperSonicLegend_2",
+"Color": "FF8DDD",
+"GlowColor": "FF8DDD"
+},
+{
+"ID": "SZN_1_Red",
+"Color": "FF2800",
+"GlowColor": "FF2800"
+},
+{
+"ID": "SZN_1_White",
+"Color": "E8E8E8",
+"GlowColor": "E8E8E8"
+},
+{
+"ID": "Community_Spotlight_Creator",
+"Color": "BF5FFF",
+"GlowColor": "BF5FFF"
+},
+{
+"ID": "Community_Spotlight",
+"Color": "BF5FFF"
+},
+{
+"ID": "Gryffindor",
+"Color": "BEBEBE",
+"GlowColor": "C80752"
+},
+{
+"ID": "Hufflepuff",
+"Color": "BEBEBE",
+"GlowColor": "FFD046"
+},
+{
+"ID": "Ravenclaw",
+"Color": "BEBEBE",
+"GlowColor": "4D90CD"
+},
+{
+"ID": "Slytherin",
+"Color": "BEBEBE",
+"GlowColor": "006351"
+},
+{
+"ID": "PocketLeague",
+"Color": "FFA900",
+"GlowColor": "0062FF"
+},
+{
+"ID": "AuraFarmer",
+"Color": "E1F8FF",
+"GlowColor": "4B99F7"
+},
+{
+"ID": "MinusAura",
+"Color": "C31334",
+"GlowColor": "4A0000"
+},
+{
+"ID": "Rivalry_Red",
+"Color": "FF0000"
+},
+{
+"ID": "Rivalry_Blue",
+"Color": "2C9EFF"
+},
+{
+"ID": "Rivalry_Yellow",
+"Color": "F8BF26"
+},
+{
+"ID": "World_Cup_Gold",
+"Color": "FFCF5C"
+},
+{
+"ID": "StatTitleThreshold0",
+"Color": "FFFFFF",
+"GlowColor": "000000"
+},
+{
+"ID": "StatTitleThreshold1",
+"Color": "FFFFFF",
+"GlowColor": "03C1FF"
+},
+{
+"ID": "StatTitleThreshold2",
+"Color": "FFFFFF",
+"GlowColor": "B603FC"
+},
+{
+"ID": "StatTitleThreshold3",
+"Color": "FFFFFF",
+"GlowColor": "FF0370"
+},
+{
+"ID": "TopRank_Purple",
+"Color": "FFFFFF",
+"GlowColor": "FF8DDD"
+},
+{
+"ID": "TopRank_YellowAndPurple",
+"Color": "FFCF5C",
+"GlowColor": "FF8DDD"
+}
+]
+}

@@ -1,0 +1,548 @@
+{
+ "galactus": [
+  {
+   "case": "L08_blue_vs_raw_galactus",
+   "match": {
+    "score": [
+     6,
+     4
+    ],
+    "mercy": false,
+    "overtime": false,
+    "game_s": 364.1,
+    "secs": 40.6,
+    "touches": [
+     743,
+     646
+    ],
+    "timeouts": [
+     0,
+     0
+    ],
+    "ticks": 43686,
+    "ms_per_tick": [
+     0.641,
+     0.011
+    ]
+   },
+   "metabots": {
+    "meta": {
+     "live": false,
+     "time": "18:08:19",
+     "ticks": 43686,
+     "p50": 0.16770000001997687,
+     "p95": 1.332400000137568,
+     "p99": 1.5726000001450302,
+     "max": 5.395099999986996,
+     "roles": {
+      "BASE": 43686
+     },
+     "drivers": {
+      "BASE": 43686
+     },
+     "overhead_ms": {
+      "p50": 0.1254,
+      "p95": 0.1586,
+      "p99": 0.1966,
+      "max": 0.5881
+     },
+     "archetype": "L08",
+     "team": 0,
+     "index": 0,
+     "obs_delay_ticks": 0,
+     "children": [
+      "BASE"
+     ],
+     "wants_ball_predictions": {
+      "BASE": true
+     },
+     "children_alive": {
+      "BASE": true
+     },
+     "child_replies": {
+      "BASE": 43686
+     },
+     "passthrough": true,
+     "router_switches": 0,
+     "quirks": {},
+     "quirk_edits": 0,
+     "same_tick_hits": 43686,
+     "live_wait_timeouts": 0,
+     "stale_events": {},
+     "fallback_ticks": 0,
+     "driver": "BASE",
+     "bot": "MetaBot",
+     "seen_players": [
+      {
+       "i": 0,
+       "name": "MetaBot",
+       "team": 0,
+       "id": 1000,
+       "bot": true
+      },
+      {
+       "i": 1,
+       "name": "GalactusV2",
+       "team": 1,
+       "id": 1001,
+       "bot": true
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "case": "L08_orange_vs_raw_galactus",
+   "match": {
+    "score": [
+     6,
+     4
+    ],
+    "mercy": false,
+    "overtime": false,
+    "game_s": 357.2,
+    "secs": 41.5,
+    "touches": [
+     479,
+     750
+    ],
+    "timeouts": [
+     0,
+     0
+    ],
+    "ticks": 42866,
+    "ms_per_tick": [
+     0.153,
+     0.53
+    ]
+   },
+   "metabots": {
+    "meta": {
+     "live": false,
+     "time": "18:09:01",
+     "ticks": 42866,
+     "p50": 0.18679999993764795,
+     "p95": 1.251000000138447,
+     "p99": 1.4888999999129737,
+     "max": 5.2949000000808155,
+     "roles": {
+      "BASE": 42866
+     },
+     "drivers": {
+      "BASE": 42866
+     },
+     "overhead_ms": {
+      "p50": 0.1339,
+      "p95": 0.1669,
+      "p99": 0.2074,
+      "max": 0.6663
+     },
+     "archetype": "L08",
+     "team": 1,
+     "index": 1,
+     "obs_delay_ticks": 0,
+     "children": [
+      "BASE"
+     ],
+     "wants_ball_predictions": {
+      "BASE": true
+     },
+     "children_alive": {
+      "BASE": true
+     },
+     "child_replies": {
+      "BASE": 42866
+     },
+     "passthrough": true,
+     "router_switches": 0,
+     "quirks": {},
+     "quirk_edits": 0,
+     "same_tick_hits": 42866,
+     "live_wait_timeouts": 0,
+     "stale_events": {},
+     "fallback_ticks": 0,
+     "driver": "BASE",
+     "bot": "MetaBot",
+     "seen_players": [
+      {
+       "i": 0,
+       "name": "GalactusV2",
+       "team": 0,
+       "id": 1000,
+       "bot": true
+      },
+      {
+       "i": 1,
+       "name": "MetaBot",
+       "team": 1,
+       "id": 1001,
+       "bot": true
+      }
+     ]
+    }
+   },
+   "ok": true
+  }
+ ],
+ "contrast": [
+  {
+   "case": "A39_vs_A38",
+   "match": {
+    "score": [
+     1,
+     8
+    ],
+    "mercy": true,
+    "overtime": false,
+    "game_s": 315.2,
+    "secs": 80.5,
+    "touches": [
+     303,
+     349
+    ],
+    "timeouts": [
+     0,
+     0
+    ],
+    "ticks": 37828,
+    "ms_per_tick": [
+     1.544,
+     0.061
+    ]
+   },
+   "metabots": {
+    "A39": {
+     "live": false,
+     "time": "18:10:22",
+     "ticks": 37828,
+     "p50": 0.8323999995809572,
+     "p95": 2.731800000219664,
+     "p99": 3.1548000001748733,
+     "max": 46.45170000003418,
+     "roles": {
+      "AERIAL": 8557,
+      "BASE": 24545,
+      "GROUND": 4726
+     },
+     "drivers": {
+      "AERIAL": 8557,
+      "BASE": 24545,
+      "GROUND": 4726
+     },
+     "overhead_ms": {
+      "p50": 0.4168,
+      "p95": 0.4936,
+      "p99": 0.5473,
+      "max": 1.1271
+     },
+     "archetype": "A39",
+     "team": 0,
+     "index": 0,
+     "obs_delay_ticks": 0,
+     "children": [
+      "BASE",
+      "AERIAL",
+      "GROUND"
+     ],
+     "wants_ball_predictions": {
+      "BASE": false,
+      "AERIAL": false,
+      "GROUND": false
+     },
+     "children_alive": {
+      "BASE": true,
+      "AERIAL": true,
+      "GROUND": true
+     },
+     "child_replies": {
+      "BASE": 37828,
+      "AERIAL": 37828,
+      "GROUND": 37828
+     },
+     "passthrough": false,
+     "router_switches": 95,
+     "quirks": {},
+     "quirk_edits": 0,
+     "same_tick_hits": 37828,
+     "live_wait_timeouts": 0,
+     "stale_events": {},
+     "fallback_ticks": 0,
+     "driver": "BASE",
+     "bot": "MetaBot",
+     "seen_players": [
+      {
+       "i": 0,
+       "name": "MetaBot",
+       "team": 0,
+       "id": 1000,
+       "bot": true
+      },
+      {
+       "i": 1,
+       "name": "MetaBot",
+       "team": 1,
+       "id": 1001,
+       "bot": true
+      }
+     ]
+    },
+    "A38": {
+     "live": false,
+     "time": "18:10:22",
+     "ticks": 37828,
+     "p50": 0.8749000003263063,
+     "p95": 2.681100000245351,
+     "p99": 3.1675000000177533,
+     "max": 46.35870000038267,
+     "roles": {
+      "BASE": 26450,
+      "GROUND": 4108,
+      "DEFENSE": 7270
+     },
+     "drivers": {
+      "BASE": 26450,
+      "GROUND": 4108,
+      "DEFENSE": 7270
+     },
+     "overhead_ms": {
+      "p50": 0.4142,
+      "p95": 0.4918,
+      "p99": 0.5451,
+      "max": 0.8663
+     },
+     "archetype": "A38",
+     "team": 1,
+     "index": 1,
+     "obs_delay_ticks": 0,
+     "children": [
+      "BASE",
+      "DEFENSE",
+      "GROUND"
+     ],
+     "wants_ball_predictions": {
+      "BASE": false,
+      "DEFENSE": false,
+      "GROUND": false
+     },
+     "children_alive": {
+      "BASE": true,
+      "DEFENSE": true,
+      "GROUND": true
+     },
+     "child_replies": {
+      "BASE": 37828,
+      "DEFENSE": 37828,
+      "GROUND": 37828
+     },
+     "passthrough": false,
+     "router_switches": 71,
+     "quirks": {},
+     "quirk_edits": 0,
+     "same_tick_hits": 37828,
+     "live_wait_timeouts": 0,
+     "stale_events": {},
+     "fallback_ticks": 0,
+     "driver": "BASE",
+     "bot": "MetaBot",
+     "seen_players": [
+      {
+       "i": 0,
+       "name": "MetaBot",
+       "team": 0,
+       "id": 1000,
+       "bot": true
+      },
+      {
+       "i": 1,
+       "name": "MetaBot",
+       "team": 1,
+       "id": 1001,
+       "bot": true
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "case": "A38_vs_A39",
+   "match": {
+    "score": [
+     8,
+     2
+    ],
+    "mercy": false,
+    "overtime": false,
+    "game_s": 357.5,
+    "secs": 89.2,
+    "touches": [
+     358,
+     346
+    ],
+    "timeouts": [
+     0,
+     0
+    ],
+    "ticks": 42897,
+    "ms_per_tick": [
+     1.595,
+     0.046
+    ]
+   },
+   "metabots": {
+    "A38": {
+     "live": false,
+     "time": "18:11:52",
+     "ticks": 42897,
+     "p50": 0.8922000001803099,
+     "p95": 2.6102000001628767,
+     "p99": 3.095699999903445,
+     "max": 43.88580000022557,
+     "roles": {
+      "BASE": 27378,
+      "DEFENSE": 11594,
+      "GROUND": 3925
+     },
+     "drivers": {
+      "BASE": 27378,
+      "DEFENSE": 11594,
+      "GROUND": 3925
+     },
+     "overhead_ms": {
+      "p50": 0.4256,
+      "p95": 0.5319,
+      "p99": 0.6292,
+      "max": 2.1844
+     },
+     "archetype": "A38",
+     "team": 0,
+     "index": 0,
+     "obs_delay_ticks": 0,
+     "children": [
+      "BASE",
+      "DEFENSE",
+      "GROUND"
+     ],
+     "wants_ball_predictions": {
+      "BASE": false,
+      "DEFENSE": false,
+      "GROUND": false
+     },
+     "children_alive": {
+      "BASE": true,
+      "DEFENSE": true,
+      "GROUND": true
+     },
+     "child_replies": {
+      "BASE": 42897,
+      "DEFENSE": 42897,
+      "GROUND": 42897
+     },
+     "passthrough": false,
+     "router_switches": 68,
+     "quirks": {},
+     "quirk_edits": 0,
+     "same_tick_hits": 42897,
+     "live_wait_timeouts": 0,
+     "stale_events": {},
+     "fallback_ticks": 0,
+     "driver": "BASE",
+     "bot": "MetaBot",
+     "seen_players": [
+      {
+       "i": 0,
+       "name": "MetaBot",
+       "team": 0,
+       "id": 1000,
+       "bot": true
+      },
+      {
+       "i": 1,
+       "name": "MetaBot",
+       "team": 1,
+       "id": 1001,
+       "bot": true
+      }
+     ]
+    },
+    "A39": {
+     "live": false,
+     "time": "18:11:53",
+     "ticks": 42897,
+     "p50": 0.8546999997633975,
+     "p95": 2.6446000001669745,
+     "p99": 3.083799999785697,
+     "max": 43.560099999922386,
+     "roles": {
+      "AERIAL": 11902,
+      "BASE": 25390,
+      "GROUND": 5605
+     },
+     "drivers": {
+      "AERIAL": 11902,
+      "BASE": 25390,
+      "GROUND": 5605
+     },
+     "overhead_ms": {
+      "p50": 0.4224,
+      "p95": 0.5347,
+      "p99": 0.6472,
+      "max": 2.4419
+     },
+     "archetype": "A39",
+     "team": 1,
+     "index": 1,
+     "obs_delay_ticks": 0,
+     "children": [
+      "BASE",
+      "AERIAL",
+      "GROUND"
+     ],
+     "wants_ball_predictions": {
+      "BASE": false,
+      "AERIAL": false,
+      "GROUND": false
+     },
+     "children_alive": {
+      "BASE": true,
+      "AERIAL": true,
+      "GROUND": true
+     },
+     "child_replies": {
+      "BASE": 42897,
+      "AERIAL": 42897,
+      "GROUND": 42897
+     },
+     "passthrough": false,
+     "router_switches": 120,
+     "quirks": {},
+     "quirk_edits": 0,
+     "same_tick_hits": 42897,
+     "live_wait_timeouts": 0,
+     "stale_events": {},
+     "fallback_ticks": 0,
+     "driver": "AERIAL",
+     "bot": "MetaBot",
+     "seen_players": [
+      {
+       "i": 0,
+       "name": "MetaBot",
+       "team": 0,
+       "id": 1000,
+       "bot": true
+      },
+      {
+       "i": 1,
+       "name": "MetaBot",
+       "team": 1,
+       "id": 1001,
+       "bot": true
+      }
+     ]
+    }
+   },
+   "ok": true
+  }
+ ]
+}

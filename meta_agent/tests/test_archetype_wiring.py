@@ -74,7 +74,7 @@ def test_forced_ladder_id_uses_ladder_tuning(monkeypatch):
     monkeypatch.setenv("META_MODE", "2v2")
     roster, pick = resolve_roster("X")
     ladder = json.loads((ROOT / "config" / "ssl_plus_ladder.json").read_text(encoding="utf-8"))
-    assert pick == {"archetype": "L05", "tuning": ladder["tuning"]} and set(roster) == {Role.BASE}
+    assert pick == {"archetype": "L05", "tuning": ladder["tuning"], "tier": "SSL"} and set(roster) == {Role.BASE}
 
 
 def test_scripted_bots_only_at_s2_and_below():

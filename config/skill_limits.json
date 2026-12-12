@@ -1,0 +1,27 @@
+{
+ "note": "meta_agent/skill_limits.py (user 2026-12-11). boost.low: strength for Gold 2/3; from ramp_from it rises linearly from ramp_start to ssl at SSL. challenge.cancel_prob: share of ground challenge jumps cancelled. jump_delay: Kilobyte only, ticks at 120 Hz. SSL+ ladder steps (L01..) are never touched.",
+ "enabled": true,
+ "boost": {
+  "low": {
+   "G2": 0.2,
+   "G3": 0.3
+  },
+  "ramp_from": "P1",
+  "ramp_start": 0.4,
+  "ssl": 1.0
+ },
+ "challenge": {
+  "from_tier": "P1",
+  "cancel_prob": 0.08
+ },
+ "jump_delay": {
+  "from_tier": "P1",
+  "min_ticks": 1,
+  "max_ticks": 4
+ },
+ "reaction": {
+  "from_tier": "G2",
+  "start_ticks": 0,
+  "ssl_ticks": 0
+ }
+}

@@ -16,10 +16,15 @@ SPREAD = 25          # +-MMR spread from config/mmr_thresholds.json (math.oppone
 # Party Cannon V2 override for 2v2 was removed (user decision 2026-12-06: rank-accurate 2v2).
 DEFAULT_MMR = {10: 920, 11: 835}   # PLACEHOLDER local start MMR (Platinum-ish) until Phase 4 profile exists
 
-def _pick(arch, key, target, rng, exclude=()):
+def _avoid(cands, avoid, ident=lambda a: a["id"]):
+    """Drop recently played archetypes, but only while something else is left (never an empty pool)."""
+    left = [a for a in cands if ident(a) not in avoid]
+    return left or cands
+
+def _pick(arch, key, target, rng, exclude=(), avoid=()):
     pool = [a for a in arch["archetypes"] if a["id"] not in exclude]
     pool.sort(key=lambda a: abs(a[key] - target))
-    near = pool[:5]                      # nearest 5 archetypes by MMR, rolled uniformly
+    near = _avoid(pool[:5], avoid)       # nearest 5 archetypes by MMR, rolled uniformly (minus last match's)
     a = rng.choice(near)
     mmr = a[key] + rng.randint(-SPREAD, SPREAD)
     return {"archetype": a["id"], "archetype_name": a["name"], "tier": a["tier"], "mmr": mmr, "tuning": a["tuning"]}
@@ -62,13 +67,13 @@ def bot_range_1v1(local_mmr, cfg, start_mmr):
     hi = min(c1, max(c0, s0 + hf * (s1 - s0)))
     return t, d, lo, hi
 
-def _pick_shifted(arch, cfg, start_mmr, local_mmr, rng):
+def _pick_shifted(arch, cfg, start_mmr, local_mmr, rng, avoid=()):
     """1v1 below the SSL+ ladder: the archetype comes from the sampled bot tier, the opponent MMR from the player's MMR."""
     t, d, lo, hi = bot_range_1v1(local_mmr, cfg, start_mmr)
     c0, c1 = cfg.get("clamp", [0.0, 21.99])
     skill = min(c1, max(c0, rng.uniform(lo, hi)))
     bt = int(skill)
-    pool = [a for a in arch["archetypes"] if a["tier"] == TIERS[bt]]
+    pool = _avoid([a for a in arch["archetypes"] if a["tier"] == TIERS[bt]], avoid)
     a = rng.choice(pool)
     mmr = local_mmr + rng.randint(-SPREAD, SPREAD)
     p = {"archetype": a["id"], "archetype_name": a["name"], "tier": a["tier"], "mmr": mmr, "tuning": a["tuning"]}
@@ -76,9 +81,12 @@ def _pick_shifted(arch, cfg, start_mmr, local_mmr, rng):
             "sampled_bot_skill": round(skill, 4), "bot_tier": TIERS[bt]}
     return p, info
 
-def roll_match(playlist, local_mmr, archetypes, arenas, names, rng, ladder=None, bot_range=None, start_mmr=None):
+def roll_match(playlist, local_mmr, archetypes, arenas, names, rng, ladder=None, bot_range=None, start_mmr=None,
+               avoid=()):
     """bot_range: config/bot_range_1v1.json, start_mmr: config/mmr_thresholds.json 1v1 start_mmr (both needed for the
-    division-aware 1v1 shift; without them, or with enabled=false, 1v1 rolls the nearest archetypes by MMR as before)."""
+    division-aware 1v1 shift; without them, or with enabled=false, 1v1 rolls the nearest archetypes by MMR as before).
+    avoid: archetype ids of the previous 1v1 match, not rolled again while the pool has another one (the SSL+ ladder
+    steps are MMR-exact and ignore it). 2v2 never rolls one archetype twice in a match (exclude=taken)."""
     if playlist not in (10, 11): raise ValueError("playlist must be 10 (1v1) or 11 (2v2)")
     key = "mmr_1v1" if playlist == 10 else "mmr_2v2"
     n_opp, n_mate = (1, 0) if playlist == 10 else (2, 1)
@@ -105,11 +113,11 @@ def roll_match(playlist, local_mmr, archetypes, arenas, names, rng, ladder=None,
     shift_info = None
     for _ in range(n_opp + n_mate):
         if shift:
-            p, shift_info = _pick_shifted(archetypes, bot_range, start_mmr, local_mmr, rng)
+            p, shift_info = _pick_shifted(archetypes, bot_range, start_mmr, local_mmr, rng, avoid if playlist == 10 else ())
         elif in_plus and len(taken) < len(plus):
             p = _pick_ssl_plus(plus, key, local_mmr, taken)
         else:
-            p = _pick(pool, key, local_mmr, rng, exclude=taken)
+            p = _pick(pool, key, local_mmr, rng, exclude=taken, avoid=avoid if playlist == 10 else ())
             if fury_zone:
                 p["mmr"] = local_mmr + rng.randint(-SPREAD, SPREAD)
         taken.append(p["archetype"]); picks.append(p)
@@ -124,6 +132,20 @@ def roll_match(playlist, local_mmr, archetypes, arenas, names, rng, ladder=None,
             "map_upk": arena["id"], "map_name": arena["name"], "opponents": picks[:n_opp], "teammates": picks[n_opp:],
             "created": time.time(), "calibrated": False, "bot_range_1v1": shift_info}
 
+def apply_cosmetics(m, cos, rng, loadout_dir):
+    """Car preset / banner / title per bot (meta_agent/cosmetics.py); writes one RLBot loadout file per bot."""
+    from meta_agent.cosmetics import TIERS, render_loadout_toml
+    loadout_dir.mkdir(parents=True, exist_ok=True)
+    for team, group in (("blue", m["teammates"]), ("orange", m["opponents"])):
+        for i, p in enumerate(group):
+            tier = p.get("tier") if p.get("tier") in TIERS else "SSL"      # SSL+ ladder steps
+            c = cos.roll(tier, team, rng)
+            f = loadout_dir / f"{team}{i}.toml"
+            f.write_text(render_loadout_toml(c["loadout"]), encoding="utf-8", newline="\n")
+            p["cosmetics"] = c
+            p["loadout_file"] = f.as_posix()
+    return m
+
 def render_toml(m, bot_toml=META_BOT_TOML):
     L = ['[rlbot]', 'launcher = "NoLaunch"', 'auto_start_agents = true', 'wait_for_agents = true', '',
          '[match]', 'game_mode = "Soccar"', f'game_map_upk = "{m["map_upk"]}"', 'skip_replays = false',
@@ -131,7 +153,10 @@ def render_toml(m, bot_toml=META_BOT_TOML):
          '[[cars]]', 'team = 0', 'type = "human"', '']
     for team, group in ((0, m["teammates"]), (1, m["opponents"])):
         for p in group:
-            L += ['[[cars]]', f'team = {team}', f'name = "{p["name"]}"', f'config_file = "{p.get("bot_toml", bot_toml)}"', '']
+            L += ['[[cars]]', f'team = {team}', f'name = "{p["name"]}"', f'config_file = "{p.get("bot_toml", bot_toml)}"']
+            if p.get("loadout_file"):
+                L.append(f'loadout_file = "{p["loadout_file"]}"')
+            L.append('')
     if (ROOT / "data" / "fast_match.flag").exists():      # test aid: first goal ends the match (still a natural full-time end)
         L += ['[mutators]', 'max_score = "OneGoal"', '']
     return "\n".join(L)
@@ -147,13 +172,29 @@ def write_summary(m, path):
         L.append(f"mate{i}={p['name']}|{p['archetype']}|{p['archetype_name']}|{p['tier']}|{p['mmr']}")
     path.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
 
+def previous_1v1_archetypes(path):
+    """Archetype ids of the last rolled 1v1 match (runtime/current_match.json before it is overwritten)."""
+    try:
+        m = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ()
+    if m.get("mode") != "1v1":
+        return ()
+    return tuple(p["archetype"] for p in m.get("opponents", []) if "archetype" in p)
+
 def main(argv):
     playlist = int(argv[1]); mmr = int(argv[2]) if len(argv) > 2 else DEFAULT_MMR[playlist]
     ld = lambda f: json.loads((ROOT / "config" / f).read_text(encoding="utf-8"))
+    avoid = previous_1v1_archetypes(ROOT / "runtime" / "current_match.json")
     m = roll_match(playlist, mmr, ld("archetypes.json"), ld("arenas.json"), ld("player_names.json"), random.Random(),
                    ladder=ld("ssl_plus_ladder.json"), bot_range=ld("bot_range_1v1.json"),
-                   start_mmr=ld("mmr_thresholds.json")["playlists"]["1v1"]["start_mmr"])
+                   start_mmr=ld("mmr_thresholds.json")["playlists"]["1v1"]["start_mmr"], avoid=avoid)
     (ROOT / "runtime").mkdir(exist_ok=True)
+    try:
+        from meta_agent.cosmetics import Cosmetics
+        apply_cosmetics(m, Cosmetics(ld("cosmetics.json")), random.Random(), ROOT / "runtime" / "loadouts")
+    except Exception as e:                       # cosmetics must never block a match: bots keep their own loadout
+        print(f"cosmetics skipped: {e!r}", file=sys.stderr)
     (ROOT / "runtime" / "current_match.json").write_text(json.dumps(m, indent=2), encoding="utf-8")
     (ROOT / "runtime" / "current_match.toml").write_text(render_toml(m), encoding="utf-8", newline="\n")
     write_summary(m, ROOT / "runtime" / "match_summary.txt")

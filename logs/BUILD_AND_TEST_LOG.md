@@ -235,3 +235,23 @@ anked modeotpack	orch-archive`.
 ## 2026-12-08 installer + launcher
 - pip: pywebview 6.2.1, pythonnet 3.2.1, clr_loader 0.3.1, bottle 0.13.5, proxy_tools 0.1.0 into .venv (PIP_CACHE_DIR D:\ranked mode\cache\pip). WebView2 runtime 158.0.4370.61.
 - pytest 250 passed; plugin\build\Release\mmr_test.exe: all passed. UI JS: node --check ok + fake-DOM run ok.
+
+## 2026-12-09 proxy lock-down + tactical router + playstyles
+- pytest 337 passed (new: meta_agent/tests/test_proxy_fixes.py 18, test_playstyles.py 32, router/mux rewrites). mmr_test all passed, bridge_test ok (C++ unchanged).
+- scripts/verify_proxy.py 300 s RocketSim lockstep (same-tick now):
+  | case | score (blue-orange) | timeouts | MetaBot overhead p50/p95/max ms | notes |
+  |---|---|---|---|---|
+  | L08 blue vs raw Galactus | 6-4 | 0/0 | 0.125/0.159/0.588 | passthrough, bp True, same-tick 43686/43686 |
+  | raw Galactus vs L08 orange | 6-4 | 0/0 | 0.134/0.167/0.666 | passthrough, bp True, same-tick 42866/42866 |
+  | A39 aerial vs A38 counter (C3) | 1-8 | 0/0 | 0.42/0.49/1.13 | A39 AER 8557 BAS 24545 GRO 4726; A38 DEF 7270 BAS 26450 GRO 4108 |
+  | A38 vs A39 | 8-2 | 0/0 | 0.43/0.53/2.44 | A38 DEF 11594 BAS 27378 GRO 3925; A39 AER 11902 BAS 25390 GRO 5605 |
+- Overhead = MetaBot step minus time waiting for child answers. Step p95 incl. waiting 1.25-2.73 ms (lockstep, = child inference; not the live 120 Hz number).
+- calib_style 300 s vs ruler (Kilobyte C2), goal diff over 2 matches: 1v1 A37 -8, A38 -1, A39 -4; 2v2 A37 0, A38 -2, A39 0. Timeouts 0.
+- calib_style 4 matches (seeds 31-34) vs ruler: 1v1 (overrides) A37 0, A39 +2, A38 -4; 2v2 overrides A37 0, A39 -12; 2v2 original A37 +4, A39 -8. 0 timeouts. pytest 338 passed.
+- calib_style 2v2 A39 with Justin AERIAL (4 matches): diff -1 (was -8 with Necto). 0 timeouts.
+- 2026-12-11 launcher crash handling: pytest 341 passed (+3 lifecycle retry tests; test_live_mux_returns_same_tick_controls budget 0.2 s after a load flake). Live retry of PLAY not yet run.
+
+## 2026-12-11 cosmetics + equalizer
+- pytest: 378 passed (before final config), test_cosmetics 17 passed, test_skill_limits 20 passed.
+- verify_limits 300 s: widened challenge window, no delay: A28 7-4/3-4, A37 4-5/5-2, A16 2-5/0-3 (new-old).
+- 2026-12-12: pytest 378 passed (limit tests now read config values).

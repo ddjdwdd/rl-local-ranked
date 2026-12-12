@@ -104,3 +104,18 @@ Not started: the division-aware 1v1 percentile shift and the release reset.
 - With `enabled: false` the old 1v1 roll runs (nearest 5 archetypes + Fury, ladder from 1254).
 - Labels changed from "SSL+ Kira" to "SSL Kira" (user: "ssl+ bots should be ssl"). The post-match rank of a ladder bot follows its step MMR: Fury and Kilobyte SSL show GC2, Megabyte and Rain GC3, Kira and up SSL.
 - pytest 208 passed. Not played live.
+
+## Proxy lock-down (2026-12-09)
+The three bugs from the 1545 MMR GalactusV2 loss are fixed and covered by tests. While auditing the applied patch, one more bug turned up: `copy.deepcopy` cannot copy rlbot_flatbuffers objects, so the agent_id patch silently fell back to the unpatched config with `meta/ranked`. It now copies through pack/unpack. Headless lockstep also had a one-tick lag; it now uses the same same-tick exchange as live play.
+
+- **Mux.** Ball prediction is sent before each packet. Each tick waits a bounded time for the same-tick answer: 5 ms, or 20 ms until the first answer arrives. The observation delay delays the prediction together with its packet. Controls pass through untouched when Throttle is a no-op. When there is a single child, no delay, no throttle and no quirks, Router, ObsDelayBuffer and Throttle are skipped entirely. That covers every SSL ladder step and the C1+ single-child archetypes.
+- **Router.** Rules run in the bot's own attacking frame. Triggers are DEFENSE, AERIAL (including side walls; the bot must be closer to the ball than the nearest opponent), GROUND (possession, enter 320 uu / exit 460 uu) and KICKOFF. Each archetype has its own priority order, thresholds, hysteresis and kickoff role. Airborne Lock is kept. Leaving a kickoff waits a full hysteresis. The default role is BASE.
+- **Playstyle families.** Seven families: aggressive_ballchaser, flick_dribble, aerial_mechanical, counter_attacker, shadow_defender, demo_disruptor and balanced_allrounder.
+  - Each family sets the router block, preferred specialist roles (the bots stay the same, level-matched ones) and quirks.
+  - C1 through SSL use obs_delay 0. B1 through D3 keep their delays.
+  - Quirks (boost_conservation, aggression_boost_bias) only touch the boost button, only with wheels down. They need the launcher toggle `style_quirks` (default off), and they never apply at GC1 and above or on the ladder.
+- **Rolls.** 1v1 does not roll the previous match's archetype again while another one is available; ladder steps are exempt. 2v2 never duplicates an archetype.
+- **Verification** (RocketSim, 300 s):
+  - L08 vs raw GalactusV2: 1–1 in matches and 10–10 in goals. 0 timeouts, full same-tick, MetaBot overhead p95 0.16 ms.
+  - C3 A38 counter_attacker beat A39 aerial_mechanical 8–1 and 8–2, with clearly different role mixes and overhead p95 ≤ 0.53 ms.
+- **Open questions.** The C3 strength gap needs a calibration decision. G2–P2 archetypes are a single Kilobyte, so they only differ when quirks are on.

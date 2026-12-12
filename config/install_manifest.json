@@ -39,6 +39,24 @@
  },
  "bots": [
   {
+   "id": "Beast",
+   "source": "botpack",
+   "folder": "botpack/Beast",
+   "tomls": [
+    "botpack/Beast/beast.bot.toml"
+   ],
+   "exes": [
+    "botpack/Beast/x86_64-pc-windows-msvc/beastbot.exe"
+   ],
+   "names": [
+    "Beast from the East"
+   ],
+   "used_by": [
+    "A02",
+    "A03"
+   ]
+  },
+  {
    "id": "ChronosV2",
    "source": "botpack",
    "folder": "botpack/ChronosV2",
@@ -453,6 +471,24 @@
     "A48",
     "A49",
     "A50"
+   ]
+  },
+  {
+   "id": "TensorBot",
+   "source": "botpack",
+   "folder": "botpack/TensorBot",
+   "tomls": [
+    "botpack/TensorBot/bot.toml"
+   ],
+   "exes": [
+    "botpack/TensorBot/x86_64-pc-windows-msvc/bot.exe"
+   ],
+   "names": [
+    "TensorBot"
+   ],
+   "used_by": [
+    "A01",
+    "A02"
    ]
   },
   {

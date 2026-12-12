@@ -3,7 +3,6 @@ import os
 import socket
 import subprocess
 import threading
-import time
 
 from rlbot import flat
 from meta_agent.framing import FrameReader, pack_frame
@@ -18,15 +17,31 @@ class ChildHost:
         self.log_file = log_file
         self.process = None
         self._srv = self._conn = None
+        self._log_fp = None
         self._ready = threading.Event()
         self._latest = None
         self._lock = threading.Lock()
+        self._cv = threading.Condition(self._lock)
+        self._send_lock = threading.Lock()
         self._alive = False
         self.replies = 0
-        self._cv = threading.Condition()
+        self.wants_ball_predictions = False
 
     def _send(self, msg):
-        self._conn.sendall(pack_frame(flat.CorePacket(msg).pack()))
+        frame = pack_frame(flat.CorePacket(msg).pack())
+        with self._send_lock:
+            self._conn.sendall(frame)
+
+    def _child_match_config(self):
+        """Return match_config with this car's CustomBot agent_id patched to the child's agent_id."""
+        # flatbuffers objects cannot be deepcopied (TypeError: cannot pickle) -> copy via pack/unpack
+        mc = flat.MatchConfiguration.unpack(self.match_config.pack())
+        for pc in mc.player_configurations or []:
+            if pc.player_id == self.player_id:
+                if isinstance(pc.variety, flat.CustomBot):
+                    pc.variety.agent_id = self.agent_id
+                break
+        return mc
 
     def start(self, timeout=60):
         self._srv = socket.socket()
@@ -34,7 +49,11 @@ class ChildHost:
         self._srv.listen(1)
         env = dict(os.environ, RLBOT_AGENT_ID=self.agent_id, RLBOT_SERVER_IP="127.0.0.1",
                    RLBOT_SERVER_PORT=str(self._srv.getsockname()[1]), **self.env_extra)
-        out = open(self.log_file, "wb") if self.log_file else subprocess.DEVNULL
+        if self.log_file:
+            self._log_fp = open(self.log_file, "wb")
+            out = self._log_fp
+        else:
+            out = subprocess.DEVNULL
         self.process = subprocess.Popen(self.command, cwd=self.cwd, env=env, stdout=out, stderr=subprocess.STDOUT)
         self._srv.settimeout(timeout)
         self._conn, _ = self._srv.accept()
@@ -57,29 +76,36 @@ class ChildHost:
                     msg = flat.InterfacePacket.unpack(raw).message
                     if isinstance(msg, flat.ConnectionSettings) and not sent_setup:
                         sent_setup = True
-                        self._send(self.match_config)
+                        self.wants_ball_predictions = bool(getattr(msg, "wants_ball_predictions", False))
+                        self._send(self._child_match_config())
                         self._send(self.field_info)
                         self._send(flat.ControllableTeamInfo(self.team, [flat.ControllableInfo(self.player_index, self.player_id)]))
                     elif isinstance(msg, flat.InitComplete):
                         self._ready.set()
                     elif isinstance(msg, flat.PlayerInput):
-                        with self._lock:
+                        with self._cv:
                             self._latest = msg
                             self.replies += 1
-                        with self._cv:
                             self._cv.notify_all()
         except OSError:
             pass
         finally:
-            self._alive = False
+            with self._cv:
+                self._alive = False
+                self._cv.notify_all()
+
+    def send_ball_prediction(self, ball_prediction):
+        if self.wants_ball_predictions and ball_prediction is not None:
+            self._send(ball_prediction)
 
     def send_packet(self, packet):
         self._send(packet)
 
     def wait_replies(self, count, timeout=1.0):
-        """block until the child has sent `count` inputs in total (headless lockstep); False on timeout."""
+        """Block until the child has sent `count` inputs in total; False on timeout."""
         with self._cv:
-            return self._cv.wait_for(lambda: self.replies >= count or not self._alive, timeout)
+            self._cv.wait_for(lambda: self.replies >= count or not self._alive, timeout)
+            return self.replies >= count    # a dead child ends the wait early but is not an answer
 
     def poll_input(self):
         """Return the newest PlayerInput received since the last call, or None."""
@@ -88,7 +114,9 @@ class ChildHost:
         return msg
 
     def stop(self):
-        self._alive = False
+        with self._cv:
+            self._alive = False
+            self._cv.notify_all()
         try:
             if self._conn:
                 self._send(flat.DisconnectSignal())
@@ -105,3 +133,9 @@ class ChildHost:
             except subprocess.TimeoutExpired:
                 self.process.kill()
                 self.process.wait(timeout=5)
+        if self._log_fp:
+            try:
+                self._log_fp.close()
+            except OSError:
+                pass
+            self._log_fp = None

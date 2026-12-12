@@ -15,6 +15,15 @@
       "--no-ui"
      ],
      "level": 1
+    },
+    {
+     "role": "GROUND",
+     "bot": "TensorBot",
+     "bot_toml": "D:/ranked mode/botpack/TensorBot/bot.toml",
+     "args": [],
+     "level": 1,
+     "v4": false,
+     "ms": 1.185
     }
    ],
    "children_2v2": [
@@ -45,6 +54,24 @@
       "--no-ui"
      ],
      "level": 2
+    },
+    {
+     "role": "DEFENSE",
+     "bot": "Beast from the East",
+     "bot_toml": "D:/ranked mode/botpack/Beast/beast.bot.toml",
+     "args": [],
+     "level": 2,
+     "v4": false,
+     "ms": 1.062
+    },
+    {
+     "role": "GROUND",
+     "bot": "TensorBot",
+     "bot_toml": "D:/ranked mode/botpack/TensorBot/bot.toml",
+     "args": [],
+     "level": 1,
+     "v4": false,
+     "ms": 1.185
     }
    ],
    "children_2v2": [
@@ -75,6 +102,15 @@
       "--no-ui"
      ],
      "level": 3
+    },
+    {
+     "role": "AERIAL",
+     "bot": "Beast from the East",
+     "bot_toml": "D:/ranked mode/botpack/Beast/beast.bot.toml",
+     "args": [],
+     "level": 2,
+     "v4": false,
+     "ms": 1.062
     }
    ],
    "children_2v2": [
@@ -719,7 +755,7 @@
      "level": 12
     },
     {
-     "role": "GROUND",
+     "role": "DEFENSE",
      "bot": "Element",
      "bot_toml": "D:/ranked mode/botpack/Element/bot.toml",
      "args": [],
@@ -758,7 +794,7 @@
      "level": 13
     },
     {
-     "role": "AERIAL",
+     "role": "DEFENSE",
      "bot": "Element",
      "bot_toml": "D:/ranked mode/botpack/Element/bot.toml",
      "args": [],
@@ -875,7 +911,7 @@
      "level": 14
     },
     {
-     "role": "AERIAL",
+     "role": "DEFENSE",
      "bot": "Element",
      "bot_toml": "D:/ranked mode/botpack/Element/bot.toml",
      "args": [],
@@ -992,7 +1028,7 @@
      "level": 15
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "Element",
      "bot_toml": "D:/ranked mode/botpack/Element/bot.toml",
      "args": [],
@@ -1031,7 +1067,7 @@
      "level": 15
     },
     {
-     "role": "GROUND",
+     "role": "AERIAL",
      "bot": "Element",
      "bot_toml": "D:/ranked mode/botpack/Element/bot.toml",
      "args": [],
@@ -1118,7 +1154,7 @@
      "level": 16
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "Necto",
      "bot_toml": "D:/ranked mode/botpack/Necto/bot.toml",
      "args": [],
@@ -1140,7 +1176,7 @@
      "level": 16
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "Necto",
      "bot_toml": "D:/ranked mode/botpack/Necto/bot.toml",
      "args": [],
@@ -1214,7 +1250,7 @@
      "level": 17
     },
     {
-     "role": "AERIAL",
+     "role": "DEFENSE",
      "bot": "Necto",
      "bot_toml": "D:/ranked mode/botpack/Necto/bot.toml",
      "args": [],
@@ -1236,7 +1272,7 @@
      "level": 17
     },
     {
-     "role": "AERIAL",
+     "role": "DEFENSE",
      "bot": "Necto",
      "bot_toml": "D:/ranked mode/botpack/Necto/bot.toml",
      "args": [],
@@ -1310,7 +1346,7 @@
      "level": 17
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "Necto",
      "bot_toml": "D:/ranked mode/botpack/Necto/bot.toml",
      "args": [],
@@ -1332,7 +1368,7 @@
      "level": 17
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "Necto",
      "bot_toml": "D:/ranked mode/botpack/Necto/bot.toml",
      "args": [],
@@ -1358,7 +1394,7 @@
      "level": 18
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "Necto",
      "bot_toml": "D:/ranked mode/botpack/Necto/bot.toml",
      "args": [],
@@ -1367,7 +1403,7 @@
      "ms": 0.432
     },
     {
-     "role": "GROUND",
+     "role": "AERIAL",
      "bot": "Justin The Ball Destroyer GCO",
      "bot_toml": "D:/ranked mode/botpack/Justin The Ball Destroyer GCO/bot.toml",
      "args": [],
@@ -1389,7 +1425,7 @@
      "level": 18
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "Necto",
      "bot_toml": "D:/ranked mode/botpack/Necto/bot.toml",
      "args": [],
@@ -1415,7 +1451,7 @@
      "level": 18
     },
     {
-     "role": "AERIAL",
+     "role": "DEFENSE",
      "bot": "Justin The Ball Destroyer GCO",
      "bot_toml": "D:/ranked mode/botpack/Justin The Ball Destroyer GCO/bot.toml",
      "args": [],
@@ -1446,7 +1482,7 @@
      "level": 18
     },
     {
-     "role": "AERIAL",
+     "role": "DEFENSE",
      "bot": "Justin The Ball Destroyer GCO",
      "bot_toml": "D:/ranked mode/botpack/Justin The Ball Destroyer GCO/bot.toml",
      "args": [],
@@ -1472,7 +1508,7 @@
      "level": 18
     },
     {
-     "role": "GROUND",
+     "role": "AERIAL",
      "bot": "Necto",
      "bot_toml": "D:/ranked mode/botpack/Necto/bot.toml",
      "args": [],
@@ -1481,7 +1517,7 @@
      "ms": 0.432
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "Justin The Ball Destroyer GCO",
      "bot_toml": "D:/ranked mode/botpack/Justin The Ball Destroyer GCO/bot.toml",
      "args": [],
@@ -1503,13 +1539,13 @@
      "level": 18
     },
     {
-     "role": "GROUND",
-     "bot": "Necto",
-     "bot_toml": "D:/ranked mode/botpack/Necto/bot.toml",
+     "role": "AERIAL",
+     "bot": "Justin The Ball Destroyer GCO",
+     "bot_toml": "D:/ranked mode/botpack/Justin The Ball Destroyer GCO/bot.toml",
      "args": [],
-     "level": 17,
+     "level": 19,
      "v4": false,
-     "ms": 0.432
+     "ms": 0.529
     }
    ]
   },
@@ -1586,7 +1622,7 @@
      "level": 19
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "Justin The Ball Destroyer GCO",
      "bot_toml": "D:/ranked mode/botpack/Justin The Ball Destroyer GCO/bot.toml",
      "args": [],
@@ -1595,7 +1631,7 @@
      "ms": 0.529
     },
     {
-     "role": "GROUND",
+     "role": "AERIAL",
      "bot": "Nexto",
      "bot_toml": "D:/ranked mode/botpack/Nexto/bot.toml",
      "args": [],
@@ -1617,7 +1653,7 @@
      "level": 19
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "Justin The Ball Destroyer GCO",
      "bot_toml": "D:/ranked mode/botpack/Justin The Ball Destroyer GCO/bot.toml",
      "args": [],
@@ -1643,7 +1679,7 @@
      "level": 19
     },
     {
-     "role": "GROUND",
+     "role": "AERIAL",
      "bot": "Justin The Ball Destroyer GCO",
      "bot_toml": "D:/ranked mode/botpack/Justin The Ball Destroyer GCO/bot.toml",
      "args": [],
@@ -1652,7 +1688,7 @@
      "ms": 0.529
     },
     {
-     "role": "DEFENSE",
+     "role": "GROUND",
      "bot": "Wisp v2-75B",
      "bot_toml": "D:/ranked mode/botpack/WispV2/wisp.bot.toml",
      "args": [],
@@ -1674,7 +1710,7 @@
      "level": 19
     },
     {
-     "role": "GROUND",
+     "role": "AERIAL",
      "bot": "Justin The Ball Destroyer GCO",
      "bot_toml": "D:/ranked mode/botpack/Justin The Ball Destroyer GCO/bot.toml",
      "args": [],
@@ -1700,7 +1736,7 @@
      "level": 20
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "Ducky",
      "bot_toml": "D:/ranked mode/botpack/Ducky/bot.toml",
      "args": [],
@@ -1709,7 +1745,7 @@
      "ms": 0.09
     },
     {
-     "role": "GROUND",
+     "role": "AERIAL",
      "bot": "Nexto",
      "bot_toml": "D:/ranked mode/botpack/Nexto/bot.toml",
      "args": [],
@@ -1731,7 +1767,7 @@
      "level": 20
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "Ducky",
      "bot_toml": "D:/ranked mode/botpack/Ducky/bot.toml",
      "args": [],
@@ -1757,7 +1793,7 @@
      "level": 20
     },
     {
-     "role": "DEFENSE",
+     "role": "GROUND",
      "bot": "Nexto",
      "bot_toml": "D:/ranked mode/botpack/Nexto/bot.toml",
      "args": [],
@@ -1766,7 +1802,7 @@
      "ms": 0.514
     },
     {
-     "role": "GROUND",
+     "role": "DEFENSE",
      "bot": "Wisp v2-75B",
      "bot_toml": "D:/ranked mode/botpack/WispV2/wisp.bot.toml",
      "args": [],
@@ -1788,7 +1824,7 @@
      "level": 20
     },
     {
-     "role": "DEFENSE",
+     "role": "GROUND",
      "bot": "Nexto",
      "bot_toml": "D:/ranked mode/botpack/Nexto/bot.toml",
      "args": [],
@@ -1814,7 +1850,7 @@
      "level": 21
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "?",
      "bot_toml": "D:/ranked mode/botpack/QuestionMark/bot.toml",
      "args": [],
@@ -1823,7 +1859,7 @@
      "ms": 0.481
     },
     {
-     "role": "DEFENSE",
+     "role": "AERIAL",
      "bot": "Ripple v1.1",
      "bot_toml": "D:/ranked mode/botpack/Ripple/ripple-v1.1.bot.toml",
      "args": [],
@@ -1845,7 +1881,7 @@
      "level": 21
     },
     {
-     "role": "AERIAL",
+     "role": "GROUND",
      "bot": "LeBot+",
      "bot_toml": "D:/ranked mode/botpack/LeBot/bot.toml",
      "args": [],
@@ -1871,7 +1907,7 @@
      "level": 21
     },
     {
-     "role": "AERIAL",
+     "role": "DEFENSE",
      "bot": "Ripple v1.1",
      "bot_toml": "D:/ranked mode/botpack/Ripple/ripple-v1.1.bot.toml",
      "args": [],
@@ -1880,7 +1916,7 @@
      "ms": 0.518
     },
     {
-     "role": "DEFENSE",
+     "role": "GROUND",
      "bot": "LeBot+",
      "bot_toml": "D:/ranked mode/botpack/LeBot/bot.toml",
      "args": [],
@@ -1902,7 +1938,7 @@
      "level": 21
     },
     {
-     "role": "AERIAL",
+     "role": "DEFENSE",
      "bot": "SeerV6 32400",
      "bot_toml": "D:/ranked mode/botpack/SeerV6 32400/bot.toml",
      "args": [],
@@ -1928,7 +1964,7 @@
      "level": 22
     },
     {
-     "role": "AERIAL",
+     "role": "DEFENSE",
      "bot": "?",
      "bot_toml": "D:/ranked mode/botpack/QuestionMark/bot.toml",
      "args": [],
@@ -1937,7 +1973,7 @@
      "ms": 0.481
     },
     {
-     "role": "DEFENSE",
+     "role": "AERIAL",
      "bot": "Ripple v1.1",
      "bot_toml": "D:/ranked mode/botpack/Ripple/ripple-v1.1.bot.toml",
      "args": [],
@@ -1959,7 +1995,7 @@
      "level": 22
     },
     {
-     "role": "AERIAL",
+     "role": "DEFENSE",
      "bot": "LeBot+",
      "bot_toml": "D:/ranked mode/botpack/LeBot/bot.toml",
      "args": [],
@@ -2099,7 +2135,7 @@
      "level": 22
     },
     {
-     "role": "AERIAL",
+     "role": "DEFENSE",
      "bot": "SeerV6 32400",
      "bot_toml": "D:/ranked mode/botpack/SeerV6 32400/bot.toml",
      "args": [],
@@ -2130,7 +2166,7 @@
      "level": 22
     },
     {
-     "role": "AERIAL",
+     "role": "DEFENSE",
      "bot": "SeerV6 32400",
      "bot_toml": "D:/ranked mode/botpack/SeerV6 32400/bot.toml",
      "args": [],

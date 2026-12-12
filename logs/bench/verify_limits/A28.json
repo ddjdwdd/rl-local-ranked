@@ -1,0 +1,97 @@
+{
+ "archetype": "A28",
+ "matches": [
+  {
+   "side": "blue",
+   "score_new": 7,
+   "score_old": 4,
+   "timeouts": [
+    0,
+    0
+   ],
+   "new": {
+    "empty_pct": 45.2,
+    "avg_boost": 20.3,
+    "pickups_per_min": 8.4,
+    "boost_used_per_min": 301.3,
+    "boost_at_supersonic_pct_of_boosting": 9.7
+   },
+   "limits_new": {
+    "boost_strength": 0.65,
+    "cancel_prob": 0.25,
+    "delay_ticks": [
+     3,
+     8
+    ],
+    "reaction_ticks": 0,
+    "waste_cuts": 163,
+    "pad_ticks": 228,
+    "jumps_cancelled": 0,
+    "jumps_delayed": 5
+   },
+   "old": {
+    "empty_pct": 45.8,
+    "avg_boost": 24.9,
+    "pickups_per_min": 7.5,
+    "boost_used_per_min": 301.7,
+    "boost_at_supersonic_pct_of_boosting": 7.2
+   },
+   "limits_old": {
+    "boost_strength": 0.0,
+    "cancel_prob": 0.0,
+    "delay_ticks": null,
+    "reaction_ticks": 0,
+    "waste_cuts": 0,
+    "pad_ticks": 0,
+    "jumps_cancelled": 0,
+    "jumps_delayed": 0
+   }
+  },
+  {
+   "side": "orange",
+   "score_new": 3,
+   "score_old": 4,
+   "timeouts": [
+    0,
+    0
+   ],
+   "new": {
+    "empty_pct": 33.0,
+    "avg_boost": 27.5,
+    "pickups_per_min": 8.1,
+    "boost_used_per_min": 335.2,
+    "boost_at_supersonic_pct_of_boosting": 2.5
+   },
+   "limits_new": {
+    "boost_strength": 0.65,
+    "cancel_prob": 0.25,
+    "delay_ticks": [
+     3,
+     8
+    ],
+    "reaction_ticks": 0,
+    "waste_cuts": 378,
+    "pad_ticks": 390,
+    "jumps_cancelled": 0,
+    "jumps_delayed": 10
+   },
+   "old": {
+    "empty_pct": 43.8,
+    "avg_boost": 23.8,
+    "pickups_per_min": 8.1,
+    "boost_used_per_min": 267.6,
+    "boost_at_supersonic_pct_of_boosting": 6.6
+   },
+   "limits_old": {
+    "boost_strength": 0.0,
+    "cancel_prob": 0.0,
+    "delay_ticks": null,
+    "reaction_ticks": 0,
+    "waste_cuts": 0,
+    "pad_ticks": 0,
+    "jumps_cancelled": 0,
+    "jumps_delayed": 0
+   }
+  }
+ ]
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 from rlbot.managers import MatchManager
 
 ROOT = Path(__file__).resolve().parent.parent
+EXIT_RL_DIED = 2   # Rocket League vanished during startup (launcher/lifecycle.py retries once)
 
 
 def running(name):
@@ -32,6 +33,13 @@ def start_server_detached():
         time.sleep(0.2)
 
 
+def rl_died():
+    if running("RocketLeague.exe"):
+        return False
+    print("rocket_league: the game closed or crashed during startup", flush=True)
+    return True
+
+
 def main():
     start_server_detached()
     mm = MatchManager()
@@ -50,6 +58,8 @@ def main():
     t0 = time.time(); th.start()
     while th.is_alive() and time.time() - t0 < 300:
         time.sleep(1)
+        if rl_died():
+            return EXIT_RL_DIED
     if th.is_alive():
         print("rocket_league: warm-up match did not start within 300 s", flush=True)
         return 1
@@ -64,6 +74,8 @@ def main():
     while time.time() - t0 < 180:
         if log.exists() and "LocalRankedPlugin loaded" in log.read_bytes()[start:].decode("utf-8", "replace"):
             break
+        if rl_died():
+            return EXIT_RL_DIED
         time.sleep(1)
     else:
         print("rocket_league: plugin not loaded within 180 s; leave the warm-up match manually (Esc > Leave)", flush=True)

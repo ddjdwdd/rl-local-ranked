@@ -1,5 +1,11 @@
-from dataclasses import dataclass
+"""Deterministic tactical role selection with Airborne Lock and switch hysteresis.
+
+All rules run in the car's own attacking frame: sign = 1 for Blue (team 0), -1 for Orange, ny = y * sign, so the own
+goal is always at ny = -5120 and the opponent goal at ny = +5120.
+"""
+from dataclasses import dataclass, field
 from enum import Enum
+import math
 
 
 class Role(Enum):
@@ -7,6 +13,7 @@ class Role(Enum):
     GROUND = "GROUND_FLICK"
     AERIAL = "AERIAL_RESET"
     DEFENSE = "DEFENSE_WALL"
+    KICKOFF = "KICKOFF"
 
 
 @dataclass
@@ -16,6 +23,7 @@ class CarView:
     vel: tuple
     boost: float
     has_wheel_contact: bool
+    yaw: float = 0.0
 
 
 @dataclass
@@ -25,39 +33,119 @@ class BallView:
 
 
 @dataclass
+class RouterContext:
+    opponents: tuple = ()       # (x, y, z) of every car on the other team
+    kickoff: bool = False
+
+
+# trigger names usable in RouterConfig.priority (first triggered AND available role wins, else BASE)
+TRIGGERS = ("DEFENSE", "AERIAL", "GROUND")
+
+
+@dataclass
 class RouterConfig:
     hysteresis_ticks: int = 28
-    aerial_ball_z: float = 500.0
+    aerial_ball_z: float = 500.0        # ball higher than this -> aerial candidate
     aerial_min_boost: float = 30.0
-    defense_depth_y: float = 2500.0
+    defense_depth_y: float = 2500.0     # own defensive zone: ball_ny < -defense_depth_y
+    defense_ball_nvy: float = -900.0    # ball moving at the own net faster than this (normalized vy) ...
+    recover_nvy: float = -500.0         # ... while the car is goal-side of the ball or driving back faster than this
+    ground_ball_z_max: float = 240.0    # possession: ball low ...
+    possession_dist: float = 320.0      # ... and closer than this to the car (enter)
+    possession_exit_dist: float = 460.0  # wider exit so a carry/flick setup is not cut off
+    wall_x: float = 3700.0              # car on a side wall: |x| > wall_x and z > wall_z
+    wall_z: float = 250.0
+    kickoff_role: str | None = None     # role NAME that takes kickoffs when there is no KICKOFF child (None -> BASE)
+    priority: tuple = field(default_factory=lambda: TRIGGERS)
+
+    @classmethod
+    def from_tuning(cls, tuning: dict | None, mode: str = "1v1"):
+        """tuning["router"] + optional per-mode overrides tuning["router_1v1"] / ["router_2v2"]."""
+        t = dict(tuning or {})
+        r = {**(t.get("router") or {}), **(t.get(f"router_{mode}") or {})}
+        if "switch_hysteresis_ticks" in t:
+            r.setdefault("hysteresis_ticks", int(t["switch_hysteresis_ticks"]))
+        if "priority" in r:
+            r["priority"] = tuple(r["priority"])
+        known = set(cls.__dataclass_fields__)
+        unknown = set(r) - known
+        if unknown:
+            raise KeyError(f"unknown router tuning keys: {sorted(unknown)}")
+        return cls(**r)
+
+
+def _dist(a, b):
+    return math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2)
 
 
 class Router:
-    """Deterministic role selection with Airborne Lock and switch hysteresis."""
-
     def __init__(self, cfg: RouterConfig, available):
         self.cfg = cfg
         self.available = set(available)
+        bad = [p for p in cfg.priority if p not in TRIGGERS]
+        if bad:
+            raise ValueError(f"unknown priority entries {bad}; allowed {TRIGGERS}")
         self.role = Role.BASE
         self._since_switch = 0
+        self.switches = 0
 
-    def _desired(self, car: CarView, ball: BallView) -> Role:
-        sign = -1 if car.team == 0 else 1  # own goal side of the y axis
-        in_own_zone = ball.pos[1] * sign > self.cfg.defense_depth_y and car.pos[1] * sign > 0
-        if in_own_zone:
-            want = Role.DEFENSE
-        elif ball.pos[2] > self.cfg.aerial_ball_z and car.boost >= self.cfg.aerial_min_boost:
-            want = Role.AERIAL
-        else:
-            want = Role.GROUND
-        return want if want in self.available else Role.BASE
+    # ---------------------------------------------------------------- triggers
+    def _kickoff_role(self) -> Role:
+        if Role.KICKOFF in self.available:
+            return Role.KICKOFF
+        if self.cfg.kickoff_role and Role[self.cfg.kickoff_role] in self.available:
+            return Role[self.cfg.kickoff_role]
+        return Role.BASE
 
-    def step(self, car: CarView, ball: BallView) -> Role:
+    def _defense(self, car, ball) -> bool:
+        sign = 1 if car.team == 0 else -1
+        bny, bnvy = ball.pos[1] * sign, ball.vel[1] * sign
+        cny, cnvy = car.pos[1] * sign, car.vel[1] * sign
+        if bny < -self.cfg.defense_depth_y:
+            return True
+        return bnvy < self.cfg.defense_ball_nvy and bny < 0 and (cny < bny or cnvy < self.cfg.recover_nvy)
+
+    def _aerial(self, car, ball, ctx) -> bool:
+        on_wall = abs(car.pos[0]) > self.cfg.wall_x and car.pos[2] > self.cfg.wall_z
+        if not (ball.pos[2] > self.cfg.aerial_ball_z or on_wall) or car.boost < self.cfg.aerial_min_boost:
+            return False
+        if not ctx.opponents:
+            return True
+        return _dist(car.pos, ball.pos) <= min(_dist(o, ball.pos) for o in ctx.opponents)
+
+    def _ground(self, car, ball) -> bool:
+        limit = self.cfg.possession_exit_dist if self.role == Role.GROUND else self.cfg.possession_dist
+        return car.has_wheel_contact and ball.pos[2] < self.cfg.ground_ball_z_max and _dist(car.pos, ball.pos) < limit
+
+    def desired(self, car: CarView, ball: BallView, ctx: RouterContext | None = None) -> Role:
+        ctx = ctx or RouterContext()
+        if ctx.kickoff:
+            return self._kickoff_role()
+        for name in self.cfg.priority:
+            role = Role[name]
+            if role not in self.available:
+                continue
+            if (name == "DEFENSE" and self._defense(car, ball)) or (name == "AERIAL" and self._aerial(car, ball, ctx)) \
+                    or (name == "GROUND" and self._ground(car, ball)):
+                return role
+        return Role.BASE
+
+    # ---------------------------------------------------------------- step
+    def step(self, car: CarView, ball: BallView, ctx: RouterContext | None = None) -> Role:
         self._since_switch += 1
-        if not car.has_wheel_contact:  # Airborne Lock
+        ctx = ctx or RouterContext()
+        if ctx.kickoff:
+            want = self._kickoff_role()
+            if want != self.role:            # cars are reset at a kickoff: switch at once
+                self.role = want
+                self.switches += 1
+            self._since_switch = 0           # leaving the kickoff waits a full hysteresis (no switch mid 50/50)
             return self.role
-        want = self._desired(car, ball)
+        if not car.has_wheel_contact:        # Airborne Lock
+            return self.role
+        want = self.desired(car, ball, ctx)
         if want != self.role and self._since_switch >= self.cfg.hysteresis_ticks:
             self.role = want
             self._since_switch = 0
+            self.switches += 1
         return self.role

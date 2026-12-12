@@ -125,3 +125,12 @@ Local bridge built (see D:\ranked mode\chrome_claude_bridge\README.md for the co
 - 2026-12-08 division-aware 1v1 bot range done (config/bot_range_1v1.json, roll_match.py, test_bot_range_1v1.py, pytest 203). Not played live yet. Waiting for the user before Installer + Launcher.
 - 2026-12-08 1v1 ladder in GC2..SSL done (Fury 1224, Kilobyte SSL 1254, Megabyte 1284, Rain 1313, Kira 1342, Dice 1372, Chronos 1402, Galactus 1432+). pytest 208. Waiting for the user before Installer + Launcher.
 - 2026-12-08 Installer + launcher built (README.md has Install / Launch / Rank import / Uninstall). Local log rating format UNVERIFIED (no rating line in any of 34 offline logs). pytest 250, mmr_test pass. Waiting for the user's live launcher test before the pre5a restore and GEMINI_HANDOFF_FINAL.
+
+## 2026-12-09 sync: proxy lock-down + tactical router + playstyles (uncommitted, awaiting live test)
+See docs/GEMINI_HANDOFF_6_LIVE.md section "Proxy lock-down (2026-12-09)".
+
+### 2026-12-11 sync
+Bot cosmetics (presets/banners/titles) rolled per bot; loadouts live via RLBot loadout_file. Banner/title in-game display + rank icon images still open. Skill limits balanced (widened pre-jump cancel, no delay). Uncommitted, awaiting user live test.
+
+### 2026-12-12 sync - v1.0
+Public GitHub repo, tag v1.0. Bots buffed twice (cancel 0.08, Kilobyte delay 1-4). Steam shortcut fixed; Steam Input/overlay unverified. Open: random bot pauses (no cause in stats).

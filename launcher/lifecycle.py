@@ -19,6 +19,9 @@ ROOT = core.ROOT
 BUILD_DLL = ROOT / "plugin" / "build" / "Release" / core.DLL_NAME
 
 
+RL_DIED = 2      # scripts/cold_start.py EXIT_RL_DIED
+
+
 class Ops:
     """Real system operations."""
     def rl_mode(self):
@@ -108,6 +111,10 @@ class Lifecycle:
         server_before = self.ops.server_running()
         self.phase = "starting"
         rc = self.ops.run_cold_start(self.log)
+        if rc == RL_DIED:   # seen 2026-12-11: heap-corruption crash 8 s after start; one retry
+            self.log("retrying once")
+            self.ops.sleep(5)
+            rc = self.ops.run_cold_start(self.log)
         if not server_before and self.ops.server_running():
             for p in self.ops.processes("RLBotServer.exe"):
                 self.started["RLBotServer.exe"] = p

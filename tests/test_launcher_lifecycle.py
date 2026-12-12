@@ -77,3 +77,36 @@ def test_no_double_start_while_busy():
     life = Lifecycle(ops, lambda m: None)
     life.busy = True
     assert life.play() == 1 and ops.calls == []
+
+
+class CrashOps(FakeOps):
+    """cold_start returns the codes in order (2 = game died during startup)."""
+
+    def __init__(self, codes):
+        super().__init__()
+        self.codes, self.slept = list(codes), []
+
+    def run_cold_start(self, log):
+        self.cold_rc = self.codes.pop(0)
+        return super().run_cold_start(log)
+
+    def sleep(self, s):
+        self.slept.append(s)
+
+
+def test_startup_crash_is_retried_once():
+    ops = CrashOps([2, 0])
+    assert Lifecycle(ops, log=lambda *_: None).play() == 0
+    assert ops.calls.count("cold_start") == 2 and ops.calls.count("start_bm") == 1
+
+
+def test_two_startup_crashes_give_up():
+    ops = CrashOps([2, 2, 0])
+    assert Lifecycle(ops, log=lambda *_: None).play() == 3
+    assert ops.calls.count("cold_start") == 2 and ops.codes == [0]
+
+
+def test_other_cold_start_failure_is_not_retried():
+    ops = CrashOps([1, 0])
+    assert Lifecycle(ops, log=lambda *_: None).play() == 3
+    assert ops.calls.count("cold_start") == 1

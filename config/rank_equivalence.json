@@ -1,0 +1,5 @@
+{
+  "note": "1v1 rank -> 2v2 (2s) equivalent. Inverted from the user's Season 23 percentile table (2026-12-12, 2s -> 1s). Where several 2s ranks share one 1s rank, the 2s rank with the closest top-% was taken, keeping the order monotone. Used by meta_agent/skill_limits.equiv_2s for every tier rule in 1v1.",
+  "source_2s_to_1s": {"SSL": "GC1 (0.05%)", "GC3": "C2-C3 (0.10-0.21%)", "GC2": "C1 (0.46%)", "GC1": "D2-D3 (0.96-1.99%)", "C3": "D2 (1.99%)", "C2": "D1 (4.14%)", "C1": "P3 (8.18%)", "D3": "P2 (15.94%)", "D2": "P2 (15.94%)", "D1": "P1 (29.45%)", "P3": "P1 (29.45%)", "P2": "G3 (45.35%)", "P1": "G3 (45.35%)", "G3": "G2 (60.36%)", "G2": "G1-G2 (60.36-73.10%)", "G1": "G1 (73.10%)", "S1-S3": "S1-S3", "B1-B3": "B1-B3"},
+  "1v1_to_2v2": {"B1": "B1", "B2": "B2", "B3": "B3", "S1": "S1", "S2": "S2", "S3": "S3", "G1": "G1", "G2": "G3", "G3": "P1", "P1": "P3", "P2": "D2", "P3": "C1", "D1": "C2", "D2": "C3", "D3": "GC1", "C1": "GC2", "C2": "GC3", "C3": "GC3", "GC1": "SSL", "GC2": "SSL", "GC3": "SSL", "SSL": "SSL"}
+}

@@ -18,10 +18,20 @@ from rlbot import flat
 
 def equiv_2s(tier, mode):
     """User 2026-12-12: every tier rule (limits, demo awareness, cosmetics probabilities, aerial child) uses the 2s
-    equivalent rank; a 1s rank is one rank group (3 sub-ranks) higher in 2s. 2v2 and unknown tiers unchanged."""
+    equivalent rank. 1v1 -> 2v2 from config/rank_equivalence.json (user's Season 23 percentile table). 2v2 and unknown
+    tiers unchanged."""
     if mode == "1v1" and tier in TIERS:
-        return TIERS[min(len(TIERS) - 1, TIERS.index(tier) + 3)]
+        return _EQUIV().get(tier, tier)
     return tier
+
+
+def _EQUIV(_c={}):
+    if not _c:
+        import json
+        from pathlib import Path
+        _c.update(json.loads((Path(__file__).resolve().parents[1] / "config" / "rank_equivalence.json")
+                             .read_text(encoding="utf-8"))["1v1_to_2v2"])
+    return _c
 
 
 TIERS = ["B1", "B2", "B3", "S1", "S2", "S3", "G1", "G2", "G3", "P1", "P2", "P3",

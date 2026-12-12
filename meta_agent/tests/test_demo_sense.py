@@ -78,5 +78,6 @@ def test_no_dodge_below_d1():
 
 def test_rules_use_2s_equivalent_in_1v1():
     from meta_agent.skill_limits import equiv_2s
-    assert equiv_2s("P1", "1v1") == "D1" and equiv_2s("P1", "2v2") == "P1" and equiv_2s("GC2", "1v1") == "SSL"
-    assert tier_prob(equiv_2s("P1", "1v1")) > 0 and tier_prob(equiv_2s("P1", "2v2")) == 0
+    assert equiv_2s("P1", "1v1") == "P3" and equiv_2s("P2", "1v1") == "D2" and equiv_2s("D1", "1v1") == "C2"
+    assert equiv_2s("P1", "2v2") == "P1" and equiv_2s("GC1", "1v1") == "SSL" and equiv_2s("S2", "1v1") == "S2"
+    assert tier_prob(equiv_2s("P1", "1v1")) == 0 and tier_prob(equiv_2s("P2", "1v1")) > 0

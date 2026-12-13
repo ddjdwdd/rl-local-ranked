@@ -18,6 +18,7 @@ class MuxConfig:
     max_delay_ticks: int = 60
     seed: int = 0
     lockstep: bool = False        # headless sim: wait (up to lockstep_wait_s) for every child's same-tick answer
+    defense_alias: bool = False         # see Mux.__init__
     lockstep_wait_s: float = 0.9  # stays under sim_match.REPLY_TIMEOUT (1.0 s)
     stale_ticks: int = 60         # active child silent this long (0.5 s at 120 Hz) -> drive with a child that still answers
     live_wait_s: float = 0.005    # bounded same-tick wait in live mode (5 ms << 8.33 ms 120 Hz budget); 0 = no wait
@@ -67,7 +68,14 @@ class Mux:
 
     def __init__(self, children: dict, cfg: MuxConfig, player_index: int):
         self.children, self.cfg, self.index = children, cfg, player_index
-        self.router = Router(cfg.router, set(children))
+        # user 2026-12-13 "add defense models": without a DEFENSE child the bot's specialist (AERIAL, else GROUND) also
+        # defends - same process, no extra model; defensive situations leave BASE like a real DEFENSE child would
+        self.aliases = {}
+        if cfg.defense_alias and Role.DEFENSE not in children:
+            spec = next((r for r in (Role.AERIAL, Role.GROUND) if r in children), None)
+            if spec is not None:
+                self.aliases[Role.DEFENSE] = spec
+        self.router = Router(cfg.router, set(children) | set(self.aliases))
         self._delay = ObsDelayBuffer(cfg.max_delay_ticks, cfg.obs_delay_ticks)
         self._throttle = Throttle(cfg.throttle, cfg.seed)
         self._throttle_noop = _throttle_is_noop(cfg.throttle)
@@ -165,6 +173,7 @@ class Mux:
         self.last_wait_s = 0.0
         car, ball = views_from_packet(packet, self.index)
         role = self.router.step(car, ball, context_from_packet(packet, self.index, ball))
+        role = self.aliases.get(role, role)     # which child drives this role
         delayed, delayed_bp = self._delay.push((packet, ball_prediction))   # prediction ages with its packet
         self._exchange(delayed, delayed_bp, role)
         self._poll()

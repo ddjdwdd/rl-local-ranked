@@ -96,7 +96,7 @@ def mux_config_from_tuning(tuning, archetype=None, tier=None, lockstep=False, se
     quirks = QuirkConfig.from_tuning(tuning) if quirks_allowed(archetype, tier, settings) else QuirkConfig()
     ladder = str(archetype or "").startswith("L")
     router = apply_rank_rotation(RouterConfig.from_tuning(tuning, mode), None if ladder else tier, mode)
-    return MuxConfig(router=router, quirks=quirks,
+    return MuxConfig(router=router, quirks=quirks, defense_alias=tier is not None and not ladder,
                      obs_delay_ticks=int(tuning.get("obs_delay_ticks", 0)), lockstep=lockstep)
 
 

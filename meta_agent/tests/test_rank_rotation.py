@@ -28,3 +28,20 @@ def test_mistake_delays_defense_once_per_situation():
     assert roles[0] == Role.BASE and roles[-1] == Role.DEFENSE and r.mistakes == 1
     ok = Router(RouterConfig(hysteresis_ticks=0), {Role.BASE, Role.DEFENSE})
     assert ok.step(car, ball, RouterContext()) == Role.DEFENSE and ok.mistakes == 0
+
+
+def test_specialist_also_defends_when_there_is_no_defense_child():
+    from meta_agent.mux import Mux, MuxConfig
+
+    class Child:
+        def send_packet(self, p): pass
+        def poll_input(self): return None
+
+    on = Mux({Role.BASE: Child(), Role.AERIAL: Child()}, MuxConfig(defense_alias=True), 0)
+    assert on.aliases == {Role.DEFENSE: Role.AERIAL} and Role.DEFENSE in on.router.available
+    g = Mux({Role.BASE: Child(), Role.GROUND: Child()}, MuxConfig(defense_alias=True), 0)
+    assert g.aliases == {Role.DEFENSE: Role.GROUND}
+    real = Mux({Role.BASE: Child(), Role.DEFENSE: Child(), Role.AERIAL: Child()}, MuxConfig(defense_alias=True), 0)
+    assert real.aliases == {}
+    assert Mux({Role.BASE: Child()}, MuxConfig(defense_alias=True), 0).aliases == {}
+    assert Mux({Role.BASE: Child(), Role.AERIAL: Child()}, MuxConfig(), 0).aliases == {}

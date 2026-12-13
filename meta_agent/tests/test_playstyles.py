@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from meta_agent.rank_rotation import apply_rank_rotation
 from meta_agent.meta_bot import mux_config_from_tuning, quirks_allowed
 from meta_agent.mux import Mux
 from meta_agent.quirks import QuirkConfig
@@ -192,4 +193,5 @@ def test_a37_a39_calibration_overrides_are_1v1_only():
         one = mux_config_from_tuning(a["tuning"], aid, "C3", settings={}, mode="1v1").router
         two = mux_config_from_tuning(a["tuning"], aid, "C3", settings={}, mode="2v2").router
         assert one.kickoff_role is None and two.kickoff_role is not None
-        assert one != two and two == RouterConfig.from_tuning({k: v for k, v in a["tuning"].items() if k != "router_1v1"})
+        assert one != two and two == apply_rank_rotation(   # rank defense depth/mistakes are applied on top (2026-12-13)
+            RouterConfig.from_tuning({k: v for k, v in a["tuning"].items() if k != "router_1v1"}), "C3", "2v2")

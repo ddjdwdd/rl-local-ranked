@@ -1,0 +1,6 @@
+{
+  "note": "Per-rank rotation rules (user approved 2026-12-13). Values are ESTIMATES from a Gemini Deep Research report (it states no public per-rank data exists). depth = defend when the ball is within this many uu of the own goal line; mistake = chance to be late switching to defense, once per defensive situation. Sub-rank I/III blend 1/3 toward the neighbour group. Visible rank of the mode (1v1 table in 1v1, 2v2 table in 2v2). Only bots with a DEFENSE child change.",
+  "groups": ["B", "S", "G", "P", "D", "C", "GC", "SSL"],
+  "1v1": {"depth": [1100, 1300, 1550, 1850, 2200, 2600, 3000, 3400], "mistake": [0.55, 0.42, 0.32, 0.24, 0.16, 0.09, 0.04, 0.015]},
+  "2v2": {"depth": [900, 1150, 1450, 1800, 2200, 2600, 3100, 3600], "mistake": [0.55, 0.45, 0.35, 0.26, 0.17, 0.10, 0.05, 0.015]}
+}

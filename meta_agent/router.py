@@ -6,6 +6,7 @@ goal is always at ny = -5120 and the opponent goal at ny = +5120.
 from dataclasses import dataclass, field
 from enum import Enum
 import math
+import random
 
 
 class Role(Enum):
@@ -59,6 +60,7 @@ class RouterConfig:
     wall_ball_z: float = 150.0
     kickoff_role: str | None = None     # role NAME that takes kickoffs when there is no KICKOFF child (None -> BASE)
     priority: tuple = field(default_factory=lambda: TRIGGERS)
+    rotation_mistake: float = 0.0       # chance to be late into DEFENSE (meta_agent/rank_rotation.py)
 
     @classmethod
     def from_tuning(cls, tuning: dict | None, mode: str = "1v1"):
@@ -93,7 +95,11 @@ def _dist(a, b):
 
 
 class Router:
-    def __init__(self, cfg: RouterConfig, available):
+    def __init__(self, cfg: RouterConfig, available, rng=None):
+        self.rng = rng or random.Random()
+        self.mistakes = 0
+        self._late = 0               # ticks this bot is still late for defense
+        self._defending_now = False  # one roll per defensive situation
         self.cfg = cfg
         self.available = set(available)
         bad = [p for p in cfg.priority if p not in TRIGGERS]
@@ -145,6 +151,21 @@ class Router:
                 return role
         return Role.BASE
 
+    def _rotation_mistake(self, want):
+        """Rank-based late rotation: now and then stay on the current role for 30-60 ticks instead of defending."""
+        if want != Role.DEFENSE:
+            self._defending_now, self._late = False, 0
+            return want
+        if not self._defending_now:
+            self._defending_now = True
+            if self.role != Role.DEFENSE and self.rng.random() < self.cfg.rotation_mistake:
+                self.mistakes += 1
+                self._late = self.rng.randint(30, 60)
+        if self._late:
+            self._late -= 1
+            return self.role
+        return want
+
     # ---------------------------------------------------------------- step
     def step(self, car: CarView, ball: BallView, ctx: RouterContext | None = None) -> Role:
         self._since_switch += 1
@@ -159,6 +180,7 @@ class Router:
         if not car.has_wheel_contact:        # Airborne Lock
             return self.role
         want = self.desired(car, ball, ctx)
+        want = self._rotation_mistake(want)
         if want != self.role and self._since_switch >= self.cfg.hysteresis_ticks:
             self.role = want
             self._since_switch = 0

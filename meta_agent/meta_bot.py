@@ -13,6 +13,7 @@ from meta_agent.demo_sense import DemoSense
 from meta_agent.child_host import ChildHost
 from meta_agent.mux import Mux, MuxConfig
 from meta_agent.quirks import QuirkConfig
+from meta_agent.rank_rotation import apply_rank_rotation
 from meta_agent.router import RouterConfig
 from meta_agent.skill_limits import SkillLimits, equiv_2s
 from meta_agent.roster import load_archetype_roster, load_roster, pick_for_bot
@@ -93,7 +94,9 @@ def quirks_allowed(archetype, tier, settings=None):
 def mux_config_from_tuning(tuning, archetype=None, tier=None, lockstep=False, settings=None, mode="1v1"):
     tuning = tuning or {}
     quirks = QuirkConfig.from_tuning(tuning) if quirks_allowed(archetype, tier, settings) else QuirkConfig()
-    return MuxConfig(router=RouterConfig.from_tuning(tuning, mode), quirks=quirks,
+    ladder = str(archetype or "").startswith("L")
+    router = apply_rank_rotation(RouterConfig.from_tuning(tuning, mode), None if ladder else tier, mode)
+    return MuxConfig(router=router, quirks=quirks,
                      obs_delay_ticks=int(tuning.get("obs_delay_ticks", 0)), lockstep=lockstep)
 
 
@@ -280,6 +283,7 @@ class MetaBot(Bot):
                "p99": q(.99), "max": ms[-1], "roles": self._roles, "drivers": getattr(self, "_drivers", {}),
                "boost_by_driver": self._boost_summary(),
                "idle_events": getattr(self, "_idle_events", []),
+               "rotation_mistakes": getattr(getattr(getattr(self, "mux", None), "router", None), "mistakes", 0),
                "demo": dict(getattr(getattr(self, "demo", None), "stats", {})),
                "limits": {"boost_strength": round(self.limits.strength, 2), "cancel_prob": self.limits.cancel_prob,
                           "delay_ticks": self.limits.delay_range, "reaction_ticks": self.limits.reaction, **self.limits.stats},

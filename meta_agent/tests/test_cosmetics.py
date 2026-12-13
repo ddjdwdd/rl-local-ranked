@@ -104,3 +104,9 @@ def test_loadout_file_parses_in_rlbot(tmp_path):
         got = load_player_loadout(f, team)
         assert got.car_id == 4284 and got.wheels_id == lo["wheels_id"]
         assert got.loadout_paint.car_paint_id == lo["paint"]["car_paint_id"]
+
+
+def test_pro_presets_have_a_goal_explosion():
+    for kind in ("octane", "fennec"):
+        lo = COS._pro_car(kind, "blue", random.Random(3))
+        assert lo["goal_explosion_id"] in CFG["pro"]["explosions"]

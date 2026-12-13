@@ -119,7 +119,7 @@ class Cosmetics:
                 "car_id": pro["body"][kind], "decal_id": decal, "wheels_id": rng.choice(pro["wheels"]),
                 "boost_id": rng.choice(pro["boosts"]), "antenna_id": 0, "hat_id": 0,
                 "paint_finish_id": 0, "custom_finish_id": 0, "engine_audio_id": 0, "trails_id": 0,
-                "goal_explosion_id": 0,
+                "goal_explosion_id": rng.choice(pro["explosions"]),
                 "paint": {"car_paint_id": body_paint, "decal_paint_id": rng.choice([0, body_paint]),
                           "wheels_paint_id": wheel_paint, "boost_paint_id": rng.choice([0, 0, 12, 3]),
                           "antenna_paint_id": 0, "hat_paint_id": 0, "trails_paint_id": 0,

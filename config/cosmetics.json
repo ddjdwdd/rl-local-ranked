@@ -17,6 +17,7 @@
   },
   "universal_decal_prob": 0.35,
   "wheels": [1580, 363, 386, 1661, 376, 1423, 1656, 5304, 2819, 1627, 359],
+  "explosions": [1903, 2044, 2817, 2355, 3071, 4549],
   "boosts": [63, 53, 45, 62, 32, 1542, 1736, 52],
   "body_paints": [12, 12, 3, 3, 0, 11],
   "_paints": "0 none, 3 Black, 11 Grey, 12 Titanium White (rlbotgui paint table)",
